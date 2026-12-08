@@ -149,15 +149,18 @@ final class DesignReviewUITests: XCTestCase {
         settle(1.0)
         Shot.save(app, "F02_plans_list_conflict_cancelled")
 
-        tap(app.buttons["Maks"])
-        settle(1.2)
+    }
+
+    func testK_Wallet() {
+        let app = launch(["-seed", "plans", "-tab", "plans", "-plansMode", "wallet"])
+        settle(3)
         Shot.save(app, "K04_wallet_stacked")
         let open = app.buttons["Atvērt maku"]
-        if open.waitForExistence(timeout: 4) {
+        if open.waitForExistence(timeout: 6) {
             open.tap()
-            settle(1.2)
+            settle(1.5)
             Shot.save(app, "K05_wallet_fanned")
-        }
+        } else { XCTFail("wallet fan button missing") }
     }
 
     func testF_PlansDark() {
