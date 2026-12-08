@@ -1,0 +1,167 @@
+/**
+ * Raw source records → the LAIŽAM! feed model (mirrors app/Laizam/Core/Models.swift).
+ * Rules from design/docs/HANDOFF.md §3: unknown price is never 0 €, unknown time is never
+ * "all day", no coordinates means no guessed pin, cancelled events stay in the feed with status.
+ */
+import { createHash } from 'node:crypto';
+
+export const CITIES = {
+  riga: ['rīga', 'riga', 'рига'],
+  liepaja: ['liepāja', 'liepaja'],
+  daugavpils: ['daugavpils'],
+  jelgava: ['jelgava'],
+  jurmala: ['jūrmala', 'jurmala'],
+  ventspils: ['ventspils'],
+  valmiera: ['valmiera'],
+  cesis: ['cēsis', 'cesis'],
+  sigulda: ['sigulda'],
+  kuldiga: ['kuldīga', 'kuldiga'],
+  rezekne: ['rēzekne', 'rezekne'],
+};
+
+/** keyword (lowercase, diacritics folded) → app category id; first match wins per keyword set. */
+const CATEGORY_WORDS = [
+  ['comedy', ['stand-up', 'standup', 'stendaps', 'komedij', 'humor', 'comedy']],
+  ['cinema', ['kino', 'filma', 'film', 'cinema', 'screening']],
+  ['theatre', ['teatr', 'izrade', 'theatre', 'theater', 'opera', 'balet', 'ballet', 'muzikl', 'musical', 'drama', 'lugu']],
+  ['music', ['koncert', 'concert', 'muzik', 'music', 'dzez', 'jazz', 'rock', 'roks', 'simfon', 'orkestr', 'dj ', 'kor', 'festival']],
+  ['festival', ['festival', 'svetki', 'fest ']],
+  ['art', ['izstade', 'exhibition', 'maksla', 'galerij', 'gallery', 'muzej', 'museum']],
+  ['family', ['berniem', 'berni', 'gimen', 'family', 'kids', 'children', 'lellu', 'puppet']],
+  ['market', ['tirgus', 'tirdzin', 'gadatirg', 'market', 'fair']],
+  ['sport', ['sport', 'basketbol', 'hokej', 'futbol', 'skrien', 'marathon', 'maraton', 'spele', 'match']],
+  ['nature', ['pargajien', 'daba', 'hike', 'nature', 'ekskursij', 'taka']],
+  ['food', ['degustacij', 'vins', 'wine', 'food', 'edien', 'brancs', 'brunch', 'gastronom']],
+  ['workshop', ['meistarklas', 'darbnic', 'workshop', 'masterclass', 'lekcij', 'lecture', 'kurss']],
+  ['party', ['ballite', 'party', 'ballīte', 'disko', 'club night', 'nakts']],
+  ['biz', ['konference', 'conference', 'networking', 'tikloson', 'bizness', 'business', 'forum', 'forums']],
+];
+
+export const fold = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+export function cityId(...texts) {
+  const hay = fold(texts.filter(Boolean).join(' '));
+  for (const [id, names] of Object.entries(CITIES)) if (names.some((n) => hay.includes(fold(n)))) return id;
+  return null;
+}
+
+export function categories(raw) {
+  const hay = ' ' + fold([raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' ')) + ' ';
+  const out = [];
+  for (const [id, words] of CATEGORY_WORDS) if (words.some((w) => hay.includes(w)) && !out.includes(id)) out.push(id);
+  if (/childrens?event/i.test(raw.schemaType ?? '') && !out.includes('family')) out.push('family');
+  return out.length ? out.slice(0, 3) : ['other'];
+}
+
+/** "Rīga time" date parts of an ISO string; strings without a time give precision date_only. */
+export function rigaParts(iso) {
+  if (!iso) return null;
+  const s = String(iso).trim();
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const d = new Date(dateOnly ? s + 'T12:00:00Z' : s);
+  if (Number.isNaN(d.getTime())) return null;
+  if (dateOnly) return { date: s, time: null };
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Riga', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(d).map((p) => [p.type, p.value]));
+  const hour = parts.hour === '24' ? '00' : parts.hour;
+  const hasClock = /T\d{2}:\d{2}/.test(s);
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: hasClock ? `${hour}:${parts.minute}` : null };
+}
+
+const num = (v) => {
+  if (v == null || v === '') return null;
+  const n = Number(String(v).replace(',', '.').replace(/[^\d.]/g, ''));
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
+};
+
+export function price(raw) {
+  if (raw.free) return { type: 'free', min: null, max: null };
+  const min = num(raw.priceMin);
+  const max = num(raw.priceMax);
+  if (min === 0 && (max === null || max === 0)) return { type: 'free', min: null, max: null };
+  if (min == null) return { type: 'unknown', min: null, max: null };
+  if (max != null && max > min) return { type: raw.priceFrom ? 'from' : 'range', min, max };
+  return { type: raw.priceFrom ? 'from' : 'fixed', min, max: null };
+}
+
+const STATUS = { EventCancelled: 'cancelled', EventPostponed: 'postponed', EventRescheduled: 'postponed', EventMovedOnline: 'scheduled' };
+
+const clean = (s) => (s ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+/** Stable id from title + first date + venue, so the same event on two sites merges. */
+export function eventKey(title, date, venue) {
+  const t = fold(title).replace(/[^a-z0-9а-я]+/g, ' ').trim();
+  const v = fold(venue ?? '').replace(/[^a-z0-9а-я]+/g, ' ').trim().split(' ').slice(0, 2).join(' ');
+  return createHash('sha1').update(`${t}|${date}|${v}`).digest('hex').slice(0, 16);
+}
+
+/**
+ * @param raw   loose record from a source (see fromSchemaEvent)
+ * @param src   { id, name, homepage }
+ * @param now   Date, for "verified at"
+ * @returns feed event or null (with the reason in `rejects`)
+ */
+export function normalize(raw, src, now = new Date(), rejects = []) {
+  const title = clean(raw.title);
+  const start = rigaParts(raw.start);
+  if (!title) { rejects.push('no title'); return null; }
+  if (!start) { rejects.push(`no start date: ${title}`); return null; }
+  const end = rigaParts(raw.end);
+  const today = rigaParts(now.toISOString()).date;
+  const lastDay = end && end.date >= start.date ? end.date : start.date;
+  if (lastDay < today) { rejects.push(`past: ${title}`); return null; }
+
+  const city = cityId(raw.city, raw.address, raw.venue) ?? cityId(raw.title);
+  const multiDay = end && end.date > start.date;
+  const session = {
+    date: start.date,
+    until: multiDay ? end.date : null,
+    start: start.time,
+    end: !multiDay && end?.time && end.date === start.date ? end.time : null,
+    precision: start.time ? 'exact' : 'date_only',
+  };
+  const venue = clean(raw.venue) || null;
+  const lat = num(raw.lat), lon = num(raw.lon);
+  const description = clean(raw.description);
+
+  return {
+    id: eventKey(title, start.date, venue),
+    title,
+    short: description ? description.slice(0, 140) : null,
+    description: description || null,
+    cats: categories({ ...raw, title, description }),
+    city,                          // null = outside the known city list; the app shows it under "Visa Latvija"
+    venue,
+    address: clean(raw.address) || null,
+    geo: lat != null && lon != null ? { lat, lon } : null,
+    sessions: [session],
+    price: price(raw),
+    status: STATUS[String(raw.status ?? '').split('/').pop()] ?? 'scheduled',
+    kids: categories({ ...raw, title, description }).includes('family'),
+    organizer: clean(raw.organizer) || null,
+    url: raw.url,
+    ticketUrl: raw.ticketUrl ?? null,
+    image: raw.imageUrl
+      // Hotlinked from the source, never copied. usage_rights_verified stays false until a
+      // rights decision is made for scraped posters (HANDOFF §3).
+      ? { url: new URL(raw.imageUrl, raw.url).href, credit: src.name, usage_rights_verified: false }
+      : null,
+    source: { id: src.id, name: src.name, url: raw.url, verified_at: now.toISOString() },
+    lang: raw.lang ?? 'lv',
+  };
+}
+
+/** Same event from several sources → one record with all sessions and the best-filled fields. */
+export function merge(events) {
+  const byKey = new Map();
+  for (const e of events) {
+    const prev = byKey.get(e.id);
+    if (!prev) { byKey.set(e.id, { ...e, also: [] }); continue; }
+    for (const k of ['description', 'short', 'address', 'geo', 'image', 'ticketUrl', 'organizer', 'city', 'venue']) prev[k] ??= e[k];
+    if (prev.price.type === 'unknown' && e.price.type !== 'unknown') prev.price = e.price;
+    if (prev.sessions[0].precision !== 'exact' && e.sessions[0].precision === 'exact') prev.sessions = e.sessions;
+    prev.also.push({ id: e.source.id, name: e.source.name, url: e.source.url });
+  }
+  return [...byKey.values()];
+}

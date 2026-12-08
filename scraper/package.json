@@ -1,0 +1,16 @@
+{
+  "name": "laizam-scraper",
+  "private": true,
+  "type": "module",
+  "description": "Daily scrape of public Latvian event listings into the LAIŽAM! feed",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scrape": "node src/run.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}

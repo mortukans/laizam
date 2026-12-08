@@ -1,0 +1,64 @@
+name: Daily event scrape
+
+# Every night ~05:15 Riga time: scrape public listings, publish feed/events.json to the `feed` branch.
+# The app reads https://raw.githubusercontent.com/mortukans/laizam/feed/events.json
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Run a single source id (blank = all)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Previous feed (keeps a source's events if it fails tonight)
+        run: |
+          mkdir -p feed
+          git fetch origin feed --depth=1 2>/dev/null && git show origin/feed:events.json > feed/events.json 2>/dev/null || echo "no previous feed"
+
+      - name: Install + test
+        working-directory: scraper
+        run: |
+          npm ci || npm install
+          npm test
+
+      - name: Scrape
+        working-directory: scraper
+        env:
+          FEED_DIR: ${{ github.workspace }}/feed
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then node src/run.mjs --only "${{ inputs.only }}"; else node src/run.mjs; fi
+          cat "$FEED_DIR/report.json"
+
+      - name: Publish to the feed branch
+        run: |
+          git config user.name "laizam-scraper"
+          git config user.email "laizam-scraper@users.noreply.github.com"
+          cp feed/events.json feed/report.json "$RUNNER_TEMP/"
+          git fetch origin feed --depth=1 2>/dev/null && git checkout -B feed origin/feed || git checkout --orphan feed
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp "$RUNNER_TEMP/events.json" "$RUNNER_TEMP/report.json" .
+          printf '# LAIŽAM! event feed\n\nGenerated daily by .github/workflows/scrape.yml on main. Do not edit.\n' > README.md
+          git add events.json report.json README.md
+          git commit -qm "feed $(date -u +%F)" || { echo "no change"; exit 0; }
+          git push -q origin feed
