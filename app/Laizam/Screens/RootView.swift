@@ -139,6 +139,7 @@ struct TabBar: View {
 struct Overlays: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
+    @Environment(\.lzReduceMotion) private var reduceMotion
     @State private var shake: CGFloat = 0
 
     var body: some View {
@@ -168,7 +169,7 @@ struct Overlays: View {
                     .overlay { RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(p.ink, lineWidth: 3) }
                     .shadow(color: Color(hex: "#1A1333").opacity(0.25), radius: 18, y: 10)
                     .position(x: geo.size.width / 2, y: geo.size.height * 0.38)
-                    .transition(.scale(scale: 0.3).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.3).combined(with: .opacity))
                     .accessibilityElement(children: .combine)
                 }
             }

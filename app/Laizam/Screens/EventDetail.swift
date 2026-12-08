@@ -35,7 +35,8 @@ struct EventDetailView: View {
     let event: Event
     @State private var sheet: DetailSheet? = nil
     @State private var web: WebLink? = nil
-    @State private var barSolid = false
+    /// 0 over the hero → 1 once scrolled 270 pt; fades between 230 and 270 pt.
+    @State private var band: CGFloat = 0
     @State private var showMenu = false
     @State private var showPoster = false
     @State private var expanded = false
@@ -59,17 +60,37 @@ struct EventDetailView: View {
         }
         .coordinateSpace(name: "detailScroll")
         .onPreferenceChange(DetailScrollKey.self) { y in
-            let solid = y < -250
-            if solid != barSolid { withAnimation(.easeOut(duration: 0.2)) { barSolid = solid } }
+            let next = min(1, max(0, (-y - 230) / 40))
+            if abs(next - band) > 0.01 { withAnimation(.easeOut(duration: 0.2)) { band = next } }
         }
         .ignoresSafeArea(edges: .top)
+        // iOS 26 keeps the system bar as see-through glass, so the band is drawn by us behind the
+        // system toolbar buttons (kept, so the edge swipe-back still works).
+        .overlay(alignment: .top) {
+            GeometryReader { g in
+                VStack(spacing: 0) {
+                    Text(event.title)
+                        .font(LZFont.display(15, 600, .headline))
+                        .foregroundStyle(p.ink)
+                        .lineLimit(1)
+                        .padding(.horizontal, 110)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                    Rectangle().fill(p.line).frame(height: 1.5)
+                }
+                .padding(.top, g.safeAreaInsets.top)
+                .background(p.canvas)
+                .frame(maxWidth: .infinity, alignment: .top)
+                .ignoresSafeArea(edges: .top)
+                .opacity(band)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
         .background(p.canvas)
         .safeAreaInset(edge: .bottom) { bottomBar(s) }
         .navigationBarTitleDisplayMode(.inline)
         // Transparent over the hero; solid canvas bar with the title once the hero has scrolled away.
-        .navigationTitle(barSolid ? event.title : "")
-        .toolbarBackground(p.canvas, for: .navigationBar)
-        .toolbarBackground(barSolid ? .visible : .hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { sheet = .share } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(app.t("share"))

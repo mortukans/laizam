@@ -62,10 +62,29 @@ jobs:
           TEST_RUNNER_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
         run: |
           mkdir -p "$RUNNER_TEMP/screenshots"
-          xcodebuild test             -project Laizam.xcodeproj             -scheme Laizam             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:LaizamUITests             -skip-testing:LaizamUITests/SmallScreenUITests             -resultBundlePath "$RUNNER_TEMP/Laizam-UI.xcresult"             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-ui.log" 2>&1 || true
+          xcodebuild test             -project Laizam.xcodeproj             -scheme Laizam             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:LaizamUITests             -skip-testing:LaizamUITests/SmallScreenUITests             -skip-testing:LaizamUITests/EJUVideoUITests             -resultBundlePath "$RUNNER_TEMP/Laizam-UI.xcresult"             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-ui.log" 2>&1 || true
           grep -E "error:|Test Case .* (failed|passed)|Executed [0-9]+ tests|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild-ui.log" | sort -u | head -150 || true
           ls "$RUNNER_TEMP/screenshots" | head -80 || true
           grep -qF "** TEST SUCCEEDED **" "$RUNNER_TEMP/xcodebuild-ui.log"
+
+      - name: Screen recording of the EJU stamp
+        if: always()
+        continue-on-error: true
+        working-directory: app
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -F "${{ steps.sim.outputs.name }} (" | grep -oE "[0-9A-F-]{36}" | head -1)
+          xcrun simctl boot "$UDID" 2>/dev/null || true
+          mkdir -p "$RUNNER_TEMP/screenshots"
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force "$RUNNER_TEMP/screenshots/R3_EJU_stamp.mp4" &
+          REC=$!
+          sleep 2
+          xcodebuild test -project Laizam.xcodeproj -scheme Laizam -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            -only-testing:LaizamUITests/EJUVideoUITests -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-video.log" 2>&1 || true
+          kill -INT $REC; wait $REC || true
+          grep -E "Test Case .* (failed|passed)" "$RUNNER_TEMP/xcodebuild-video.log" | sort -u || true
+          ls -la "$RUNNER_TEMP/screenshots/R3_EJU_stamp.mp4" || true
 
       - name: UI tests at 375 pt (iPhone SE)
         if: always()
