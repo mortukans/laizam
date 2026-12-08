@@ -132,6 +132,7 @@ struct TabBar: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityIdentifier("tab.\(tab.rawValue)")
         .animation(.spring(response: 0.3, dampingFraction: 0.5), value: on)
     }
 }

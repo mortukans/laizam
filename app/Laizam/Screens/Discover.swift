@@ -94,6 +94,7 @@ struct DiscoverScreen: View {
             }
             .buttonStyle(.plain)
             IconButton(symbol: "slider.horizontal.3", label: app.t("filters"), filled: app.filters.extraCount > 0) { showFilters = true }
+                .accessibilityIdentifier("deck.filters")
         }
         .padding(.horizontal, 16)
         .frame(minHeight: 56)
@@ -170,6 +171,7 @@ struct DiscoverScreen: View {
                     .background(p.card, in: Capsule()).overlay { Capsule().strokeBorder(p.ink, lineWidth: 2) }
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("deck.skip")
 
             Button { command = SwipeCommand(right: true) } label: {
                 Label(app.t("interested"), systemImage: "heart.fill").font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)
@@ -177,6 +179,7 @@ struct DiscoverScreen: View {
                     .background(p.brand, in: Capsule())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("deck.interested")
 
             Button { app.open(.event(top.id)) } label: {
                 Image(systemName: "info").font(.system(size: 17, weight: .bold)).foregroundStyle(p.ink).frame(width: 48, height: 48)
@@ -184,6 +187,7 @@ struct DiscoverScreen: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(app.t("details"))
+            .accessibilityIdentifier("deck.details")
         }
         .padding(.horizontal, 16)
         .padding(.top, 14)

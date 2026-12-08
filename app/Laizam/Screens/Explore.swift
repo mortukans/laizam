@@ -61,6 +61,7 @@ struct ExploreScreen: View {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(p.ink2)
                 TextField(app.t("searchPh"), text: $app.explore.query)
+                    .accessibilityIdentifier("explore.search")
                     .font(LZFont.body(16))
                     .focused($searching)
                     .submitLabel(.search)
