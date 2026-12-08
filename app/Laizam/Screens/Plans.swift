@@ -19,7 +19,7 @@ struct PlansScreen: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
     var ns: Namespace.ID
-    @State private var mode: PlansViewMode = .calendar
+    @AppStorage("plansMode") private var mode: PlansViewMode = .calendar
     @State private var filter: PlanStatus? = nil
     @State private var selected: Date = DateKit.today
     @State private var monthOffset = 0

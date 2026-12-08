@@ -30,6 +30,7 @@ struct EventDetailView: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     let event: Event
     @State private var sheet: DetailSheet? = nil
     @State private var showMenu = false
@@ -172,7 +173,11 @@ struct EventDetailView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .allowsHitTesting(false)
                 .accessibilityLabel("\(app.t("mapV")): \(c.name)")
-                Button { sheet = .external } label: { Label(app.t("route"), systemImage: "location.north.fill") }.buttonStyle(LZButtonStyle(kind: .secondary))
+                Button {
+                    // Directions open Apple Maps for the venue; closing Maps returns to this screen.
+                    let q = "\(event.venue), \(event.addr), \(c.name)".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+                    if let url = URL(string: "http://maps.apple.com/?daddr=\(q)") { openURL(url) }
+                } label: { Label(app.t("route"), systemImage: "location.north.fill") }.buttonStyle(LZButtonStyle(kind: .secondary))
             } else {
                 BannerView(kind: .info, symbol: "info.circle", text: app.t("noGeo", ["n": "1"]))
             }

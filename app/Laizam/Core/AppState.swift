@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// Single source of truth for the prototype-level app. In-memory only: add persistence (SwiftData) and the API layer here.
 @MainActor
@@ -50,6 +51,13 @@ final class AppState: ObservableObject {
     var confettiOrigin = CGPoint(x: 200, y: 300)
     /// Global frames reported by views (ticket stub, Mani plāni tab icon). Not published on purpose.
     var frames: [String: CGRect] = [:]
+
+    private var autosave: AnyCancellable?
+
+    init() {
+        Persistence.load(into: self)
+        autosave = Persistence.autosave(self)
+    }
 
     // MARK: Copy
     var langIndex: Int { ["lv", "en", "ru"].firstIndex(of: lang) ?? 0 }

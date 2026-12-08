@@ -73,16 +73,16 @@ struct OnboardingView: View {
         VStack(spacing: 8) {
             switch step {
             case 0:
-                Button(app.t("start")) { next() }.buttonStyle(LZButtonStyle())
+                Button(app.t("start")) { next() }.buttonStyle(LZButtonStyle()).accessibilityIdentifier("ob.primary")
                 Button(app.t("obHow")) { showHow = true }.buttonStyle(LZButtonStyle(kind: .text))
             case 5:
-                Button(app.t("readyCta")) { next() }.buttonStyle(LZButtonStyle())
+                Button(app.t("readyCta")) { next() }.buttonStyle(LZButtonStyle()).accessibilityIdentifier("ob.primary")
             case 6:
-                Button(app.t("accGuest")) { next() }.buttonStyle(LZButtonStyle())
+                Button(app.t("accGuest")) { next() }.buttonStyle(LZButtonStyle()).accessibilityIdentifier("ob.primary")
                 Button(app.t("accApple")) {}.buttonStyle(LZButtonStyle(kind: .secondary)).disabled(true)
                 Text(app.t("accSoon")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
             default:
-                Button(step == 3 && !app.interests.isEmpty ? "\(app.t("next")) · \(app.interests.count)" : app.t("next")) { next() }.buttonStyle(LZButtonStyle())
+                Button(step == 3 && !app.interests.isEmpty ? "\(app.t("next")) · \(app.interests.count)" : app.t("next")) { next() }.buttonStyle(LZButtonStyle()).accessibilityIdentifier("ob.primary")
             }
         }
         .padding(.horizontal, LZ.margin)

@@ -15,6 +15,9 @@ enum LaunchConfig {
 
     static var isUITest: Bool { args.contains("-uitest") }
 
+    /// True when the app is the host of the unit-test bundle.
+    static var isUnitTest: Bool { NSClassFromString("XCTestCase") != nil }
+
     static func value(_ key: String) -> String? {
         guard isUITest, let i = args.firstIndex(of: "-" + key), i + 1 < args.count else { return nil }
         return args[i + 1]
