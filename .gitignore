@@ -15,3 +15,6 @@ app/fastlane/README.md
 app/Laizam/Info.plist
 __pycache__/
 *.keychain-db
+design-review/*.zip
+design-review/*/screens/
+design-review/*/contact-sheet.png
