@@ -50,6 +50,10 @@ struct Event: Identifiable, Hashable {
     let bg: String
     let fg: String
     let accent: String
+    /// Official event / ticket page. nil for DEMO events → the explanatory sheet is shown instead.
+    var ticketURL: URL? = nil
+    /// Page the information was taken from (Informācijas avots).
+    var sourceURL: URL? = nil
 
     static func == (a: Event, b: Event) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }

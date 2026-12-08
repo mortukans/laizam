@@ -9,6 +9,8 @@ struct DiscoverTab: View {
         NavigationStack(path: $app.pathDiscover) {
             DiscoverScreen(ns: ns)
                 .toolbar(.hidden, for: .navigationBar)
+                .safeAreaInset(edge: .bottom, spacing: 0) { TabBar() }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
                 .navigationDestination(for: Route.self) { RouteView(route: $0, ns: ns) }
         }
     }
@@ -41,7 +43,7 @@ final class TiltModel: ObservableObject {
 struct DiscoverScreen: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lzReduceMotion) private var reduceMotion
     var ns: Namespace.ID
     @State private var showFilters = false
     @State private var command: SwipeCommand? = nil
@@ -85,7 +87,7 @@ struct DiscoverScreen: View {
             Spacer(minLength: 4)
             Button { showFilters = true } label: {
                 HStack(spacing: 6) {
-                    Image(systemName: "mappin.and.ellipse").font(.system(size: 14, weight: .semibold))
+                    Image(systemName: "mappin").font(.system(size: 14, weight: .semibold))
                     Text(filterLabel).font(LZFont.body(15, 700, .subheadline)).lineLimit(1)
                     Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold))
                 }
@@ -166,7 +168,11 @@ struct DiscoverScreen: View {
             .accessibilityLabel(app.t("undo"))
 
             Button { command = SwipeCommand(right: false) } label: {
-                Label(app.t("skip"), systemImage: "xmark").font(LZFont.body(16, 700)).foregroundStyle(p.ink).lineLimit(1)
+                ViewThatFits(in: .horizontal) {
+                    Label(app.t("skip"), systemImage: "xmark")
+                    Text(app.t("skip")).minimumScaleFactor(0.8)
+                }
+                .font(LZFont.body(16, 700)).foregroundStyle(p.ink).lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(p.card, in: Capsule()).overlay { Capsule().strokeBorder(p.ink, lineWidth: 2) }
             }
@@ -174,7 +180,11 @@ struct DiscoverScreen: View {
             .accessibilityIdentifier("deck.skip")
 
             Button { command = SwipeCommand(right: true) } label: {
-                Label(app.t("interested"), systemImage: "heart.fill").font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)
+                ViewThatFits(in: .horizontal) {
+                    Label(app.t("interested"), systemImage: "heart.fill")
+                    Text(app.t("interested")).minimumScaleFactor(0.8)
+                }
+                .font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(p.brand, in: Capsule())
             }
@@ -247,7 +257,7 @@ struct SwipeCommand: Equatable {
 /// The draggable top card: 1:1 drag, threshold tick, stamps, sheen, tilt, tear-off on commit.
 struct SwipeCard: View {
     @EnvironmentObject private var app: AppState
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lzReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     let event: Event
     var ns: Namespace.ID

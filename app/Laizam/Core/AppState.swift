@@ -440,7 +440,7 @@ final class AppState: ObservableObject {
         stickers.formUnion(fresh)
         if let first = Sticker.all.first(where: { fresh.contains($0.id) }) {
             Task { [weak self] in
-                try? await Task.sleep(nanoseconds: 800_000_000)
+                try? await Task.sleep(nanoseconds: 1_400_000_000)
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { self?.newSticker = first }
                 self?.confettiCount += 1
                 Haptics.notify(.success)

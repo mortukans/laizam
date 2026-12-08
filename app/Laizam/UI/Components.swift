@@ -44,7 +44,7 @@ struct Wordmark: View {
 
 // MARK: - Buttons, chips, pills
 
-enum LZButtonKind { case primary, going, secondary, text, danger }
+enum LZButtonKind { case primary, going, secondary, text, link, danger }
 
 struct LZButtonStyle: ButtonStyle {
     @Environment(\.palette) private var p
@@ -59,15 +59,16 @@ struct LZButtonStyle: ButtonStyle {
         case .primary: fg = p.onBrand; bg = p.brand
         case .going: fg = p.onGo; bg = p.go
         case .secondary: fg = p.ink; bg = p.card
-        case .text: fg = p.ink; bg = .clear
+        case .text, .link: fg = p.ink; bg = .clear
         case .danger: fg = p.canvas; bg = p.err
         }
         return configuration.label
             .font(LZFont.body(16, 700))
-            .underline(kind == .text)
+            .underline(kind == .text || kind == .link)
             .foregroundStyle(fg)
-            .padding(.horizontal, 20)
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: kind == .text ? 44 : 54)
+            .padding(.horizontal, kind == .link ? 0 : 20)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: kind == .text || kind == .link ? 44 : 54,
+                   alignment: kind == .link ? .leading : .center)
             .background(bg, in: RoundedRectangle(cornerRadius: LZ.rButton, style: .continuous))
             .overlay {
                 if kind == .secondary {
@@ -266,8 +267,9 @@ struct Thumb: View {
     var size: CGFloat = 84
     var radius: CGFloat = 14
     var body: some View {
+        // Crop from the top so poster titles stay readable (design review: "TRĪS MĀSAS" was cut).
         PosterView(event: event, fit: false)
-            .frame(width: size, height: size)
+            .frame(width: size, height: size, alignment: .top)
             .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
 }
@@ -495,7 +497,14 @@ struct EventRow: View {
                             StatusPills(event: event)
                         }
                         if planMode, let key = app.conflictKey(event) {
-                            Pill(text: app.t(key), kind: .warn, symbol: "exclamationmark.triangle")
+                            Label(app.t(key), systemImage: "exclamationmark.triangle")
+                                .font(LZFont.body(13, 700, .footnote))
+                                .foregroundStyle(p.warn)
+                                .lineLimit(2)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.horizontal, 8).padding(.vertical, 5)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(p.warnTint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                         }
                     }
                     Spacer(minLength: 0)
@@ -575,7 +584,7 @@ struct ToastView: View {
 
 /// Plays a bundled Lottie JSON. Shows the last frame (middle frame for loops) with Reduce Motion.
 struct LottieBox: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lzReduceMotion) private var reduceMotion
     @Environment(\.palette) private var p
     let name: String
     var loop = false
@@ -585,7 +594,8 @@ struct LottieBox: View {
     var body: some View {
         Group {
             #if canImport(Lottie)
-            LottiePlayer(name: name, loop: loop, still: reduceMotion)
+            LottiePlayer(name: name, loop: loop, still: reduceMotion, palette: p)
+                .id(p.isDark)
             #else
             TickShape().stroke(p.brand, style: StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round)).padding(40)
             #endif
@@ -600,6 +610,20 @@ struct LottiePlayer: UIViewRepresentable {
     let name: String
     let loop: Bool
     let still: Bool
+    var palette: Palette = .light
+
+    /// The files name their fills and strokes by colour role. In dark mode those roles are remapped
+    /// to the dark tokens (design review round 1: ink strokes vanished on the dark canvas).
+    private func recolor(_ view: LottieAnimationView) {
+        guard palette.isDark else { return }
+        let roles: [(String, Color)] = [("ink", palette.ink), ("ink2", palette.ink2), ("card", palette.card), ("line", palette.line)]
+        for (role, color) in roles {
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a)
+            view.setValueProvider(ColorValueProvider(LottieColor(r: Double(r), g: Double(g), b: Double(b), a: Double(a))),
+                                  keypath: AnimationKeypath(keypath: "**.\(role).Color"))
+        }
+    }
 
     func makeUIView(context: Context) -> UIView {
         let host = UIView()
@@ -607,6 +631,7 @@ struct LottiePlayer: UIViewRepresentable {
         if let url = Res.url(name, "json") {
             view.animation = LottieAnimation.filepath(url.path)
         }
+        recolor(view)
         view.contentMode = .scaleAspectFit
         view.loopMode = loop ? .loop : .playOnce
         view.backgroundBehavior = .pauseAndRestore
@@ -634,7 +659,7 @@ struct LottiePlayer: UIViewRepresentable {
 
 /// Ticket-punch confetti. Bump `trigger` to fire a burst from `origin`.
 struct ConfettiView: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lzReduceMotion) private var reduceMotion
     let trigger: Int
     let origin: CGPoint
 

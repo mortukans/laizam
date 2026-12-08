@@ -8,6 +8,8 @@ struct PlansTab: View {
         NavigationStack(path: $app.pathPlans) {
             PlansScreen(ns: ns)
                 .toolbar(.hidden, for: .navigationBar)
+                .safeAreaInset(edge: .bottom, spacing: 0) { TabBar() }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
                 .navigationDestination(for: Route.self) { RouteView(route: $0, ns: ns) }
         }
     }

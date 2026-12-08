@@ -183,7 +183,7 @@ struct OnboardingView: View {
 
 struct PosterCollage: View {
     @EnvironmentObject private var app: AppState
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.lzReduceMotion) private var reduceMotion
     @State private var float = false
 
     var body: some View {
@@ -302,7 +302,9 @@ struct CityPicker: View {
                     }
                 }
             }
-            BannerView(kind: .info, symbol: "location", text: app.t("locWhyP"))
+            if Features.location {
+                BannerView(kind: .info, symbol: "location", text: app.t("locWhyP"))
+            }
         }
     }
 }
@@ -338,7 +340,10 @@ struct InterestGrid: View {
             VStack(alignment: .leading, spacing: 10) {
                 Image(systemName: c.symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(on ? p.onBrand : p.ink).frame(width: 36, height: 36)
                     .background(on ? p.brand : p.tint, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                Text(c.names[app.langIndex]).font(LZFont.body(14, 700, .subheadline)).foregroundStyle(on ? p.canvas : p.ink).multilineTextAlignment(.leading).lineLimit(2)
+                Text(c.names[app.langIndex]).font(LZFont.body(14, 700, .subheadline)).foregroundStyle(on ? p.canvas : p.ink).multilineTextAlignment(.leading)
+                    .lineLimit(c.names[app.langIndex].contains(" ") ? 2 : 1)
+                    .minimumScaleFactor(0.7)
+                    .allowsTightening(true)
             }
             .padding(12)
             .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)

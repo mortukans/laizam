@@ -1,4 +1,5 @@
 import SwiftUI
+import SafariServices
 import MapKit
 
 struct RouteView: View {
@@ -33,6 +34,8 @@ struct EventDetailView: View {
     @Environment(\.openURL) private var openURL
     let event: Event
     @State private var sheet: DetailSheet? = nil
+    @State private var web: WebLink? = nil
+    @State private var barSolid = false
     @State private var showMenu = false
     @State private var showPoster = false
     @State private var expanded = false
@@ -50,12 +53,23 @@ struct EventDetailView: View {
                 .accessibilityLabel(app.t("posterView"))
                 content(s)
             }
+            .background(GeometryReader { g in
+                Color.clear.preference(key: DetailScrollKey.self, value: g.frame(in: .named("detailScroll")).minY)
+            })
+        }
+        .coordinateSpace(name: "detailScroll")
+        .onPreferenceChange(DetailScrollKey.self) { y in
+            let solid = y < -250
+            if solid != barSolid { withAnimation(.easeOut(duration: 0.2)) { barSolid = solid } }
         }
         .ignoresSafeArea(edges: .top)
         .background(p.canvas)
         .safeAreaInset(edge: .bottom) { bottomBar(s) }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
+        // Transparent over the hero; solid canvas bar with the title once the hero has scrolled away.
+        .navigationTitle(barSolid ? event.title : "")
+        .toolbarBackground(p.canvas, for: .navigationBar)
+        .toolbarBackground(barSolid ? .visible : .hidden, for: .navigationBar)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button { sheet = .share } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(app.t("share"))
@@ -69,6 +83,7 @@ struct EventDetailView: View {
         .sheet(item: $sheet) { which in
             sheetView(which).environmentObject(app).environment(\.palette, p)
         }
+        .sheet(item: $web) { SafariView(url: $0.url).ignoresSafeArea() }
         .fullScreenCover(isPresented: $showPoster) {
             ZStack(alignment: .topTrailing) {
                 Color(hex: "#0B0816").ignoresSafeArea()
@@ -77,6 +92,11 @@ struct EventDetailView: View {
             }
             .environment(\.palette, p)
         }
+    }
+
+    /// Real links open in Safari View Controller (closing it returns here); DEMO events have none.
+    private func openExternal(_ url: URL?) {
+        if let url { web = WebLink(url: url) } else { sheet = .external }
     }
 
     // MARK: Content
@@ -107,7 +127,7 @@ struct EventDetailView: View {
             block(app.t("dOrg")) { Text(event.org).font(LZFont.body(16, 600)).foregroundStyle(p.ink) }
             sourceBlock
             Button { sheet = .report } label: { Label(app.t("report"), systemImage: "flag") }
-                .buttonStyle(LZButtonStyle(kind: .text, fullWidth: false))
+                .buttonStyle(LZButtonStyle(kind: .link, fullWidth: false))
         }
         .padding(.horizontal, LZ.margin)
         .padding(.top, 16)
@@ -170,6 +190,7 @@ struct EventDetailView: View {
                     Marker(event.venue, coordinate: coordinate).tint(p.brand)
                 }
                 .frame(height: 160)
+                .background(p.infoTint)
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .allowsHitTesting(false)
                 .accessibilityLabel("\(app.t("mapV")): \(c.name)")
@@ -189,7 +210,7 @@ struct EventDetailView: View {
             if app.lang != "lv" { Pill(text: "\(app.t("origLang")) · LV", kind: .line) }
             Text(event.desc).font(LZFont.body(16)).foregroundStyle(p.ink).lineLimit(expanded ? nil : 3)
             Button(app.t(expanded ? "readLess" : "readMore")) { withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() } }
-                .buttonStyle(LZButtonStyle(kind: .text, fullWidth: false))
+                .buttonStyle(LZButtonStyle(kind: .link, fullWidth: false))
         }
     }
 
@@ -202,7 +223,7 @@ struct EventDetailView: View {
                     Image(systemName: "ticket").foregroundStyle(p.ink)
                 }
                 Text(app.t("ticketNote")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
-                Button { sheet = .external } label: {
+                Button { openExternal(event.ticketURL) } label: {
                     Label(app.t(event.price.type == .free ? "official" : "checkTickets"), systemImage: "arrow.up.right.square")
                 }
                 .buttonStyle(LZButtonStyle(kind: .secondary))
@@ -214,7 +235,7 @@ struct EventDetailView: View {
 
     private var sourceBlock: some View {
         block(app.t("dSource")) {
-            Button { sheet = .external } label: {
+            Button { openExternal(event.sourceURL) } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "globe").foregroundStyle(p.ink)
                     VStack(alignment: .leading, spacing: 2) {
@@ -524,4 +545,21 @@ struct ShareTicketSheet: View {
             rendered = renderer.uiImage
         }
     }
+}
+
+struct WebLink: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
+/// In-app browser for official, ticket and source pages.
+struct SafariView: UIViewControllerRepresentable {
+    let url: URL
+    func makeUIViewController(context: Context) -> SFSafariViewController { SFSafariViewController(url: url) }
+    func updateUIViewController(_ vc: SFSafariViewController, context: Context) {}
+}
+
+private struct DetailScrollKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
