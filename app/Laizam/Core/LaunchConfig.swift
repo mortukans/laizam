@@ -10,6 +10,11 @@ import SwiftUI
 ///     -dusk auto|on|off       Šovakar palette (default off, so light shots are stable)
 ///     -seed plans             pre-fill Mani plāni (going, interested, multi-session, TBA, cancelled)
 ///     -tab discover|explore|plans|profile
+///     -open e03               push that event's detail on the current tab
+///     -quick today            Atklāt "Šodien" quick filter (puts tonight's events on top)
+///     -reduceMotion YES       behave as if Reduce Motion is on
+///     -front e01              put that event on top of the deck
+///     -route submit           open Pievienot pasākumu; -submitStep N starts it at step N
 enum LaunchConfig {
     static let args = ProcessInfo.processInfo.arguments
 
@@ -22,6 +27,8 @@ enum LaunchConfig {
         guard isUITest, let i = args.firstIndex(of: "-" + key), i + 1 < args.count else { return nil }
         return args[i + 1]
     }
+
+    static var reduceMotion: Bool { value("reduceMotion") == "YES" }
 
     static var colorScheme: ColorScheme? {
         switch value("scheme") {
@@ -53,5 +60,21 @@ enum LaunchConfig {
             app.stickers = ["first", "going", "explorer", "night", "full"]
         }
         if let t = value("tab"), let tab = AppTab(rawValue: t) { app.tab = tab }
+        if value("quick") == "today" { app.filters.when = .today }
+        if let f = value("front"), app.event(f) != nil { app.front = f }
+        if let id = value("open"), app.event(id) != nil { app.open(.event(id)) }
+        if value("route") == "submit" { app.open(.submit) }
+    }
+}
+
+private struct LZReduceMotionKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// System Reduce Motion, or the -reduceMotion YES launch argument (screenshot runs).
+    var lzReduceMotion: Bool {
+        get { self[LZReduceMotionKey.self] }
+        set { self[LZReduceMotionKey.self] = newValue }
     }
 }

@@ -161,5 +161,5 @@ enum Haptics {
 /// Placeholder UI sounds. The prototype synthesises its sounds; ship real audio files here and respect the silent switch.
 enum Sound {
     static var enabled = true
-    static func tick() { if enabled { AudioServicesPlaySystemSound(1104) } }
+    static func tick() { if enabled && Features.sounds { AudioServicesPlaySystemSound(1104) } }
 }

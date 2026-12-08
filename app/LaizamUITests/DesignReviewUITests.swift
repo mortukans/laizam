@@ -91,7 +91,7 @@ final class DesignReviewUITests: XCTestCase {
         Shot.save(app, "J04_atklat_dark")
         app.terminate()
 
-        app = launch(["-dusk", "on"])
+        app = launch(["-dusk", "on", "-quick", "today", "-front", "e01"])
         XCTAssertTrue(app.buttons["deck.interested"].waitForExistence(timeout: 15))
         settle(1.5)
         Shot.save(app, "K01_sovakar_dusk")
@@ -145,10 +145,12 @@ final class DesignReviewUITests: XCTestCase {
         Shot.save(app, "F01b_plans_day_agenda")
         app.swipeDown()
 
-        tap(app.buttons["Saraksts"])
-        settle(1.0)
-        Shot.save(app, "F02_plans_list_conflict_cancelled")
+        app.terminate()
 
+        let list = launch(["-seed", "plans", "-tab", "plans", "-plansMode", "list"])
+        XCTAssertTrue(list.buttons["Kalendārs"].waitForExistence(timeout: 15))
+        settle(1.5)
+        Shot.save(list, "F02_plans_list_conflict_cancelled")
     }
 
     func testK_Wallet() {
@@ -219,5 +221,91 @@ final class DesignReviewUITests: XCTestCase {
             Shot.save(plans, "J0\(lang == "en" ? 6 : 7)b_plans_\(lang)")
             plans.terminate()
         }
+    }
+    // MARK: Round 2 additions
+
+    func testE_SessionPicker() {
+        let app = launch(["-seed", "plans", "-open", "e03"])
+        let going = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Plānoju iet'")).firstMatch
+        tap(going, 15)
+        settle(1.2)
+        Shot.save(app, "E06_session_picker")
+    }
+
+    func testE_CancelledAndPostponed() {
+        var app = launch(["-seed", "plans", "-open", "e13"])
+        settle(3)
+        Shot.save(app, "E09_detail_cancelled")
+        app.terminate()
+        app = launch(["-open", "e14"])
+        settle(3)
+        Shot.save(app, "E10_detail_postponed")
+    }
+
+    func testE_GoingStamp() {
+        let app = launch(["-seed", "plans", "-open", "e08"])
+        let going = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Plānoju iet'")).firstMatch
+        XCTAssertTrue(going.waitForExistence(timeout: 15))
+        settle(1.0)
+        going.tap()
+        Thread.sleep(forTimeInterval: 0.12)
+        Shot.save(app, "E_EJU_stamp_mid_animation")
+        settle(1.5)
+        Shot.save(app, "E_EJU_after")
+    }
+
+    func testG_Validation() {
+        var app = launch(["-route", "submit"])
+        tap(app.buttons["Sākt"], 15)
+        settle(0.8)
+        tap(app.buttons["Turpināt"])
+        settle(1.0)
+        Shot.save(app, "G13_submit_validation_errors")
+        app.terminate()
+
+        app = launch(["-route", "submit", "-submitStep", "5"])
+        tap(app.buttons["Turpināt"], 15)
+        settle(1.0)
+        Shot.save(app, "G06_submit_image_required")
+    }
+
+    func testK_LottieDark() {
+        var app = launch(["-tab", "plans", "-plansMode", "calendar"], scheme: "dark")
+        settle(3)
+        Shot.save(app, "F08_plans_empty_dark_lottie")
+        app.terminate()
+
+        app = launch(scheme: "dark")
+        let skip = app.buttons["deck.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 15))
+        for _ in 0..<20 where skip.exists && skip.isHittable {
+            skip.tap()
+            settle(0.7)
+        }
+        settle(1.5)
+        Shot.save(app, "C15_out_of_cards_dark_lottie")
+    }
+
+    func testJ_DynamicTypeXL() {
+        let xl = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXL"]
+        var app = launch(xl)
+        XCTAssertTrue(app.buttons["deck.interested"].waitForExistence(timeout: 15))
+        settle(1.5)
+        Shot.save(app, "J03_atklat_dynamic_type_XL")
+        app.terminate()
+        app = launch(xl + ["-open", "e01"])
+        settle(3)
+        Shot.save(app, "J03b_detail_dynamic_type_XL")
+    }
+
+    func testK_ReduceMotion() {
+        let app = launch(["-reduceMotion", "YES"])
+        XCTAssertTrue(app.buttons["deck.interested"].waitForExistence(timeout: 15))
+        settle(1.5)
+        app.buttons["deck.interested"].tap()
+        Thread.sleep(forTimeInterval: 0.35)
+        Shot.save(app, "C05_reduce_motion_no_stub_flight")
+        settle(1.2)
+        Shot.save(app, "C05b_reduce_motion_after")
     }
 }

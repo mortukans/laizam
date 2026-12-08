@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @State private var splashDone = LaunchConfig.isUITest
 
     var body: some View {
@@ -24,6 +25,7 @@ struct RootView: View {
         .coordinateSpace(name: "root")
         .onPreferenceChange(FrameKey.self) { app.frames.merge($0) { _, new in new } }
         .environment(\.palette, p)
+        .environment(\.lzReduceMotion, systemReduceMotion || LaunchConfig.reduceMotion)
         .tint(p.go)
         .animation(.easeInOut(duration: 0.6), value: app.duskActive)
         .task {
@@ -68,11 +70,7 @@ struct MainTabs: View {
                 ProfileTab().opacity(app.tab == .profile ? 1 : 0).allowsHitTesting(app.tab == .profile)
             }
             .animation(.easeOut(duration: 0.18), value: app.tab)
-            if pathIsEmpty {
-                TabBar().transition(.move(edge: .bottom))
-            }
         }
-        .animation(.easeOut(duration: 0.2), value: pathIsEmpty)
     }
 }
 
@@ -157,15 +155,18 @@ struct Overlays: View {
                         .position(x: geo.size.width / 2, y: geo.size.height * 0.4)
                 }
                 if let s = app.newSticker {
+                    Color.black.opacity(0.3).ignoresSafeArea().transition(.opacity)
                     VStack(spacing: 12) {
-                        Text(app.t("stickerNew").uppercased()).font(LZFont.body(12, 700, .caption1)).tracking(0.7).foregroundStyle(p.sun)
+                        Text(app.t("stickerNew").uppercased()).font(LZFont.body(12, 700, .caption1)).tracking(0.7).foregroundStyle(p.ink2)
                         StickerBadge(sticker: s, size: 88)
                         Text(app.t("stk_\(s.id)")).font(LZFont.display(16, 700, .headline))
                     }
-                    .foregroundStyle(p.canvas)
+                    .foregroundStyle(p.ink)
                     .padding(.horizontal, 28)
                     .padding(.vertical, 22)
-                    .background(p.ink, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .background(p.card, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(p.ink, lineWidth: 3) }
+                    .shadow(color: Color(hex: "#1A1333").opacity(0.25), radius: 18, y: 10)
                     .position(x: geo.size.width / 2, y: geo.size.height * 0.38)
                     .transition(.scale(scale: 0.3).combined(with: .opacity))
                     .accessibilityElement(children: .combine)

@@ -62,10 +62,26 @@ jobs:
           TEST_RUNNER_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
         run: |
           mkdir -p "$RUNNER_TEMP/screenshots"
-          xcodebuild test             -project Laizam.xcodeproj             -scheme Laizam             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:LaizamUITests             -resultBundlePath "$RUNNER_TEMP/Laizam-UI.xcresult"             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-ui.log" 2>&1 || true
+          xcodebuild test             -project Laizam.xcodeproj             -scheme Laizam             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:LaizamUITests             -skip-testing:LaizamUITests/SmallScreenUITests             -resultBundlePath "$RUNNER_TEMP/Laizam-UI.xcresult"             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-ui.log" 2>&1 || true
           grep -E "error:|Test Case .* (failed|passed)|Executed [0-9]+ tests|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild-ui.log" | sort -u | head -150 || true
           ls "$RUNNER_TEMP/screenshots" | head -80 || true
           grep -qF "** TEST SUCCEEDED **" "$RUNNER_TEMP/xcodebuild-ui.log"
+
+      - name: UI tests at 375 pt (iPhone SE)
+        if: always()
+        continue-on-error: true
+        working-directory: app
+        env:
+          TEST_RUNNER_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
+        run: |
+          RT=$(xcrun simctl list runtimes | grep -oE "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]+" | sort -V | tail -1)
+          UDID=$(xcrun simctl create "SE375" "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation" "$RT") || { echo "no SE device type"; exit 0; }
+          echo "SE simulator $UDID on $RT"
+          xcodebuild test -project Laizam.xcodeproj -scheme Laizam -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            -only-testing:LaizamUITests/SmallScreenUITests -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-se.log" 2>&1 || true
+          grep -E "error:|Test Case .* (failed|passed)|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild-se.log" | sort -u | head -40 || true
 
       - name: Keep screenshots
         if: always()

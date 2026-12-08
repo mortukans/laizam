@@ -31,7 +31,7 @@ struct SubmitEventView: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
     @Environment(\.dismiss) private var dismiss
-    @State private var step = 0
+    @State private var step = Int(LaunchConfig.value("submitStep") ?? "") ?? 0
     @State private var d = SubmitDraft()
     @State private var errors: [String: String] = [:]
     @State private var photo: PhotosPickerItem? = nil

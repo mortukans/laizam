@@ -9,6 +9,8 @@ struct ExploreTab: View {
         NavigationStack(path: $app.pathExplore) {
             ExploreScreen(ns: ns)
                 .toolbar(.hidden, for: .navigationBar)
+                .safeAreaInset(edge: .bottom, spacing: 0) { TabBar() }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
                 .navigationDestination(for: Route.self) { RouteView(route: $0, ns: ns) }
         }
     }
@@ -197,11 +199,15 @@ struct ExploreScreen: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Chip(label: app.t("filters"), symbol: "slider.horizontal.3", isOn: app.explore.extraCount > 0 || !app.explore.cities.isEmpty || app.explore.when != .any) { showFilters = true }
-                Picker("", selection: $mapMode) {
-                    Text(app.t("listV")).tag(false)
-                    Text(app.t("mapV")).tag(true)
+                if Features.mapView {
+                    Picker("", selection: $mapMode) {
+                        Text(app.t("listV")).tag(false)
+                        Text(app.t("mapV")).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                } else {
+                    Spacer(minLength: 0)
                 }
-                .pickerStyle(.segmented)
                 Menu {
                     Button(app.t("sortBest")) { sort = "best" }
                     Button(app.t("sortSoon")) { sort = "soon" }
