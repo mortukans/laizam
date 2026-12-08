@@ -9,7 +9,7 @@ const DELAY_MS = Number(process.env.SCRAPE_DELAY_MS ?? 1500);
 const lastHit = new Map();      // host -> timestamp
 const robotsCache = new Map();  // origin -> { disallow: string[], allow: string[] }
 
-export class Blocked extends Error {}
+export class Blocked extends Error { name = 'Blocked'; }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
