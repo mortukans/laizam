@@ -14,6 +14,7 @@ import SwiftUI
 ///     -quick today            Atklāt "Šodien" quick filter (puts tonight's events on top)
 ///     -reduceMotion YES       behave as if Reduce Motion is on
 ///     -front e01              put that event on top of the deck
+///     -data feed              use the live scraped feed instead of the DEMO set
 ///     -route submit           open Pievienot pasākumu; -submitStep N starts it at step N
 enum LaunchConfig {
     static let args = ProcessInfo.processInfo.arguments

@@ -7,8 +7,8 @@ enum PlanStatus { case interested, going }
 
 struct Price: Hashable {
     let type: PriceType
-    let min: Int?
-    let max: Int?
+    let min: Double?
+    let max: Double?
 }
 
 struct EventSession: Identifiable, Hashable {
@@ -54,6 +54,15 @@ struct Event: Identifiable, Hashable {
     var ticketURL: URL? = nil
     /// Page the information was taken from (Informācijas avots).
     var sourceURL: URL? = nil
+    /// Remote poster from the source (scraped feed). Bundled DEMO posters use `poster` instead.
+    var imageURL: URL? = nil
+    /// Real venue coordinates. Without them no pin is drawn (never a city centre).
+    var lat: Double? = nil
+    var lon: Double? = nil
+    /// Where the information was taken from, e.g. "Ticketshop".
+    var sourceName: String? = nil
+
+    var isDemo: Bool { !poster.isEmpty }
 
     static func == (a: Event, b: Event) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }

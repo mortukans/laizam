@@ -242,25 +242,7 @@ struct FlowLayout: Layout {
 
 // MARK: - Poster, ticket, rows
 
-/// Posters are never cropped on cards and heroes (fit on their own colour); thumbnails crop to fill.
-struct PosterView: View {
-    let event: Event
-    var fit = true
-
-    var body: some View {
-        ZStack {
-            Color(hex: event.bg)
-            if let img = Res.image(event.poster) {
-                Image(uiImage: img)
-                    .resizable()
-                    .aspectRatio(contentMode: fit ? .fit : .fill)
-            }
-        }
-        .clipped()
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("DEMO: \(event.title)")
-    }
-}
+// PosterView lives in UI/Posters.swift.
 
 struct Thumb: View {
     let event: Event
@@ -332,7 +314,7 @@ struct TicketStub: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(event.title).font(LZFont.display(20, 700, .title3)).foregroundStyle(p.ink).lineLimit(2)
             MetaLine(symbol: "calendar", text: app.dateLine(s), trailing: app.timeLine(s) ?? app.t("timeUnknown"), trailingMuted: app.timeLine(s) == nil)
-            MetaLine(symbol: "mappin.and.ellipse", text: "\(event.venue) · \(app.cityName(event.city))")
+            MetaLine(symbol: "mappin.and.ellipse", text: app.placeLine(event))
             HStack(spacing: 8) {
                 PricePill(event: event)
                 if let c = event.cats.first { Pill(text: app.cat(c), kind: .line) }
@@ -491,7 +473,7 @@ struct EventRow: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(event.title).font(LZFont.display(15, 600, .headline)).foregroundStyle(p.ink).lineLimit(2).multilineTextAlignment(.leading)
                         Text("\(app.dateLine(s)) · \(app.timeLine(s) ?? app.t(planMode ? "timeTba" : "timeUnknown"))").font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2).lineLimit(1)
-                        Text("\(event.venue) · \(app.cityName(event.city))").font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2).lineLimit(1)
+                        Text(app.placeLine(event)).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2).lineLimit(1)
                         HStack(spacing: 4) {
                             PricePill(event: event)
                             StatusPills(event: event)

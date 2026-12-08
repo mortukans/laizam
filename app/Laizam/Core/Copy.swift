@@ -41,6 +41,7 @@ let COPY: [String: [String]] = [
     "undo": ["Atsaukt", "Undo", "Отменить"],
     "seeAll": ["Skatīt visus", "See all", "Смотреть все"],
     "demoNote": ["Visi pasākumi šeit ir izdomāti DEMO piemēri.", "All events here are made-up DEMO examples.", "Все события здесь — вымышленные DEMO-примеры."],
+    "noImage": ["Attēls nav pieejams", "No image available", "Изображение недоступно"],
     "allLatvia": ["Visa Latvija", "All of Latvia", "Вся Латвия"],
     "edit": ["Rediģēt", "Edit", "Изменить"],
     "remove": ["Noņemt no plāniem", "Remove from plans", "Убрать из планов"],

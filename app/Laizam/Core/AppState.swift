@@ -26,7 +26,10 @@ final class AppState: ObservableObject {
     @Published var pathProfile: [Route] = []
 
     // MARK: Content and plans
-    let events: [Event] = Demo.events()
+    /// DEMO set for tests and until the first feed arrives; replaced by the scraped feed.
+    @Published var events: [Event] = Demo.events()
+    @Published var feedState: FeedState = .demo
+    enum FeedState { case demo, cached, live, failed }
     @Published var filters = Filters(cities: ["riga"])
     @Published var explore = Filters()
     @Published var seen: Set<String> = []
@@ -55,6 +58,11 @@ final class AppState: ObservableObject {
     private var autosave: AnyCancellable?
 
     init() {
+        // Cached feed before saved plans, so plans for feed events survive a relaunch.
+        if !LaunchConfig.isUITest && !LaunchConfig.isUnitTest, let cached = Feed.cached(), !cached.isEmpty {
+            events = cached
+            feedState = .cached
+        }
         Persistence.load(into: self)
         autosave = Persistence.autosave(self)
     }
@@ -83,6 +91,41 @@ final class AppState: ObservableObject {
 
     func cityName(_ id: String) -> String {
         Demo.cities.first { $0.id == id }?.name ?? id
+    }
+
+    /// "Venue · City", or just the venue when the city is unknown.
+    func placeLine(_ e: Event) -> String {
+        let city = cityName(e.city)
+        if e.venue.isEmpty { return city.isEmpty ? t("allLatvia") : city }
+        return city.isEmpty ? e.venue : "\(e.venue) · \(city)"
+    }
+
+    /// "12 €", "12,50 €" (EN: "12.50 €").
+    func euro(_ v: Double, sign: Bool = true) -> String {
+        let whole = v.rounded() == v
+        var s = whole ? String(Int(v)) : String(format: "%.2f", v)
+        if lang != "en" { s = s.replacingOccurrences(of: ".", with: ",") }
+        return sign ? "\(s) €" : s
+    }
+
+    // MARK: Feed
+    /// Cached feed first (instant), then the network. Tests keep the DEMO set.
+    func loadFeed() async {
+        guard LaunchConfig.value("data") == "feed" || (!LaunchConfig.isUITest && !LaunchConfig.isUnitTest) else { return }
+        if feedState == .demo, let cached = Feed.cached(), !cached.isEmpty {
+            events = cached
+            feedState = .cached
+        }
+        do {
+            let fresh = try await Feed.fetch()
+            guard !fresh.isEmpty else { return }
+            events = fresh
+            feedState = .live
+            offline = false
+            plans = plans.filter { id, _ in fresh.contains { $0.id == id } || events.contains { $0.id == id } }
+        } catch {
+            if feedState == .demo { feedState = .failed; offline = true }
+        }
     }
 
     func event(_ id: String) -> Event? { events.first { $0.id == id } }
@@ -182,9 +225,9 @@ final class AppState: ObservableObject {
         let p = e.price
         switch p.type {
         case .free: return t("free")
-        case .fixed: return "\(p.min ?? 0) €"
-        case .from: return "\(t("from")) \(p.min ?? 0) €"
-        case .range: return "\(p.min ?? 0)–\(p.max ?? 0) €"
+        case .fixed: return euro(p.min ?? 0)
+        case .from: return "\(t("from")) \(euro(p.min ?? 0))"
+        case .range: return "\(euro(p.min ?? 0, sign: false))–\(euro(p.max ?? 0))"
         case .unknown: return t("priceUnknown")
         }
     }
@@ -241,7 +284,7 @@ final class AppState: ObservableObject {
         case .upTo(let cap):
             if e.price.type == .unknown {
                 if !f.includeUnknownPrice { return false }
-            } else if e.price.type != .free && (e.price.min ?? 0) > cap {
+            } else if e.price.type != .free && (e.price.min ?? 0) > Double(cap) {
                 return false
             }
         }
@@ -286,7 +329,7 @@ final class AppState: ObservableObject {
         switch sort {
         case "soon": return list.sorted { nextSession($0).date < nextSession($1).date }
         case "cheap":
-            func cost(_ e: Event) -> Int { e.price.type == .unknown ? Int.max : (e.price.min ?? 0) }
+            func cost(_ e: Event) -> Double { e.price.type == .unknown ? .infinity : (e.price.min ?? 0) }
             return list.sorted { cost($0) < cost($1) }
         default: return list.sorted(by: byBest)
         }

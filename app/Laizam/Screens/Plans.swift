@@ -287,7 +287,7 @@ struct WalletTicket: View {
                 Thumb(event: event, size: 56, radius: 12)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(app.dateLine(s)) · \(app.timeLine(s) ?? app.t("timeTba"))").font(LZFont.body(14, 700, .subheadline)).lineLimit(2)
-                    Text("\(event.venue) · \(app.cityName(event.city))").font(LZFont.body(14, 400, .footnote)).opacity(0.85).lineLimit(1)
+                    Text(app.placeLine(event)).font(LZFont.body(14, 400, .footnote)).opacity(0.85).lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Text(app.priceText(event)).font(LZFont.display(13, 900, .footnote))
