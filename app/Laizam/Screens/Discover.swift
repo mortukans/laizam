@@ -172,6 +172,7 @@ struct DiscoverScreen: View {
                     Label(app.t("skip"), systemImage: "xmark")
                     Text(app.t("skip")).minimumScaleFactor(0.8)
                 }
+                .padding(.horizontal, 12)   // drop the icon before the text crowds the capsule
                 .font(LZFont.body(16, 700)).foregroundStyle(p.ink).lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(p.card, in: Capsule()).overlay { Capsule().strokeBorder(p.ink, lineWidth: 2) }
@@ -184,6 +185,7 @@ struct DiscoverScreen: View {
                     Label(app.t("interested"), systemImage: "heart.fill")
                     Text(app.t("interested")).minimumScaleFactor(0.8)
                 }
+                .padding(.horizontal, 12)
                 .font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(p.brand, in: Capsule())
