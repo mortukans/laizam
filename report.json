@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-08T22:55:10.239Z",
+  "sources": [
+    {
+      "id": "dailesteatris",
+      "name": "Dailes teātris",
+      "ok": true,
+      "raw": 176,
+      "kept": 176,
+      "rejected": 0,
+      "ms": 1267,
+      "reject_samples": []
+    },
+    {
+      "id": "jelgava",
+      "name": "Jelgavas pilsēta",
+      "ok": true,
+      "raw": 135,
+      "kept": 126,
+      "rejected": 9,
+      "ms": 15476,
+      "reject_samples": [
+        "past: Jelgavas 56. skolēnu spartakiāde tautas bumbā 2015.–2017. gadā dzimušajām meitenēm",
+        "past: Fizisko aktivitāšu nodarbība “Vesela mugura”",
+        "past: Jelgavas 56. skolēnu spartakiāde tautas bumbā 2015.–2017. gadā dzimušajām meitenēm",
+        "past: Klātienes/tiešsaistes seminārs 13-17 gadus veciem jauniešiem “Tavs ķermenis: kā saprast sevi, savas robežas un attiecības”",
+        "past: Ziemassvētku cepumu meistarklase"
+      ]
+    },
+    {
+      "id": "ticketshop",
+      "name": "Ticketshop",
+      "ok": true,
+      "raw": 150,
+      "kept": 150,
+      "rejected": 0,
+      "ms": 225360,
+      "reject_samples": []
+    },
+    {
+      "id": "visitjurmala",
+      "name": "Visit Jūrmala",
+      "ok": true,
+      "raw": 266,
+      "kept": 246,
+      "rejected": 20,
+      "ms": 4488,
+      "reject_samples": [
+        "past: Debesu koncertzāle | Dzintaru koncertzālē",
+        "past: Satikšanās saulrietā – vieta, kur saule nesteidzas rietēt | pie Dzintaru pludmales",
+        "past: Ziemassvētku vecīša namiņš | Dzintaru mežaparkā",
+        "past: Izstāde “Sveiciens no Jūrmalas!” | Jūrmalas muzejs",
+        "past: Jūrmalas Gaismas festivāls"
+      ]
+    },
+    {
+      "id": "zeit",
+      "name": "Zeit Cēsis",
+      "ok": true,
+      "raw": 13,
+      "kept": 13,
+      "rejected": 0,
+      "ms": 4601,
+      "reject_samples": []
+    }
+  ],
+  "total": 671,
+  "by_city": {
+    "jelgava": 110,
+    "riga": 286,
+    "jurmala": 245,
+    "liepaja": 9,
+    "cesis": 14,
+    "valmiera": 1,
+    "other": 5,
+    "daugavpils": 1
+  },
+  "by_category": {
+    "other": 137,
+    "art": 22,
+    "market": 1,
+    "workshop": 10,
+    "family": 42,
+    "theatre": 239,
+    "cinema": 16,
+    "music": 169,
+    "festival": 48,
+    "food": 24,
+    "party": 24,
+    "comedy": 14,
+    "nature": 69,
+    "sport": 28
+  }
+}
