@@ -33,7 +33,10 @@ jobs:
       - name: Previous feed (keeps a source's events if it fails tonight)
         run: |
           mkdir -p feed
-          git fetch origin feed --depth=1 2>/dev/null && git show origin/feed:events.json > feed/events.json 2>/dev/null || echo "no previous feed"
+          if git fetch origin feed --depth=1 2>/dev/null; then
+            git archive origin/feed | tar -x -C feed
+          else echo "no previous feed"; fi
+          ls -R feed | head
 
       - name: Install + test
         working-directory: scraper
@@ -53,12 +56,12 @@ jobs:
         run: |
           git config user.name "laizam-scraper"
           git config user.email "laizam-scraper@users.noreply.github.com"
-          cp feed/events.json feed/report.json "$RUNNER_TEMP/"
+          mkdir -p "$RUNNER_TEMP/out" && cp -r feed/events.json feed/report.json feed/state "$RUNNER_TEMP/out/" 2>/dev/null || cp feed/events.json feed/report.json "$RUNNER_TEMP/out/"
           git fetch origin feed --depth=1 2>/dev/null && git checkout -B feed origin/feed || git checkout --orphan feed
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp "$RUNNER_TEMP/events.json" "$RUNNER_TEMP/report.json" .
+          cp -r "$RUNNER_TEMP/out/." .
           printf '# LAIŽAM! event feed\n\nGenerated daily by .github/workflows/scrape.yml on main. Do not edit.\n' > README.md
-          git add events.json report.json README.md
+          git add -A
           git commit -qm "feed $(date -u +%F)" || { echo "no change"; exit 0; }
           git push -q origin feed

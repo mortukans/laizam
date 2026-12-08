@@ -25,7 +25,7 @@ const srcDir = path.join(ROOT, 'src', 'sources');
 const sources = [];
 for (const f of fs.readdirSync(srcDir).filter((f) => f.endsWith('.mjs')).sort()) {
   const mod = await import(pathToFileURL(path.join(srcDir, f)).href);
-  if (mod.default?.id && (!only || mod.default.id === only)) sources.push(mod.default);
+  if (mod.default?.id && (only ? mod.default.id === only : !mod.default.disabled)) sources.push(mod.default);
 }
 if (!sources.length) { console.error(only ? `no source "${only}"` : 'no sources'); process.exit(1); }
 
@@ -40,7 +40,12 @@ for (const src of sources) {
   const rejects = [];
   const entry = { id: src.id, name: src.name, ok: false, raw: 0, kept: 0, rejected: 0, ms: 0 };
   try {
-    const raws = await src.scrape();
+    const statePath = path.join(FEED_DIR, 'state', `${src.id}.json`);
+    let state = {};
+    try { state = JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch { /* first run */ }
+    const raws = await src.scrape({ state, today });
+    fs.mkdirSync(path.dirname(statePath), { recursive: true });
+    fs.writeFileSync(statePath, JSON.stringify(state));
     entry.raw = raws.length;
     const evs = raws.map((r) => normalize(r, src, now, rejects)).filter(Boolean);
     entry.kept = evs.length;

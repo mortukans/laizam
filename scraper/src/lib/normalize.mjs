@@ -54,9 +54,19 @@ export function categories(raw) {
 }
 
 /** "Rīga time" date parts of an ISO string; strings without a time give precision date_only. */
+const pad2 = (n) => String(n).padStart(2, '0');
+
 export function rigaParts(iso) {
   if (!iso) return null;
-  const s = String(iso).trim();
+  let s = String(iso).trim()
+    .replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/, (_, y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`)
+    .replace(/([+-])(\d):(\d{2})$/, '$10$2:$3');
+  // No timezone at all → the site means Riga wall-clock time.
+  const naive = s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{1,2}):(\d{2})(:\d{2}(\.\d+)?)?$/);
+  if (naive) {
+    const time = `${pad2(naive[2])}:${naive[3]}`;
+    return { date: naive[1], time: time === '00:00' ? null : time };
+  }
   const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s);
   const d = new Date(dateOnly ? s + 'T12:00:00Z' : s);
   if (Number.isNaN(d.getTime())) return null;
