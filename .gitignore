@@ -18,3 +18,5 @@ __pycache__/
 design-review/*.zip
 design-review/*/screens/
 design-review/*/contact-sheet.png
+feed/
+scraper/node_modules/

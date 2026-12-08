@@ -1,0 +1,56 @@
+import * as cheerio from 'cheerio';
+
+const EVENT_TYPES = /(^|:)(Event|MusicEvent|TheaterEvent|ScreeningEvent|ExhibitionEvent|Festival|ChildrensEvent|ComedyEvent|DanceEvent|SportsEvent|EducationEvent|SocialEvent|LiteraryEvent|FoodEvent|VisualArtsEvent|BusinessEvent|SaleEvent)$/;
+
+/** All schema.org Event objects embedded as JSON-LD in a page (handles @graph and arrays). */
+export function jsonLdEvents(html) {
+  const $ = cheerio.load(html);
+  const out = [];
+  const visit = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    const types = [].concat(node['@type'] ?? []);
+    if (types.some((t) => EVENT_TYPES.test(String(t)))) out.push(node);
+    if (node['@graph']) visit(node['@graph']);
+    if (node.itemListElement) visit([].concat(node.itemListElement).map((i) => i.item ?? i));
+  };
+  $('script[type="application/ld+json"]').each((_, el) => {
+    const txt = $(el).contents().text().trim();
+    if (!txt) return;
+    try { visit(JSON.parse(txt)); } catch {
+      // Some sites ship JSON-LD with stray control characters.
+      try { visit(JSON.parse(txt.replace(/[\u0000-\u001F]+/g, ' '))); } catch { /* skip */ }
+    }
+  });
+  return out;
+}
+
+const first = (v) => (Array.isArray(v) ? v[0] : v);
+
+/** schema.org Event → loose raw record understood by normalize(). */
+export function fromSchemaEvent(e, sourceUrl) {
+  const loc = first(e.location) ?? {};
+  const addr = typeof loc.address === 'string' ? { streetAddress: loc.address } : (loc.address ?? {});
+  const offer = first(e.offers) ?? {};
+  const img = first(e.image);
+  return {
+    title: e.name,
+    description: e.description,
+    start: e.startDate,
+    end: e.endDate,
+    venue: loc.name,
+    address: addr.streetAddress,
+    city: addr.addressLocality,
+    lat: loc.geo?.latitude, lon: loc.geo?.longitude,
+    priceMin: offer.lowPrice ?? offer.price,
+    priceMax: offer.highPrice,
+    currency: offer.priceCurrency,
+    free: e.isAccessibleForFree === true || e.isAccessibleForFree === 'true',
+    imageUrl: typeof img === 'string' ? img : img?.url,
+    url: e.url ? new URL(e.url, sourceUrl).href : sourceUrl,
+    ticketUrl: offer.url,
+    organizer: first(e.organizer)?.name,
+    status: e.eventStatus,
+    schemaType: [].concat(e['@type'] ?? [])[0],
+  };
+}

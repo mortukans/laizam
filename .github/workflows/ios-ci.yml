@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths-ignore:
       - "design/**"
+      - "scraper/**"
+      - ".github/workflows/scrape.yml"
       - "docs/**"
       - "*.md"
   pull_request:
