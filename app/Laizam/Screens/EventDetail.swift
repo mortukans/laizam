@@ -115,6 +115,22 @@ struct EventDetailView: View {
         }
     }
 
+    /// Feed events: their real coordinates. DEMO events: the city centre, as in the prototype.
+    private var venueCoordinate: CLLocationCoordinate2D? {
+        if let lat = event.lat, let lon = event.lon { return CLLocationCoordinate2D(latitude: lat, longitude: lon) }
+        if event.isDemo, event.hasGeo, let c = Demo.cities.first(where: { $0.id == event.city }) {
+            return CLLocationCoordinate2D(latitude: c.lat, longitude: c.lon)
+        }
+        return nil
+    }
+
+    /// "Ticketshop · ticketshop.lv" for feed events; the DEMO line otherwise.
+    private var sourceLine: String {
+        guard !event.isDemo else { return app.t("srcDemo") }
+        let host = event.sourceURL?.host()?.replacingOccurrences(of: "www.", with: "")
+        return [event.sourceName, host].compactMap { $0 }.joined(separator: " · ")
+    }
+
     /// Real links open in Safari View Controller (closing it returns here); DEMO events have none.
     private func openExternal(_ url: URL?) {
         if let url { web = WebLink(url: url) } else { sheet = .external }
@@ -133,14 +149,14 @@ struct EventDetailView: View {
             }
             Text(event.title).font(LZFont.display(26, 700, .title1)).foregroundStyle(p.ink)
             if event.status == .cancelled {
-                BannerView(kind: .err, symbol: "exclamationmark.triangle", title: app.t("cancelBanner"), text: "\(app.t("cancelP")) \(app.t("srcDemo"))")
+                BannerView(kind: .err, symbol: "exclamationmark.triangle", title: app.t("cancelBanner"), text: "\(app.t("cancelP")) \(sourceLine)")
             }
             if event.status == .postponed, let was = event.wasDate {
                 BannerView(kind: .warn, symbol: "clock", title: "\(app.t("postBanner")): \(app.longDate(s.date))", text: app.t("postP", ["d": app.shortDate(was)]))
             }
             fact("calendar", app.dateLine(s), app.timeLine(s) ?? app.t("timeUnknown"), muted: app.timeLine(s) == nil)
-            fact("mappin.and.ellipse", "\(event.venue) · \(app.cityName(event.city))", event.addr.isEmpty ? nil : event.addr)
-            fact("ticket", app.priceText(event), event.limited ? "\(app.t("limited")) (DEMO)" : nil)
+            fact("mappin.and.ellipse", app.placeLine(event), event.addr.isEmpty ? nil : event.addr)
+            fact("ticket", app.priceText(event), event.limited ? app.t("limited") : nil)
             if event.sessions.count > 1 { sessionsBlock }
             whereBlock
             aboutBlock
@@ -205,8 +221,7 @@ struct EventDetailView: View {
 
     private var whereBlock: some View {
         block(app.t("dWhere")) {
-            if event.hasGeo, let c = Demo.cities.first(where: { $0.id == event.city }) {
-                let coordinate = CLLocationCoordinate2D(latitude: c.lat, longitude: c.lon)
+            if let coordinate = venueCoordinate {
                 Map(initialPosition: .region(MKCoordinateRegion(center: coordinate, span: MKCoordinateSpan(latitudeDelta: 0.12, longitudeDelta: 0.12)))) {
                     Marker(event.venue, coordinate: coordinate).tint(p.brand)
                 }
@@ -214,10 +229,10 @@ struct EventDetailView: View {
                 .background(p.infoTint)
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .allowsHitTesting(false)
-                .accessibilityLabel("\(app.t("mapV")): \(c.name)")
+                .accessibilityLabel("\(app.t("mapV")): \(app.placeLine(event))")
                 Button {
                     // Directions open Apple Maps for the venue; closing Maps returns to this screen.
-                    let q = "\(event.venue), \(event.addr), \(c.name)".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+                    let q = "\(event.venue), \(event.addr), \(app.cityName(event.city))".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
                     if let url = URL(string: "http://maps.apple.com/?daddr=\(q)") { openURL(url) }
                 } label: { Label(app.t("route"), systemImage: "location.north.fill") }.buttonStyle(LZButtonStyle(kind: .secondary))
             } else {
@@ -260,7 +275,7 @@ struct EventDetailView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "globe").foregroundStyle(p.ink)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(app.t("srcDemo")).font(LZFont.body(16, 700)).foregroundStyle(p.ink)
+                        Text(sourceLine).font(LZFont.body(16, 700)).foregroundStyle(p.ink)
                         Text(event.verifiedDaysAgo.map { app.t("verified", ["d": app.shortDate(DateKit.day(-$0))]) } ?? app.t("notVerified"))
                             .font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
                     }
@@ -469,7 +484,7 @@ struct CalendarExportSheet: View {
                 Text(event.title).font(LZFont.display(15, 600, .headline)).foregroundStyle(p.ink)
                 MetaLine(symbol: "calendar", text: app.longDate(s.date))
                 MetaLine(symbol: "clock", text: app.timeLine(s) ?? app.t("timeUnknown"))
-                MetaLine(symbol: "mappin.and.ellipse", text: "\(event.venue) · \(app.cityName(event.city))")
+                MetaLine(symbol: "mappin.and.ellipse", text: app.placeLine(event))
             }
             .padding(16)
             .background(p.card, in: RoundedRectangle(cornerRadius: LZ.rCard, style: .continuous))
@@ -533,7 +548,7 @@ struct ShareTicketSheet: View {
         let going = app.plans[event.id]?.status == .going
         return StoryTicket(event: event,
                            dateText: "\(app.dateLine(s))\(app.timeLine(s).map { " · \($0)" } ?? "")",
-                           placeText: "\(event.venue) · \(app.cityName(event.city))",
+                           placeText: app.placeLine(event),
                            stampText: app.t(going ? "stampGo" : "stampI"),
                            going: going)
     }

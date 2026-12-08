@@ -14,6 +14,7 @@ struct LaizamApp: App {
                 .environmentObject(app)
                 .preferredColorScheme(LaunchConfig.colorScheme)
                 .onAppear { LaunchConfig.apply(to: app) }
+                .task { await app.loadFeed() }
         }
     }
 }

@@ -26,6 +26,7 @@ struct RootView: View {
         .onPreferenceChange(FrameKey.self) { app.frames.merge($0) { _, new in new } }
         .environment(\.palette, p)
         .environment(\.lzReduceMotion, systemReduceMotion || LaunchConfig.reduceMotion)
+        .environment(\.noImageLabel, app.t("noImage"))
         .tint(p.go)
         .animation(.easeInOut(duration: 0.6), value: app.duskActive)
         .task {

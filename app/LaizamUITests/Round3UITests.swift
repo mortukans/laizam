@@ -49,6 +49,39 @@ final class Round3UITests: XCTestCase {
     }
 }
 
+/// The live scraped feed: real posters (cropped a little) and the no-image illustration.
+final class LiveFeedUITests: XCTestCase {
+    func testLiveFeedScreens() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-lang", "lv", "-scheme", "light", "-data", "feed"]
+        app.launch()
+        let skip = app.buttons["deck.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 20))
+        Thread.sleep(forTimeInterval: 6)
+        for i in 0..<8 {
+            Shot.save(app, "L0\(i)_feed_card")
+            skip.tap()
+            Thread.sleep(forTimeInterval: 2.5)
+        }
+        app.buttons["deck.details"].tap()
+        Thread.sleep(forTimeInterval: 3)
+        Shot.save(app, "L10_feed_detail_top")
+        app.swipeUp(); app.swipeUp()
+        Thread.sleep(forTimeInterval: 1)
+        Shot.save(app, "L11_feed_detail_bottom")
+        app.terminate()
+
+        let ex = XCUIApplication()
+        ex.launchArguments = ["-uitest", "-lang", "lv", "-scheme", "light", "-data", "feed", "-tab", "explore"]
+        ex.launch()
+        Thread.sleep(forTimeInterval: 8)
+        Shot.save(ex, "L20_feed_izpetit")
+        ex.swipeUp()
+        Thread.sleep(forTimeInterval: 2)
+        Shot.save(ex, "L21_feed_izpetit_shelves")
+    }
+}
+
 /// Run alone while CI screen-records the simulator (EJU stamp moment).
 final class EJUVideoUITests: XCTestCase {
     func testGoingStampForVideo() {

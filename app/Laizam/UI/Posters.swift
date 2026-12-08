@@ -1,0 +1,185 @@
+import SwiftUI
+import UIKit
+
+/// Event image.
+/// - DEMO events: the bundled poster, aspect-fit on its own colour (thumbnails fill).
+/// - Feed events: the source's poster, filled into the frame — but only when that needs a small
+///   crop (≤ 25 % of either side). A photo that would need more cropping, a missing image or a
+///   failed download shows `PosterIllustration` instead. Owner's rule, 2026-12-09.
+struct PosterView: View {
+    let event: Event
+    var fit = true
+
+    var body: some View {
+        if event.isDemo {
+            ZStack {
+                Color(hex: event.bg)
+                if let img = Res.image(event.poster) {
+                    Image(uiImage: img)
+                        .resizable()
+                        .aspectRatio(contentMode: fit ? .fit : .fill)
+                }
+            }
+            .clipped()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("DEMO: \(event.title)")
+        } else {
+            RemotePoster(event: event)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(event.title)
+        }
+    }
+}
+
+/// How much of a picture may be cut away to fill a frame. 0.75 = up to 25 % of one side.
+enum PosterFit {
+    static let minKept: CGFloat = 0.75
+
+    /// Share of the picture that stays visible when it is scaled to fill `frame`.
+    static func kept(image: CGSize, frame: CGSize) -> CGFloat {
+        guard image.width > 0, image.height > 0, frame.width > 0, frame.height > 0 else { return 0 }
+        let a = image.width / image.height
+        let b = frame.width / frame.height
+        return min(a, b) / max(a, b)
+    }
+
+    static func fits(image: CGSize, frame: CGSize) -> Bool { kept(image: image, frame: frame) >= minKept }
+}
+
+/// Small in-memory cache so a poster decodes once while the user swipes.
+@MainActor
+final class PosterCache {
+    static let shared = PosterCache()
+    private let cache = NSCache<NSURL, UIImage>()
+    private var failed: Set<URL> = []
+
+    func image(_ url: URL) -> UIImage? { cache.object(forKey: url as NSURL) }
+    func didFail(_ url: URL) -> Bool { failed.contains(url) }
+
+    func load(_ url: URL) async -> UIImage? {
+        if let hit = image(url) { return hit }
+        if failed.contains(url) { return nil }
+        var req = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 20)
+        req.setValue("image/*", forHTTPHeaderField: "Accept")
+        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+              (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
+              let img = UIImage(data: data) else {
+            failed.insert(url)
+            return nil
+        }
+        cache.setObject(img, forKey: url as NSURL)
+        return img
+    }
+}
+
+struct RemotePoster: View {
+    let event: Event
+    @State private var image: UIImage?
+    @State private var done = false
+
+    var body: some View {
+        GeometryReader { g in
+            ZStack {
+                if let image, PosterFit.fits(image: image.size, frame: g.size) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: g.size.width, height: g.size.height)
+                        .clipped()
+                        .transition(.opacity)
+                } else if done || event.imageURL == nil {
+                    PosterIllustration(event: event, compact: min(g.size.width, g.size.height) < 160)
+                } else {
+                    Color(hex: event.bg)
+                    ProgressView().tint(Color(hex: event.fg))
+                }
+            }
+            .animation(.easeOut(duration: 0.25), value: image != nil)
+        }
+        .task(id: event.imageURL) {
+            guard let url = event.imageURL else { done = true; return }
+            if let hit = PosterCache.shared.image(url) { image = hit; done = true; return }
+            image = await PosterCache.shared.load(url)
+            done = true
+        }
+    }
+}
+
+private struct NoImageLabelKey: EnvironmentKey { static let defaultValue = "" }
+
+extension EnvironmentValues {
+    /// Localised "Attēls nav pieejams", set once at the root (the illustration is also rendered
+    /// inside ImageRenderer, where the AppState environment object isn't available).
+    var noImageLabel: String {
+        get { self[NoImageLabelKey.self] }
+        set { self[NoImageLabelKey.self] = newValue }
+    }
+}
+
+/// Designed stand-in for a missing or unusable poster: the category colour, its icon on a tilted
+/// ticket sticker, ticket-punch confetti, and a small "no image" label.
+struct PosterIllustration: View {
+    @Environment(\.noImageLabel) private var label
+    let event: Event
+    var compact = false
+
+    private var symbol: String {
+        Demo.categories.first { $0.id == event.cats.first }?.symbol ?? "ticket"
+    }
+
+    var body: some View {
+        let bg = Color(hex: event.bg)
+        let fg = Color(hex: event.fg)
+        let accent = Color(hex: event.accent)
+        GeometryReader { g in
+            let side = min(g.size.width, g.size.height)
+            ZStack {
+                LinearGradient(colors: [bg, bg.opacity(0.82)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                // Ticket-punch confetti, placed deterministically from the event id.
+                ForEach(0..<14, id: \.self) { i in
+                    let seed = Self.seed(event.id, i)
+                    Circle()
+                        .fill(i.isMultiple(of: 3) ? fg.opacity(0.16) : accent.opacity(0.55))
+                        .frame(width: side * (0.03 + 0.05 * seed.2), height: side * (0.03 + 0.05 * seed.2))
+                        .position(x: g.size.width * seed.0, y: g.size.height * seed.1)
+                }
+                // Dashed perforation line, the brand's ticket motif.
+                Path { p in
+                    p.move(to: CGPoint(x: 0, y: g.size.height * 0.78))
+                    p.addLine(to: CGPoint(x: g.size.width, y: g.size.height * 0.78))
+                }
+                .stroke(fg.opacity(0.22), style: StrokeStyle(lineWidth: max(1.5, side * 0.008), dash: [side * 0.03, side * 0.025]))
+
+                VStack(spacing: side * 0.06) {
+                    Image(systemName: symbol)
+                        .font(.system(size: side * (compact ? 0.34 : 0.22), weight: .semibold))
+                        .foregroundStyle(bg)
+                        .frame(width: side * (compact ? 0.62 : 0.42), height: side * (compact ? 0.62 : 0.42))
+                        .background(fg, in: RoundedRectangle(cornerRadius: side * 0.09, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: side * 0.09, style: .continuous)
+                                .strokeBorder(accent, lineWidth: max(2, side * 0.012))
+                        }
+                        .rotationEffect(.degrees(-6))
+                        .shadow(color: .black.opacity(0.18), radius: side * 0.03, y: side * 0.02)
+                    if !compact && !label.isEmpty {
+                        Label(label, systemImage: "photo")
+                            .font(LZFont.body(13, 700, .caption1))
+                            .foregroundStyle(fg)
+                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .background(fg.opacity(0.14), in: Capsule())
+                    }
+                }
+            }
+        }
+        .clipped()
+    }
+
+    /// Three stable pseudo-random numbers in 0…1 for confetti dot `i` of event `id`.
+    static func seed(_ id: String, _ i: Int) -> (CGFloat, CGFloat, CGFloat) {
+        var h: UInt64 = 1469598103934665603
+        for b in "\(id)#\(i)".utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        let f = { (shift: UInt64) in CGFloat((h >> shift) & 0xFFFF) / 65535 }
+        return (0.06 + 0.88 * f(0), 0.06 + 0.66 * f(16), f(32))
+    }
+}
