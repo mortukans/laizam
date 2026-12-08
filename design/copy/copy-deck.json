@@ -1,0 +1,1812 @@
+{
+ "stickersH": {
+  "lv": "Uzlīmes",
+  "en": "Stickers",
+  "ru": "Наклейки"
+ },
+ "stickerNew": {
+  "lv": "Jauna uzlīme!",
+  "en": "New sticker!",
+  "ru": "Новая наклейка!"
+ },
+ "stickerNote": {
+  "lv": "Krāj uzlīmes, atklājot Latviju. Nekādu sēriju un nekā, ko var pazaudēt.",
+  "en": "Collect stickers as you discover Latvia. No streaks, nothing to lose.",
+  "ru": "Собирай наклейки, открывая Латвию. Никаких серий и ничего, что можно потерять."
+ },
+ "stkLocked": {
+  "lv": "vēl nav iegūta",
+  "en": "not earned yet",
+  "ru": "ещё не получена"
+ },
+ "stk_first": {
+  "lv": "Pirmā biļete",
+  "en": "First ticket",
+  "ru": "Первый билет"
+ },
+ "stk_going": {
+  "lv": "Eju!",
+  "en": "I'm going!",
+  "ru": "Иду!"
+ },
+ "stk_explorer": {
+  "lv": "Pētnieks",
+  "en": "Explorer",
+  "ru": "Исследователь"
+ },
+ "stk_traveller": {
+  "lv": "Ceļotājs",
+  "en": "Traveller",
+  "ru": "Путешественник"
+ },
+ "stk_night": {
+  "lv": "Naktsputns",
+  "en": "Night owl",
+  "ru": "Сова"
+ },
+ "stk_full": {
+  "lv": "Pilns maks",
+  "en": "Full wallet",
+  "ru": "Полный кошелёк"
+ },
+ "a11ySound": {
+  "lv": "Skaņas",
+  "en": "Sounds",
+  "ru": "Звуки"
+ },
+ "vWallet": {
+  "lv": "Maks",
+  "en": "Wallet",
+  "ru": "Кошелёк"
+ },
+ "walletOpen": {
+  "lv": "Atvērt maku",
+  "en": "Fan out the wallet",
+  "ru": "Раскрыть кошелёк"
+ },
+ "walletClose": {
+  "lv": "Sakļaut maku",
+  "en": "Stack the wallet",
+  "ru": "Сложить кошелёк"
+ },
+ "stampGo": {
+  "lv": "EJU",
+  "en": "GOING",
+  "ru": "ИДУ"
+ },
+ "shareStory": {
+  "lv": "Dalīties kā biļeti",
+  "en": "Share as a ticket",
+  "ru": "Поделиться билетом"
+ },
+ "storySaved": {
+  "lv": "Biļetes attēls sagatavots (DEMO)",
+  "en": "Ticket image ready (DEMO)",
+  "ru": "Изображение билета готово (DEMO)"
+ },
+ "surfH": {
+  "lv": "Bloķēšanas ekrāns un logrīki",
+  "en": "Lock Screen and widgets",
+  "ru": "Экран блокировки и виджеты"
+ },
+ "laLabel": {
+  "lv": "Live Activity pasākuma dienā",
+  "en": "Live Activity on the event day",
+  "ru": "Live Activity в день события"
+ },
+ "wLabel": {
+  "lv": "Logrīki: nākamā biļete",
+  "en": "Widgets: your next ticket",
+  "ru": "Виджеты: следующий билет"
+ },
+ "inTime": {
+  "lv": "līdz sākumam",
+  "en": "until start",
+  "ru": "до начала"
+ },
+ "nextUp": {
+  "lv": "Nākamais",
+  "en": "Next up",
+  "ru": "Далее"
+ },
+ "tagline": {
+  "lv": "Mazāk meklē. Vairāk piedzīvo.",
+  "en": "Discover plans worth making.",
+  "ru": "Меньше ищи. Больше впечатлений."
+ },
+ "tabDiscover": {
+  "lv": "Atklāt",
+  "en": "Discover",
+  "ru": "Открыть"
+ },
+ "tabExplore": {
+  "lv": "Izpētīt",
+  "en": "Explore",
+  "ru": "Обзор"
+ },
+ "tabPlans": {
+  "lv": "Mani plāni",
+  "en": "My plans",
+  "ru": "Мои планы"
+ },
+ "tabProfile": {
+  "lv": "Profils",
+  "en": "Profile",
+  "ru": "Профиль"
+ },
+ "next": {
+  "lv": "Turpināt",
+  "en": "Continue",
+  "ru": "Продолжить"
+ },
+ "skipNow": {
+  "lv": "Pagaidām izlaist",
+  "en": "Skip for now",
+  "ru": "Пока пропустить"
+ },
+ "back": {
+  "lv": "Atpakaļ",
+  "en": "Back",
+  "ru": "Назад"
+ },
+ "close": {
+  "lv": "Aizvērt",
+  "en": "Close",
+  "ru": "Закрыть"
+ },
+ "cancel": {
+  "lv": "Atcelt",
+  "en": "Cancel",
+  "ru": "Отмена"
+ },
+ "save": {
+  "lv": "Saglabāt",
+  "en": "Save",
+  "ru": "Сохранить"
+ },
+ "done": {
+  "lv": "Gatavs",
+  "en": "Done",
+  "ru": "Готово"
+ },
+ "retry": {
+  "lv": "Mēģināt vēlreiz",
+  "en": "Try again",
+  "ru": "Повторить"
+ },
+ "undo": {
+  "lv": "Atsaukt",
+  "en": "Undo",
+  "ru": "Отменить"
+ },
+ "seeAll": {
+  "lv": "Skatīt visus",
+  "en": "See all",
+  "ru": "Смотреть все"
+ },
+ "demoNote": {
+  "lv": "Visi pasākumi šeit ir izdomāti DEMO piemēri.",
+  "en": "All events here are made-up DEMO examples.",
+  "ru": "Все события здесь — вымышленные DEMO-примеры."
+ },
+ "allLatvia": {
+  "lv": "Visa Latvija",
+  "en": "All of Latvia",
+  "ru": "Вся Латвия"
+ },
+ "edit": {
+  "lv": "Rediģēt",
+  "en": "Edit",
+  "ru": "Изменить"
+ },
+ "remove": {
+  "lv": "Noņemt no plāniem",
+  "en": "Remove from plans",
+  "ru": "Убрать из планов"
+ },
+ "share": {
+  "lv": "Dalīties",
+  "en": "Share",
+  "ru": "Поделиться"
+ },
+ "start": {
+  "lv": "Sākt",
+  "en": "Start",
+  "ru": "Начать"
+ },
+ "origLang": {
+  "lv": "Oriģinālvalodā",
+  "en": "In original language",
+  "ru": "На языке оригинала"
+ },
+ "obH1": {
+  "lv": "Ko darām? Laižam!",
+  "en": "What's the plan? Let's go!",
+  "ru": "Что делаем? Поехали!"
+ },
+ "obP": {
+  "lv": "Atklāj notikumus visā Latvijā. Izvēlies, kas patīk, un saliec savus plānus vienuviet.",
+  "en": "Discover events across Latvia. Pick what you like and keep your plans in one place.",
+  "ru": "Открывай события по всей Латвии. Выбирай, что нравится, и собирай планы в одном месте."
+ },
+ "obHow": {
+  "lv": "Kā tas darbojas?",
+  "en": "How does it work?",
+  "ru": "Как это работает?"
+ },
+ "obTrust": {
+  "lv": "Bez konta. Katram pasākumam redzams avots.",
+  "en": "No account needed. Every event shows its source.",
+  "ru": "Без аккаунта. У каждого события виден источник."
+ },
+ "how1t": {
+  "lv": "Izvēlies, kur un kad",
+  "en": "Choose where and when",
+  "ru": "Выбери, где и когда"
+ },
+ "how1p": {
+  "lv": "Pilsēta, datums un tas, kas tevi interesē.",
+  "en": "A city, a date and what you're into.",
+  "ru": "Город, дата и то, что тебе интересно."
+ },
+ "how2t": {
+  "lv": "Velc biļetes",
+  "en": "Swipe the tickets",
+  "ru": "Листай билеты"
+ },
+ "how2p": {
+  "lv": "Pa labi — interesē. Pa kreisi — izlaist. To pašu dara pogas.",
+  "en": "Right means interested, left means skip. The buttons do the same.",
+  "ru": "Вправо — интересно, влево — пропустить. Кнопки делают то же самое."
+ },
+ "how3t": {
+  "lv": "Saliec plānus",
+  "en": "Build your plans",
+  "ru": "Собери планы"
+ },
+ "how3p": {
+  "lv": "Saglabātais nonāk kalendārā. Kad izlem — Plānoju iet.",
+  "en": "Saved events land in your calendar. Once you decide, mark Planning to go.",
+  "ru": "Сохранённое попадает в календарь. Решил — отметь «Планирую пойти»."
+ },
+ "langH": {
+  "lv": "Kādā valodā lai runājam?",
+  "en": "Which language shall we use?",
+  "ru": "На каком языке будем говорить?"
+ },
+ "cityH": {
+  "lv": "Kur laižam?",
+  "en": "Where to?",
+  "ru": "Куда идём?"
+ },
+ "cityP": {
+  "lv": "Izvēlies vienu vai vairākas vietas.",
+  "en": "Pick one or more places.",
+  "ru": "Выбери одно или несколько мест."
+ },
+ "citySearch": {
+  "lv": "Meklēt pilsētu vai novadu",
+  "en": "Search city or municipality",
+  "ru": "Найти город или край"
+ },
+ "useLoc": {
+  "lv": "Izmantot manu atrašanās vietu",
+  "en": "Use my location",
+  "ru": "Использовать моё местоположение"
+ },
+ "locWhyH": {
+  "lv": "Parādīt pasākumus tev tuvumā?",
+  "en": "Show events near you?",
+  "ru": "Показывать события рядом?"
+ },
+ "locWhyP": {
+  "lv": "Atrašanās vietu izmantojam tikai, lai sakārtotu pasākumus pēc attāluma. To var izslēgt jebkurā brīdī.",
+  "en": "We use your location only to sort events by distance. You can turn it off any time.",
+  "ru": "Местоположение нужно только для сортировки по расстоянию. Его можно отключить в любой момент."
+ },
+ "locAllow": {
+  "lv": "Atļaut atrašanās vietu",
+  "en": "Allow location",
+  "ru": "Разрешить геолокацию"
+ },
+ "locNo": {
+  "lv": "Nē, izvēlēšos pats",
+  "en": "No, I'll choose myself",
+  "ru": "Нет, выберу сам"
+ },
+ "locDenied": {
+  "lv": "Atrašanās vieta nav atļauta. Viss darbojas arī ar izvēlēto pilsētu.",
+  "en": "Location is off. Everything works with the city you choose.",
+  "ru": "Геолокация отключена. Всё работает и с выбранным городом."
+ },
+ "locOn": {
+  "lv": "Man tuvumā",
+  "en": "Near me",
+  "ru": "Рядом со мной"
+ },
+ "radius": {
+  "lv": "Attālums",
+  "en": "Distance",
+  "ru": "Расстояние"
+ },
+ "intH": {
+  "lv": "Kas tevi aizrauj?",
+  "en": "What are you into?",
+  "ru": "Что тебя увлекает?"
+ },
+ "intP": {
+  "lv": "Izvēlies kaut dažas tēmas. Vēlāk visu varēsi mainīt.",
+  "en": "Pick a few topics. You can change everything later.",
+  "ru": "Выбери хотя бы несколько тем. Позже всё можно изменить."
+ },
+ "intAll": {
+  "lv": "Rādīt visu",
+  "en": "Show everything",
+  "ru": "Показывать всё"
+ },
+ "intCount": {
+  "lv": "Izvēlētas: {n}",
+  "en": "Selected: {n}",
+  "ru": "Выбрано: {n}"
+ },
+ "whenH": {
+  "lv": "Kad un par cik?",
+  "en": "When and how much?",
+  "ru": "Когда и за сколько?"
+ },
+ "whenP": {
+  "lv": "Tas sakārto ieteikumus, bet neko nepaslēpj.",
+  "en": "This orders suggestions and hides nothing.",
+  "ru": "Это упорядочит рекомендации и ничего не скроет."
+ },
+ "whenQ": {
+  "lv": "Kad gribi kaut kur aiziet?",
+  "en": "When do you like to go out?",
+  "ru": "Когда хочется куда-нибудь сходить?"
+ },
+ "budgetQ": {
+  "lv": "Kāds budžets patīk?",
+  "en": "What budget suits you?",
+  "ru": "Какой бюджет подходит?"
+ },
+ "wWeek": {
+  "lv": "Šajā nedēļā",
+  "en": "This week",
+  "ru": "На этой неделе"
+ },
+ "wWeekends": {
+  "lv": "Nedēļas nogalēs",
+  "en": "Weekends",
+  "ru": "По выходным"
+ },
+ "wEvenings": {
+  "lv": "Darba dienu vakaros",
+  "en": "Weekday evenings",
+  "ru": "Вечером в будни"
+ },
+ "wAny": {
+  "lv": "Nav svarīgi",
+  "en": "Doesn't matter",
+  "ru": "Неважно"
+ },
+ "bFree": {
+  "lv": "Tikai bezmaksas",
+  "en": "Free only",
+  "ru": "Только бесплатно"
+ },
+ "b10": {
+  "lv": "Līdz 10 €",
+  "en": "Up to €10",
+  "ru": "До 10 €"
+ },
+ "b20": {
+  "lv": "Līdz 20 €",
+  "en": "Up to €20",
+  "ru": "До 20 €"
+ },
+ "b50": {
+  "lv": "Līdz 50 €",
+  "en": "Up to €50",
+  "ru": "До 50 €"
+ },
+ "bAny": {
+  "lv": "Bez ierobežojuma",
+  "en": "No limit",
+  "ru": "Без ограничений"
+ },
+ "readyH": {
+  "lv": "Lieliski! Atradu, ar ko sākt.",
+  "en": "Great! Found something to start with.",
+  "ru": "Отлично! Есть с чего начать."
+ },
+ "hintR": {
+  "lv": "Pa labi — Interesē",
+  "en": "Right: Interested",
+  "ru": "Вправо — Интересно"
+ },
+ "hintL": {
+  "lv": "Pa kreisi — Izlaist",
+  "en": "Left: Skip",
+  "ru": "Влево — Пропустить"
+ },
+ "readyCta": {
+  "lv": "Atklāt pasākumus",
+  "en": "Discover events",
+  "ru": "Открыть события"
+ },
+ "accH": {
+  "lv": "Plāni paliek šajā ierīcē",
+  "en": "Your plans stay on this device",
+  "ru": "Планы остаются на этом устройстве"
+ },
+ "accP": {
+  "lv": "Konts nav vajadzīgs. Kad būs pieejama sinhronizācija, varēsi to pieslēgt profilā.",
+  "en": "No account needed. When sync is available you can connect one in your profile.",
+  "ru": "Аккаунт не нужен. Когда появится синхронизация, его можно подключить в профиле."
+ },
+ "accGuest": {
+  "lv": "Turpināt bez konta",
+  "en": "Continue without an account",
+  "ru": "Продолжить без аккаунта"
+ },
+ "accApple": {
+  "lv": "Turpināt ar Apple",
+  "en": "Continue with Apple",
+  "ru": "Продолжить с Apple"
+ },
+ "accSoon": {
+  "lv": "V1.1 · vēl nav pieejams",
+  "en": "V1.1 · not available yet",
+  "ru": "V1.1 · пока недоступно"
+ },
+ "interested": {
+  "lv": "Interesē",
+  "en": "Interested",
+  "ru": "Интересно"
+ },
+ "skip": {
+  "lv": "Izlaist",
+  "en": "Skip",
+  "ru": "Пропустить"
+ },
+ "going": {
+  "lv": "Plānoju iet",
+  "en": "Planning to go",
+  "ru": "Планирую пойти"
+ },
+ "details": {
+  "lv": "Vairāk",
+  "en": "Details",
+  "ru": "Подробнее"
+ },
+ "stampI": {
+  "lv": "INTERESĒ",
+  "en": "INTERESTED",
+  "ru": "ИНТЕРЕСНО"
+ },
+ "stampS": {
+  "lv": "IZLAIST",
+  "en": "SKIP",
+  "ru": "ПРОПУСТИТЬ"
+ },
+ "tonight": {
+  "lv": "Šovakar",
+  "en": "Tonight",
+  "ru": "Сегодня вечером"
+ },
+ "today": {
+  "lv": "Šodien",
+  "en": "Today",
+  "ru": "Сегодня"
+ },
+ "tomorrow": {
+  "lv": "Rīt",
+  "en": "Tomorrow",
+  "ru": "Завтра"
+ },
+ "dayafter": {
+  "lv": "Parīt",
+  "en": "Day after tomorrow",
+  "ru": "Послезавтра"
+ },
+ "thisWeek": {
+  "lv": "Šonedēļ",
+  "en": "This week",
+  "ru": "На этой неделе"
+ },
+ "weekend": {
+  "lv": "Brīvdienās",
+  "en": "This weekend",
+  "ru": "В выходные"
+ },
+ "nextWeek": {
+  "lv": "Nākamnedēļ",
+  "en": "Next week",
+  "ru": "На следующей неделе"
+ },
+ "thisMonth": {
+  "lv": "Šomēnes",
+  "en": "This month",
+  "ru": "В этом месяце"
+ },
+ "next30": {
+  "lv": "Nākamajās 30 dienās",
+  "en": "Next 30 days",
+  "ru": "Ближайшие 30 дней"
+ },
+ "pickDates": {
+  "lv": "Izvēlēties datumus",
+  "en": "Choose dates",
+  "ru": "Выбрать даты"
+ },
+ "anytime": {
+  "lv": "Jebkurā laikā",
+  "en": "Any time",
+  "ru": "В любое время"
+ },
+ "free": {
+  "lv": "Bezmaksas",
+  "en": "Free",
+  "ru": "Бесплатно"
+ },
+ "kidsOk": {
+  "lv": "Ar bērniem",
+  "en": "With kids",
+  "ru": "С детьми"
+ },
+ "priceUnknown": {
+  "lv": "Cena nav norādīta",
+  "en": "Price not listed",
+  "ru": "Цена не указана"
+ },
+ "timeUnknown": {
+  "lv": "Laiks nav norādīts",
+  "en": "Time not listed",
+  "ru": "Время не указано"
+ },
+ "allDay": {
+  "lv": "Visu dienu",
+  "en": "All day",
+  "ru": "Весь день"
+ },
+ "from": {
+  "lv": "No",
+  "en": "From",
+  "ru": "От"
+ },
+ "sessions": {
+  "lv": "{n} seansi",
+  "en": "{n} sessions",
+  "ru": "Сеансов: {n}"
+ },
+ "limited": {
+  "lv": "Vietas ierobežotas",
+  "en": "Limited places",
+  "ru": "Мест мало"
+ },
+ "cancelled": {
+  "lv": "Atcelts",
+  "en": "Cancelled",
+  "ru": "Отменено"
+ },
+ "postponed": {
+  "lv": "Pārcelts",
+  "en": "Postponed",
+  "ru": "Перенесено"
+ },
+ "toastSaved": {
+  "lv": "Pievienots Mani plāni",
+  "en": "Added to My plans",
+  "ru": "Добавлено в Мои планы"
+ },
+ "toastUndone": {
+  "lv": "Atsaukts",
+  "en": "Undone",
+  "ru": "Отменено"
+ },
+ "toastRemoved": {
+  "lv": "Noņemts no plāniem",
+  "en": "Removed from plans",
+  "ru": "Убрано из планов"
+ },
+ "toastGoing": {
+  "lv": "Atzīmēts: Plānoju iet",
+  "en": "Marked: Planning to go",
+  "ru": "Отмечено: Планирую пойти"
+ },
+ "toastAlready": {
+  "lv": "Jau saglabāts",
+  "en": "Already saved",
+  "ru": "Уже сохранено"
+ },
+ "outH": {
+  "lv": "Tu esi visu apskatījis!",
+  "en": "You've seen everything!",
+  "ru": "Ты всё посмотрел!"
+ },
+ "outP": {
+  "lv": "Pamēģini citu datumu vai tuvākās pilsētas. Jauni pasākumi parādīsies arī vēlāk.",
+  "en": "Try another date or nearby cities. New events will appear later too.",
+  "ru": "Попробуй другую дату или соседние города. Новые события появятся позже."
+ },
+ "changeFilters": {
+  "lv": "Mainīt filtrus",
+  "en": "Change filters",
+  "ru": "Изменить фильтры"
+ },
+ "viewPlans": {
+  "lv": "Skatīt Mani plāni",
+  "en": "View My plans",
+  "ru": "Открыть Мои планы"
+ },
+ "viewAll": {
+  "lv": "Skatīt visu Latviju",
+  "en": "View all of Latvia",
+  "ru": "Смотреть всю Латвию"
+ },
+ "noMatchH": {
+  "lv": "Šai izvēlei nekā nav",
+  "en": "Nothing matches this selection",
+  "ru": "По этому выбору ничего нет"
+ },
+ "noMatchP": {
+  "lv": "Pamēģini plašāk — tuvākās pilsētas vai citu datumu.",
+  "en": "Go wider: nearby cities or another date.",
+  "ru": "Попробуй шире — соседние города или другую дату."
+ },
+ "widen": {
+  "lv": "Rādīt arī tuvākās pilsētas",
+  "en": "Include nearby cities",
+  "ru": "Показать и соседние города"
+ },
+ "anyDate": {
+  "lv": "Jebkurš datums",
+  "en": "Any date",
+  "ru": "Любая дата"
+ },
+ "offH": {
+  "lv": "Nav savienojuma",
+  "en": "No connection",
+  "ru": "Нет соединения"
+ },
+ "offP": {
+  "lv": "Saglabātie plāni ir redzami. Jaunus pasākumus ielādēsim, kad būsi tiešsaistē.",
+  "en": "Your saved plans are available. We'll load new events once you're online.",
+  "ru": "Сохранённые планы доступны. Новые события загрузим, когда появится сеть."
+ },
+ "offBar": {
+  "lv": "Bezsaistē · rādām saglabāto",
+  "en": "Offline · showing saved data",
+  "ru": "Офлайн · показываем сохранённое"
+ },
+ "left": {
+  "lv": "Vēl {n}",
+  "en": "{n} left",
+  "ru": "Ещё {n}"
+ },
+ "filters": {
+  "lv": "Filtri",
+  "en": "Filters",
+  "ru": "Фильтры"
+ },
+ "reset": {
+  "lv": "Atiestatīt",
+  "en": "Reset",
+  "ru": "Сбросить"
+ },
+ "showN": {
+  "lv": "Rādīt pasākumus: {n}",
+  "en": "Show events: {n}",
+  "ru": "Показать события: {n}"
+ },
+ "show0": {
+  "lv": "Nav atbilstošu pasākumu",
+  "en": "No matching events",
+  "ru": "Нет подходящих событий"
+ },
+ "fWhen": {
+  "lv": "Kad",
+  "en": "When",
+  "ru": "Когда"
+ },
+ "fWhere": {
+  "lv": "Kur",
+  "en": "Where",
+  "ru": "Где"
+ },
+ "fCat": {
+  "lv": "Kategorija",
+  "en": "Category",
+  "ru": "Категория"
+ },
+ "fPrice": {
+  "lv": "Cena",
+  "en": "Price",
+  "ru": "Цена"
+ },
+ "fOther": {
+  "lv": "Citi",
+  "en": "More",
+  "ru": "Ещё"
+ },
+ "allEvents": {
+  "lv": "Visi pasākumi",
+  "en": "All events",
+  "ru": "Все события"
+ },
+ "inclUnknown": {
+  "lv": "Iekļaut arī pasākumus ar nenorādītu cenu",
+  "en": "Also include events with no listed price",
+  "ru": "Включать события без указанной цены"
+ },
+ "outdoor": {
+  "lv": "Ārā",
+  "en": "Outdoors",
+  "ru": "На улице"
+ },
+ "weekNote": {
+  "lv": "Nedēļa sākas pirmdienā · Latvijas laiks (Europe/Riga)",
+  "en": "Week starts on Monday · Latvian time (Europe/Riga)",
+  "ru": "Неделя начинается с понедельника · время Латвии (Europe/Riga)"
+ },
+ "oneDate": {
+  "lv": "Konkrēts datums",
+  "en": "Specific date",
+  "ru": "Конкретная дата"
+ },
+ "exH": {
+  "lv": "Izpētīt",
+  "en": "Explore",
+  "ru": "Обзор"
+ },
+ "searchPh": {
+  "lv": "Meklē pasākumu, mākslinieku vai vietu",
+  "en": "Search events, artists or venues",
+  "ru": "Ищи событие, артиста или место"
+ },
+ "suggested": {
+  "lv": "Ieteiktie meklējumi",
+  "en": "Suggested searches",
+  "ru": "Рекомендуемые запросы"
+ },
+ "recent": {
+  "lv": "Nesen meklēts",
+  "en": "Recent searches",
+  "ru": "Недавние запросы"
+ },
+ "clearRecent": {
+  "lv": "Notīrīt",
+  "en": "Clear",
+  "ru": "Очистить"
+ },
+ "sug1": {
+  "lv": "Koncerti Rīgā",
+  "en": "Concerts in Riga",
+  "ru": "Концерты в Риге"
+ },
+ "sug2": {
+  "lv": "Ziemassvētku tirdziņš",
+  "en": "Christmas market",
+  "ru": "Рождественская ярмарка"
+ },
+ "sug3": {
+  "lv": "Ģimenei",
+  "en": "For families",
+  "ru": "Для семьи"
+ },
+ "shelfWeekend": {
+  "lv": "Nedēļas nogales idejas",
+  "en": "Weekend ideas",
+  "ru": "Идеи на выходные"
+ },
+ "addCta": {
+  "lv": "Neredzi savu pasākumu? Pievieno!",
+  "en": "Can't see your event? Add it!",
+  "ru": "Не видишь своё событие? Добавь!"
+ },
+ "results": {
+  "lv": "Rezultāti: {n}",
+  "en": "Results: {n}",
+  "ru": "Результаты: {n}"
+ },
+ "noResH": {
+  "lv": "Nekas neatradās",
+  "en": "Nothing found",
+  "ru": "Ничего не найдено"
+ },
+ "noResP": {
+  "lv": "Pārbaudi rakstību vai pamēģini plašāku meklējumu.",
+  "en": "Check the spelling or try a broader search.",
+  "ru": "Проверь написание или попробуй более общий запрос."
+ },
+ "listV": {
+  "lv": "Saraksts",
+  "en": "List",
+  "ru": "Список"
+ },
+ "mapV": {
+  "lv": "Karte",
+  "en": "Map",
+  "ru": "Карта"
+ },
+ "sort": {
+  "lv": "Kārtot",
+  "en": "Sort",
+  "ru": "Сортировка"
+ },
+ "sortBest": {
+  "lv": "Tev piemērotākie",
+  "en": "Best for you",
+  "ru": "Лучшее для тебя"
+ },
+ "sortSoon": {
+  "lv": "Drīzākie",
+  "en": "Soonest",
+  "ru": "Ближайшие"
+ },
+ "sortCheap": {
+  "lv": "Lētākie",
+  "en": "Cheapest",
+  "ru": "Дешевле"
+ },
+ "sortNear": {
+  "lv": "Tuvākie",
+  "en": "Nearest",
+  "ru": "Ближе"
+ },
+ "sortNearOff": {
+  "lv": "Pieejams ar atrašanās vietu",
+  "en": "Needs location",
+  "ru": "Нужна геолокация"
+ },
+ "unknownLast": {
+  "lv": "Pasākumi bez norādītas cenas ir saraksta beigās.",
+  "en": "Events with no listed price are at the end.",
+  "ru": "События без указанной цены — в конце списка."
+ },
+ "mapNote": {
+  "lv": "Shematiska DEMO karte · lietotnē: Apple Maps",
+  "en": "Schematic DEMO map · in the app: Apple Maps",
+  "ru": "Схематичная DEMO-карта · в приложении: Apple Maps"
+ },
+ "noGeo": {
+  "lv": "Nav kartē (avots nenorāda koordinātas): {n}",
+  "en": "Not on the map (no coordinates from source): {n}",
+  "ru": "Нет на карте (источник не указал координаты): {n}"
+ },
+ "swipeCat": {
+  "lv": "Svaipo šīs kategorijas pasākumus",
+  "en": "Swipe this category",
+  "ru": "Листать эту категорию"
+ },
+ "catPg": {
+  "lv": "Viss šajā kategorijā vienuviet.",
+  "en": "Everything in this category in one place.",
+  "ru": "Всё из этой категории в одном месте."
+ },
+ "dWhen": {
+  "lv": "Kad?",
+  "en": "When?",
+  "ru": "Когда?"
+ },
+ "dWhere": {
+  "lv": "Kur?",
+  "en": "Where?",
+  "ru": "Где?"
+ },
+ "dAbout": {
+  "lv": "Par pasākumu",
+  "en": "About",
+  "ru": "О событии"
+ },
+ "dTickets": {
+  "lv": "Biļetes",
+  "en": "Tickets",
+  "ru": "Билеты"
+ },
+ "dOrg": {
+  "lv": "Organizators",
+  "en": "Organiser",
+  "ru": "Организатор"
+ },
+ "dSource": {
+  "lv": "Informācijas avots",
+  "en": "Information source",
+  "ru": "Источник информации"
+ },
+ "readMore": {
+  "lv": "Lasīt vairāk",
+  "en": "Read more",
+  "ru": "Читать далее"
+ },
+ "readLess": {
+  "lv": "Rādīt mazāk",
+  "en": "Show less",
+  "ru": "Свернуть"
+ },
+ "route": {
+  "lv": "Maršruts",
+  "en": "Directions",
+  "ru": "Маршрут"
+ },
+ "official": {
+  "lv": "Atvērt oficiālo lapu",
+  "en": "Open official page",
+  "ru": "Открыть официальный сайт"
+ },
+ "checkTickets": {
+  "lv": "Pārbaudīt biļetes",
+  "en": "Check tickets",
+  "ru": "Проверить билеты"
+ },
+ "ticketNote": {
+  "lv": "Biļetes pērk organizatora lapā. Cena un pieejamība var mainīties.",
+  "en": "Tickets are bought on the organiser's site. Price and availability may change.",
+  "ru": "Билеты покупаются на сайте организатора. Цена и наличие могут измениться."
+ },
+ "verified": {
+  "lv": "Dati pārbaudīti {d}",
+  "en": "Data checked {d}",
+  "ru": "Данные проверены {d}"
+ },
+ "notVerified": {
+  "lv": "Pārbaudes datums nav zināms",
+  "en": "Check date unknown",
+  "ru": "Дата проверки неизвестна"
+ },
+ "report": {
+  "lv": "Ziņot par kļūdu",
+  "en": "Report a problem",
+  "ru": "Сообщить об ошибке"
+ },
+ "addCal": {
+  "lv": "Pievienot kalendāram",
+  "en": "Add to calendar",
+  "ru": "Добавить в календарь"
+ },
+ "savedI": {
+  "lv": "Saglabāts kā Interesē",
+  "en": "Saved as Interested",
+  "ru": "Сохранено: Интересно"
+ },
+ "youGo": {
+  "lv": "Tu plāno iet",
+  "en": "You're planning to go",
+  "ru": "Ты планируешь пойти"
+ },
+ "change": {
+  "lv": "Mainīt",
+  "en": "Change",
+  "ru": "Изменить"
+ },
+ "pickSession": {
+  "lv": "Izvēlies seansu",
+  "en": "Choose a session",
+  "ru": "Выбери сеанс"
+ },
+ "pickSessionP": {
+  "lv": "Lai atzīmētu Plānoju iet, vajag konkrētu laiku.",
+  "en": "Planning to go needs a specific time.",
+  "ru": "Чтобы отметить «Планирую пойти», нужен конкретный сеанс."
+ },
+ "changeSession": {
+  "lv": "Mainīt seansu",
+  "en": "Change session",
+  "ru": "Сменить сеанс"
+ },
+ "backToI": {
+  "lv": "Atpakaļ uz Interesē",
+  "en": "Back to Interested",
+  "ru": "Вернуть в «Интересно»"
+ },
+ "cancelBanner": {
+  "lv": "Pasākums atcelts",
+  "en": "Event cancelled",
+  "ru": "Событие отменено"
+ },
+ "cancelP": {
+  "lv": "Informācija no organizatora avota.",
+  "en": "According to the organiser's source.",
+  "ru": "По данным источника организатора."
+ },
+ "postBanner": {
+  "lv": "Jauns norises datums",
+  "en": "New date",
+  "ru": "Новая дата"
+ },
+ "postP": {
+  "lv": "Iepriekšējais datums ({d}) vairs nav spēkā.",
+  "en": "The previous date ({d}) is no longer valid.",
+  "ru": "Прежняя дата ({d}) больше не действует."
+ },
+ "ageL": {
+  "lv": "Vecums",
+  "en": "Age",
+  "ru": "Возраст"
+ },
+ "extH": {
+  "lv": "Tu atver ārēju lapu",
+  "en": "You're opening an external page",
+  "ru": "Ты открываешь внешний сайт"
+ },
+ "extP": {
+  "lv": "Šī ir DEMO saite, īsta lapa netiek atvērta. Lietotnē tā atvērsies iebūvētā pārlūkā, un tu atgriezīsies tieši šeit.",
+  "en": "This is a DEMO link, no real page opens. In the app it opens in an in-app browser and you return right here.",
+  "ru": "Это DEMO-ссылка, настоящий сайт не открывается. В приложении он откроется во встроенном браузере, и ты вернёшься сюда же."
+ },
+ "extBack": {
+  "lv": "Atgriezties LAIŽAM!",
+  "en": "Back to LAIŽAM!",
+  "ru": "Вернуться в LAIŽAM!"
+ },
+ "repH": {
+  "lv": "Kas nav pareizi?",
+  "en": "What's wrong?",
+  "ru": "Что не так?"
+ },
+ "rep1": {
+  "lv": "Nepareizs datums vai laiks",
+  "en": "Wrong date or time",
+  "ru": "Неверная дата или время"
+ },
+ "rep2": {
+  "lv": "Nepareiza vieta",
+  "en": "Wrong venue",
+  "ru": "Неверное место"
+ },
+ "rep3": {
+  "lv": "Nepareiza cena",
+  "en": "Wrong price",
+  "ru": "Неверная цена"
+ },
+ "rep4": {
+  "lv": "Pasākums ir atcelts",
+  "en": "The event is cancelled",
+  "ru": "Событие отменено"
+ },
+ "rep5": {
+  "lv": "Cits",
+  "en": "Something else",
+  "ru": "Другое"
+ },
+ "repSend": {
+  "lv": "Nosūtīt",
+  "en": "Send",
+  "ru": "Отправить"
+ },
+ "repThanks": {
+  "lv": "Paldies! Pārbaudīsim.",
+  "en": "Thanks! We'll check it.",
+  "ru": "Спасибо! Проверим."
+ },
+ "shareP": {
+  "lv": "Lietotnē biļete tiek saglabāta kā 1080×1920 attēls un atveras sistēmas kopīgošanas logs.",
+  "en": "In the app the ticket is rendered as a 1080×1920 image and the system share sheet opens.",
+  "ru": "В приложении билет сохраняется как изображение 1080×1920 и открывается системное окно «Поделиться»."
+ },
+ "copyLink": {
+  "lv": "Kopēt saiti",
+  "en": "Copy link",
+  "ru": "Скопировать ссылку"
+ },
+ "linkCopied": {
+  "lv": "Saite nokopēta",
+  "en": "Link copied",
+  "ru": "Ссылка скопирована"
+ },
+ "posterView": {
+  "lv": "Skatīt visu plakātu",
+  "en": "View full poster",
+  "ru": "Открыть афишу целиком"
+ },
+ "untilD": {
+  "lv": "līdz {d}",
+  "en": "until {d}",
+  "ru": "до {d}"
+ },
+ "srcDemo": {
+  "lv": "example.com · DEMO avots",
+  "en": "example.com · DEMO source",
+  "ru": "example.com · DEMO-источник"
+ },
+ "calPrevH": {
+  "lv": "Pievienot ierīces kalendāram",
+  "en": "Add to device calendar",
+  "ru": "Добавить в календарь устройства"
+ },
+ "calNoTime": {
+  "lv": "Sākuma laiks nav zināms. Mēs to nepārvērtīsim par “visu dienu”.",
+  "en": "Start time is unknown. We won't turn it into “all day”.",
+  "ru": "Время начала неизвестно. Мы не превратим его во «весь день»."
+ },
+ "calAsReminder": {
+  "lv": "Pievienot kā atgādinājumu ar datumu",
+  "en": "Add as a dated reminder",
+  "ru": "Добавить как напоминание с датой"
+ },
+ "calWait": {
+  "lv": "Pagaidīt, līdz laiks būs zināms",
+  "en": "Wait until the time is known",
+  "ru": "Подождать, пока появится время"
+ },
+ "calAdded": {
+  "lv": "Pievienots kalendāram (DEMO)",
+  "en": "Added to calendar (DEMO)",
+  "ru": "Добавлено в календарь (DEMO)"
+ },
+ "together": {
+  "lv": "Laižam kopā?",
+  "en": "Go together?",
+  "ru": "Идём вместе?"
+ },
+ "savedBadge": {
+  "lv": "Saglabāts",
+  "en": "Saved",
+  "ru": "Сохранено"
+ },
+ "plH": {
+  "lv": "Mani plāni",
+  "en": "My plans",
+  "ru": "Мои планы"
+ },
+ "vCal": {
+  "lv": "Kalendārs",
+  "en": "Calendar",
+  "ru": "Календарь"
+ },
+ "fAll": {
+  "lv": "Visi",
+  "en": "All",
+  "ru": "Все"
+ },
+ "emptyH": {
+  "lv": "Te pagaidām ir brīvs!",
+  "en": "Nothing here yet!",
+  "ru": "Пока здесь свободно!"
+ },
+ "emptyP": {
+  "lv": "Atzīmē pasākumus ar sirsniņu, un tie parādīsies šeit.",
+  "en": "Heart the events you like and they'll show up here.",
+  "ru": "Отмечай события сердечком, и они появятся здесь."
+ },
+ "noDay": {
+  "lv": "Šajā dienā plānu nav.",
+  "en": "No plans on this day.",
+  "ru": "На этот день планов нет."
+ },
+ "timeTba": {
+  "lv": "Laiks vēl nav norādīts",
+  "en": "Time not announced yet",
+  "ru": "Время ещё не указано"
+ },
+ "later": {
+  "lv": "Vēlāk",
+  "en": "Later",
+  "ru": "Позже"
+ },
+ "overlap": {
+  "lv": "Šie pasākumi pārklājas",
+  "en": "These events overlap",
+  "ru": "Эти события пересекаются"
+ },
+ "maybeOverlap": {
+  "lv": "Iespējama laika pārklāšanās",
+  "en": "Times may overlap",
+  "ru": "Возможно пересечение по времени"
+ },
+ "cancelledSaved": {
+  "lv": "Saglabāts pasākums ir atcelts",
+  "en": "A saved event was cancelled",
+  "ru": "Сохранённое событие отменено"
+ },
+ "seeDetails": {
+  "lv": "Skatīt detaļas",
+  "en": "View details",
+  "ru": "Подробнее"
+ },
+ "subH": {
+  "lv": "Pievieno pasākumu Latvijā",
+  "en": "Add an event in Latvia",
+  "ru": "Добавь событие в Латвии"
+ },
+ "subP": {
+  "lv": "Publicēšanas pārbaude palīdz mums nodrošināt pareizu informāciju.",
+  "en": "A review before publishing helps us keep information correct.",
+  "ru": "Проверка перед публикацией помогает нам сохранять точность информации."
+ },
+ "need1": {
+  "lv": "Nosaukums un īss apraksts",
+  "en": "Name and short description",
+  "ru": "Название и краткое описание"
+ },
+ "need2": {
+  "lv": "Datums un norises vieta",
+  "en": "Date and venue",
+  "ru": "Дата и место"
+ },
+ "need3": {
+  "lv": "Attēls, kuru drīksti izmantot",
+  "en": "An image you have the right to use",
+  "ru": "Изображение, которое ты вправе использовать"
+ },
+ "stepOf": {
+  "lv": "{a}. solis no {b}",
+  "en": "Step {a} of {b}",
+  "ru": "Шаг {a} из {b}"
+ },
+ "sName": {
+  "lv": "Pasākuma nosaukums",
+  "en": "Event name",
+  "ru": "Название события"
+ },
+ "sShort": {
+  "lv": "Īss apraksts",
+  "en": "Short description",
+  "ru": "Краткое описание"
+ },
+ "sShortHelp": {
+  "lv": "Līdz 300 zīmēm",
+  "en": "Up to 300 characters",
+  "ru": "До 300 знаков"
+ },
+ "sCat": {
+  "lv": "Galvenā kategorija",
+  "en": "Main category",
+  "ru": "Основная категория"
+ },
+ "sDate": {
+  "lv": "Sākuma datums",
+  "en": "Start date",
+  "ru": "Дата начала"
+ },
+ "sTime": {
+  "lv": "Sākuma laiks",
+  "en": "Start time",
+  "ru": "Время начала"
+ },
+ "sEnd": {
+  "lv": "Beigu laiks (nav obligāts)",
+  "en": "End time (optional)",
+  "ru": "Время окончания (необязательно)"
+ },
+ "sTba": {
+  "lv": "Laiks vēl nav paziņots",
+  "en": "Time not announced yet",
+  "ru": "Время ещё не объявлено"
+ },
+ "sAllDay": {
+  "lv": "Pasākums visu dienu",
+  "en": "All-day event",
+  "ru": "Событие на весь день"
+ },
+ "sVenue": {
+  "lv": "Vietas nosaukums",
+  "en": "Venue name",
+  "ru": "Название места"
+ },
+ "sCity": {
+  "lv": "Pilsēta vai novads",
+  "en": "City or municipality",
+  "ru": "Город или край"
+ },
+ "sAddr": {
+  "lv": "Adrese",
+  "en": "Address",
+  "ru": "Адрес"
+ },
+ "pPaid": {
+  "lv": "Maksas",
+  "en": "Paid",
+  "ru": "Платно"
+ },
+ "pUnknown": {
+  "lv": "Cena nav zināma",
+  "en": "Price unknown",
+  "ru": "Цена неизвестна"
+ },
+ "sPriceFrom": {
+  "lv": "Cena no (€)",
+  "en": "Price from (€)",
+  "ru": "Цена от (€)"
+ },
+ "sUrl": {
+  "lv": "Saite uz biļetēm vai reģistrāciju",
+  "en": "Ticket or registration link",
+  "ru": "Ссылка на билеты или регистрацию"
+ },
+ "sReg": {
+  "lv": "Nepieciešama iepriekšēja reģistrācija",
+  "en": "Registration required",
+  "ru": "Нужна предварительная регистрация"
+ },
+ "sImg": {
+  "lv": "Galvenais attēls",
+  "en": "Main image",
+  "ru": "Главное изображение"
+ },
+ "sImgHelp": {
+  "lv": "Ieteicams 1200×1600 vai 1200×900. Detaļu skatā plakāts redzams pilnībā.",
+  "en": "Recommended 1200×1600 or 1200×900. The detail view shows the full poster.",
+  "ru": "Рекомендуется 1200×1600 или 1200×900. В деталях афиша видна целиком."
+ },
+ "sUpload": {
+  "lv": "Izvēlēties attēlu",
+  "en": "Choose image",
+  "ru": "Выбрать изображение"
+ },
+ "sDemoImg": {
+  "lv": "Izmantot DEMO attēlu",
+  "en": "Use DEMO image",
+  "ru": "Использовать DEMO-изображение"
+ },
+ "sFocus": {
+  "lv": "Kartītes izgriezuma fokuss",
+  "en": "Card crop focus",
+  "ru": "Фокус обрезки карточки"
+ },
+ "sAlt": {
+  "lv": "Attēla apraksts (alt teksts)",
+  "en": "Image description (alt text)",
+  "ru": "Описание изображения (alt)"
+ },
+ "sRights": {
+  "lv": "Apliecinu, ka man ir tiesības šo attēlu izmantot pasākuma publicēšanai.",
+  "en": "I confirm I have the right to use this image to publish the event.",
+  "ru": "Подтверждаю, что имею право использовать это изображение для публикации события."
+ },
+ "sNoImg": {
+  "lv": "Lai pasākums parādītos LAIŽAM!, nepieciešams attēls.",
+  "en": "An image is required for the event to appear in LAIŽAM!",
+  "ru": "Чтобы событие появилось в LAIŽAM!, нужно изображение."
+ },
+ "sOrg": {
+  "lv": "Organizatora nosaukums",
+  "en": "Organiser name",
+  "ru": "Название организатора"
+ },
+ "sWeb": {
+  "lv": "Mājaslapa vai Instagram",
+  "en": "Website or Instagram",
+  "ru": "Сайт или Instagram"
+ },
+ "sEmail": {
+  "lv": "Kontaktpersonas e-pasts",
+  "en": "Contact e-mail",
+  "ru": "E-mail контактного лица"
+ },
+ "sEmailNote": {
+  "lv": "E-pasts netiek publicēts.",
+  "en": "The e-mail is never published.",
+  "ru": "E-mail не публикуется."
+ },
+ "sPreview": {
+  "lv": "Priekšskatījums",
+  "en": "Preview",
+  "ru": "Предпросмотр"
+ },
+ "pvCard": {
+  "lv": "Kartīte",
+  "en": "Card",
+  "ru": "Карточка"
+ },
+ "pvDetail": {
+  "lv": "Detaļas",
+  "en": "Details",
+  "ru": "Детали"
+ },
+ "submit": {
+  "lv": "Iesniegt pārbaudei",
+  "en": "Submit for review",
+  "ru": "Отправить на проверку"
+ },
+ "errReq": {
+  "lv": "Šis lauks ir obligāts",
+  "en": "This field is required",
+  "ru": "Это поле обязательно"
+ },
+ "errUrl": {
+  "lv": "Ievadi derīgu saiti (https://…)",
+  "en": "Enter a valid link (https://…)",
+  "ru": "Введи корректную ссылку (https://…)"
+ },
+ "errEmail": {
+  "lv": "Ievadi derīgu e-pastu",
+  "en": "Enter a valid e-mail",
+  "ru": "Введи корректный e-mail"
+ },
+ "errRights": {
+  "lv": "Apstiprini attēla izmantošanas tiesības",
+  "en": "Confirm the image rights",
+  "ru": "Подтверди права на изображение"
+ },
+ "doneH": {
+  "lv": "Pasākums iesniegts!",
+  "en": "Event submitted!",
+  "ru": "Событие отправлено!"
+ },
+ "doneP": {
+  "lv": "Pārbaudīsim informāciju pirms publicēšanas.",
+  "en": "We'll check the information before publishing.",
+  "ru": "Мы проверим информацию перед публикацией."
+ },
+ "mySubs": {
+  "lv": "Mani iesniegumi",
+  "en": "My submissions",
+  "ru": "Мои заявки"
+ },
+ "stDraft": {
+  "lv": "Melnraksts",
+  "en": "Draft",
+  "ru": "Черновик"
+ },
+ "stReview": {
+  "lv": "Pārbaudē",
+  "en": "In review",
+  "ru": "На проверке"
+ },
+ "stFix": {
+  "lv": "Nepieciešami labojumi",
+  "en": "Changes needed",
+  "ru": "Нужны правки"
+ },
+ "stPub": {
+  "lv": "Publicēts",
+  "en": "Published",
+  "ru": "Опубликовано"
+ },
+ "stRej": {
+  "lv": "Noraidīts",
+  "en": "Rejected",
+  "ru": "Отклонено"
+ },
+ "fixReason": {
+  "lv": "Attēlā nav redzama saistība ar pasākumu. Lūdzu, augšupielādē oficiālo vizuāli.",
+  "en": "The image doesn't relate to the event. Please upload the official visual.",
+  "ru": "Изображение не связано с событием. Загрузи, пожалуйста, официальную афишу."
+ },
+ "rejReason": {
+  "lv": "Pasākums dublē jau publicētu ierakstu.",
+  "en": "This duplicates an already published event.",
+  "ru": "Событие дублирует уже опубликованную запись."
+ },
+ "draftSaved": {
+  "lv": "Melnraksts saglabāts",
+  "en": "Draft saved",
+  "ru": "Черновик сохранён"
+ },
+ "pilot": {
+  "lv": "Organizatoru pilots · V1.1",
+  "en": "Organiser pilot · V1.1",
+  "ru": "Пилот для организаторов · V1.1"
+ },
+ "hi": {
+  "lv": "Sveiks!",
+  "en": "Hi there!",
+  "ru": "Привет!"
+ },
+ "guest": {
+  "lv": "Viesa režīms",
+  "en": "Guest mode",
+  "ru": "Гостевой режим"
+ },
+ "statI": {
+  "lv": "interesē",
+  "en": "interested",
+  "ru": "интересно"
+ },
+ "statG": {
+  "lv": "plānoju apmeklēt",
+  "en": "planning to go",
+  "ru": "планирую пойти"
+ },
+ "pInt": {
+  "lv": "Manas intereses",
+  "en": "My interests",
+  "ru": "Мои интересы"
+ },
+ "pCities": {
+  "lv": "Manas vietas",
+  "en": "My places",
+  "ru": "Мои места"
+ },
+ "pNotif": {
+  "lv": "Paziņojumi",
+  "en": "Notifications",
+  "ru": "Уведомления"
+ },
+ "pAdd": {
+  "lv": "Pievienot pasākumu",
+  "en": "Add an event",
+  "ru": "Добавить событие"
+ },
+ "pLang": {
+  "lv": "Valoda",
+  "en": "Language",
+  "ru": "Язык"
+ },
+ "pPriv": {
+  "lv": "Privātums un dati",
+  "en": "Privacy & data",
+  "ru": "Приватность и данные"
+ },
+ "pHelp": {
+  "lv": "Palīdzība",
+  "en": "Help",
+  "ru": "Помощь"
+ },
+ "pA11y": {
+  "lv": "Pieejamība",
+  "en": "Accessibility",
+  "ru": "Доступность"
+ },
+ "signIn": {
+  "lv": "Pieslēgt kontu",
+  "en": "Connect an account",
+  "ru": "Подключить аккаунт"
+ },
+ "signInP": {
+  "lv": "Lai sinhronizētu plānus starp ierīcēm.",
+  "en": "To sync plans across devices.",
+  "ru": "Чтобы синхронизировать планы между устройствами."
+ },
+ "intNote": {
+  "lv": "Ietekmē ieteikumu secību; filtrus vari lietot neatkarīgi.",
+  "en": "Affects the order of suggestions; filters work independently.",
+  "ru": "Влияет на порядок рекомендаций; фильтры работают независимо."
+ },
+ "n1": {
+  "lv": "Atgādinājumi par plānotajiem pasākumiem",
+  "en": "Reminders for events you plan to attend",
+  "ru": "Напоминания о запланированных событиях"
+ },
+ "n2": {
+  "lv": "Izmaiņas un atcelšana saglabātajos",
+  "en": "Changes and cancellations in saved events",
+  "ru": "Изменения и отмены в сохранённых"
+ },
+ "n3": {
+  "lv": "Jauni pasākumi manās interesēs",
+  "en": "New events in my interests",
+  "ru": "Новые события по моим интересам"
+ },
+ "n4": {
+  "lv": "Nedēļas nogales ieteikumi",
+  "en": "Weekend suggestions",
+  "ru": "Идеи на выходные"
+ },
+ "nAskH": {
+  "lv": "Ieslēgt paziņojumus?",
+  "en": "Turn on notifications?",
+  "ru": "Включить уведомления?"
+ },
+ "nAskP": {
+  "lv": "Sūtīsim tikai to, ko izvēlies. Nekādu reklāmu.",
+  "en": "We only send what you choose. No ads.",
+  "ru": "Присылаем только то, что ты выберешь. Без рекламы."
+ },
+ "nAllow": {
+  "lv": "Ieslēgt",
+  "en": "Turn on",
+  "ru": "Включить"
+ },
+ "nLater": {
+  "lv": "Vēlāk",
+  "en": "Later",
+  "ru": "Позже"
+ },
+ "prReset": {
+  "lv": "Atiestatīt personalizāciju",
+  "en": "Reset personalisation",
+  "ru": "Сбросить персонализацию"
+ },
+ "prResetP": {
+  "lv": "Aizmirst izlaistos pasākumus un ieteikumu vēsturi.",
+  "en": "Forget skipped events and suggestion history.",
+  "ru": "Забыть пропущенные события и историю рекомендаций."
+ },
+ "prDelete": {
+  "lv": "Dzēst manus datus",
+  "en": "Delete my data",
+  "ru": "Удалить мои данные"
+ },
+ "prLocal": {
+  "lv": "Viesa režīmā plāni glabājas tikai šajā ierīcē.",
+  "en": "In guest mode plans are stored only on this device.",
+  "ru": "В гостевом режиме планы хранятся только на этом устройстве."
+ },
+ "confirmDel": {
+  "lv": "Vai tiešām dzēst visus plānus un iestatījumus?",
+  "en": "Really delete all plans and settings?",
+  "ru": "Точно удалить все планы и настройки?"
+ },
+ "delYes": {
+  "lv": "Dzēst",
+  "en": "Delete",
+  "ru": "Удалить"
+ },
+ "faq1q": {
+  "lv": "Kā svaipot?",
+  "en": "How do I swipe?",
+  "ru": "Как листать?"
+ },
+ "faq1a": {
+  "lv": "Velc biļeti pa labi, ja interesē, pa kreisi, ja ne. Tās pašas darbības ir pogām zem biļetes.",
+  "en": "Drag the ticket right if you're interested, left if not. The buttons under the ticket do the same.",
+  "ru": "Тяни билет вправо, если интересно, и влево, если нет. Кнопки под билетом делают то же самое."
+ },
+ "faq2q": {
+  "lv": "Kā pievienot notikumu kalendāram?",
+  "en": "How do I add an event to my calendar?",
+  "ru": "Как добавить событие в календарь?"
+ },
+ "faq2a": {
+  "lv": "Atver pasākumu, izvēlies Plānoju iet un pēc tam Pievienot kalendāram.",
+  "en": "Open the event, choose Planning to go, then Add to calendar.",
+  "ru": "Открой событие, выбери «Планирую пойти», затем «Добавить в календарь»."
+ },
+ "faq3q": {
+  "lv": "Kāpēc trūkst pasākuma?",
+  "en": "Why is an event missing?",
+  "ru": "Почему нет события?"
+ },
+ "faq3a": {
+  "lv": "Rādām tikai pasākumus ar pārbaudītu attēlu un avotu. Vari to pievienot pats.",
+  "en": "We only show events with a verified image and source. You can add it yourself.",
+  "ru": "Мы показываем только события с проверенным изображением и источником. Можно добавить самому."
+ },
+ "faq4q": {
+  "lv": "Kā ziņot par nepareizu informāciju?",
+  "en": "How do I report wrong information?",
+  "ru": "Как сообщить о неверной информации?"
+ },
+ "faq4a": {
+  "lv": "Pasākuma lapas apakšā izvēlies Ziņot par kļūdu.",
+  "en": "Choose Report a problem at the bottom of the event page.",
+  "ru": "Внизу страницы события выбери «Сообщить об ошибке»."
+ },
+ "fbPh": {
+  "lv": "Apraksti, kas notika",
+  "en": "Describe what happened",
+  "ru": "Опиши, что произошло"
+ },
+ "a11yMotion": {
+  "lv": "Samazināt kustību",
+  "en": "Reduce motion",
+  "ru": "Уменьшить движение"
+ },
+ "a11yText": {
+  "lv": "Lielāks teksts",
+  "en": "Larger text",
+  "ru": "Крупный текст"
+ },
+ "a11yNote": {
+  "lv": "Lietotne seko arī ierīces iestatījumiem.",
+  "en": "The app also follows your device settings.",
+  "ru": "Приложение также следует настройкам устройства."
+ },
+ "v2": {
+  "lv": "V2 koncepts",
+  "en": "V2 concept",
+  "ru": "Концепт V2"
+ },
+ "v2GroupP": {
+  "lv": "Izveido saiti ar 3–10 pasākumiem un ļauj draugiem balsot.",
+  "en": "Create a link with 3–10 events and let friends vote.",
+  "ru": "Создай ссылку с 3–10 событиями и дай друзьям проголосовать."
+ },
+ "v2Vote": {
+  "lv": "{a} no {b} interesē",
+  "en": "{a} of {b} interested",
+  "ru": "{a} из {b} интересно"
+ },
+ "v2Pick": {
+  "lv": "Izvēlamies šo!",
+  "en": "Let's pick this one!",
+  "ru": "Выбираем это!"
+ },
+ "v2Privacy": {
+  "lv": "Draugi redz tikai šo sarakstu, nevis tavus pārējos plānus.",
+  "en": "Friends see only this list, not your other plans.",
+  "ru": "Друзья видят только этот список, а не остальные твои планы."
+ },
+ "v2WeekH": {
+  "lv": "Tavas brīvdienas",
+  "en": "Your weekend",
+  "ru": "Твои выходные"
+ },
+ "v2WeekP": {
+  "lv": "Personalizēts nedēļas apskats, tikai ar tavu piekrišanu.",
+  "en": "A personalised weekly roundup, opt-in only.",
+  "ru": "Персональная подборка на неделю, только с твоего согласия."
+ },
+ "signedAs": {
+  "lv": "Pieslēgts (DEMO)",
+  "en": "Signed in (DEMO)",
+  "ru": "Вход выполнен (DEMO)"
+ },
+ "signOut": {
+  "lv": "Izrakstīties",
+  "en": "Sign out",
+  "ru": "Выйти"
+ },
+ "v2Invite": {
+  "lv": "Uzaicināt draugus",
+  "en": "Invite friends",
+  "ru": "Пригласить друзей"
+ },
+ "cat.music": {
+  "lv": "Mūzika",
+  "en": "Music",
+  "ru": "Музыка"
+ },
+ "cat.theatre": {
+  "lv": "Teātris",
+  "en": "Theatre",
+  "ru": "Театр"
+ },
+ "cat.comedy": {
+  "lv": "Komēdija",
+  "en": "Comedy",
+  "ru": "Комедия"
+ },
+ "cat.art": {
+  "lv": "Māksla",
+  "en": "Art",
+  "ru": "Искусство"
+ },
+ "cat.cinema": {
+  "lv": "Kino",
+  "en": "Cinema",
+  "ru": "Кино"
+ },
+ "cat.festival": {
+  "lv": "Festivāli",
+  "en": "Festivals",
+  "ru": "Фестивали"
+ },
+ "cat.party": {
+  "lv": "Ballītes",
+  "en": "Parties",
+  "ru": "Вечеринки"
+ },
+ "cat.market": {
+  "lv": "Tirdziņi",
+  "en": "Markets",
+  "ru": "Ярмарки"
+ },
+ "cat.family": {
+  "lv": "Ģimenēm",
+  "en": "Family",
+  "ru": "Для семьи"
+ },
+ "cat.sport": {
+  "lv": "Sports",
+  "en": "Sport",
+  "ru": "Спорт"
+ },
+ "cat.nature": {
+  "lv": "Daba un pārgājieni",
+  "en": "Nature & hikes",
+  "ru": "Природа и походы"
+ },
+ "cat.food": {
+  "lv": "Ēdiens un dzērieni",
+  "en": "Food & drink",
+  "ru": "Еда и напитки"
+ },
+ "cat.workshop": {
+  "lv": "Meistarklases",
+  "en": "Workshops",
+  "ru": "Мастер-классы"
+ },
+ "cat.biz": {
+  "lv": "Bizness un tīklošanās",
+  "en": "Business & networking",
+  "ru": "Бизнес и нетворкинг"
+ },
+ "cat.other": {
+  "lv": "Citi",
+  "en": "Other",
+  "ru": "Другое"
+ }
+}

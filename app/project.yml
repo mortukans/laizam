@@ -1,0 +1,111 @@
+# XcodeGen spec. `xcodegen generate` (run in app/) produces Laizam.xcodeproj on the macOS runner.
+# The project is generated, never committed, so it cannot drift from the sources.
+name: Laizam
+options:
+  bundleIdPrefix: lv.laizam
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+  minimumXcodeGenVersion: "2.38.0"
+
+packages:
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm
+    from: "4.5.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  Laizam:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Laizam
+    dependencies:
+      - package: Lottie
+        product: Lottie
+    info:
+      path: Laizam/Info.plist
+      properties:
+        CFBundleDisplayName: "LAIŽAM!"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: lv
+        CFBundleURLTypes:
+          - CFBundleURLName: lv.laizam.app
+            CFBundleURLSchemes: [laizam]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSLocationWhenInUseUsageDescription: "Lai rādītu pasākumus tavā tuvumā."
+        NSPhotoLibraryUsageDescription: "Lai pievienotu pasākuma attēlu."
+        NSCalendarsWriteOnlyAccessUsageDescription: "Lai pievienotu pasākumu tavam kalendāram."
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.laizam.app
+        PRODUCT_NAME: Laizam
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Distribution"
+
+  LaizamTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: LaizamTests
+    dependencies:
+      - target: Laizam
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.laizam.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Laizam.app/Laizam
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+  LaizamUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: LaizamUITests
+    dependencies:
+      - target: Laizam
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.laizam.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Laizam
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+schemes:
+  Laizam:
+    build:
+      targets:
+        Laizam: all
+        LaizamTests: [test]
+        LaizamUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - LaizamTests
+        - LaizamUITests
+    archive:
+      config: Release
+    run:
+      config: Debug

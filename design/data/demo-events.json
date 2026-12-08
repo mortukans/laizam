@@ -1,0 +1,875 @@
+{
+ "note": "SYNTHETIC UI TEST DATA. Not real events. Dates are offsets from today (\"nwN\" = weekday N, 0=Mon, of next week).",
+ "events": [
+  {
+   "id": "evt_demo_02",
+   "title": "Ziemassvētku tirdziņš Doma laukumā",
+   "short_description": "Amatnieku darbi, karstie dzērieni un dzīvā mūzika.",
+   "description": "Piemēra apraksts DEMO pasākumam. Tirdziņā satiekas vietējie amatnieki un mājražotāji; laukumā skan dzīvā mūzika, un ir silti dzērieni. Šis teksts ir sintētisks un neapraksta reālu notikumu.",
+   "categories": [
+    "market",
+    "family"
+   ],
+   "subcategory": null,
+   "city": "Rīga",
+   "venue_name": "Doma laukums",
+   "address": "Piemēra adrese 1, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e02_s1",
+     "day_offset_from_today": 0,
+     "until_day_offset": null,
+     "start_time": "11:00",
+     "end_time": "20:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "free",
+    "min_eur": null,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e02.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": true,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 2,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_01",
+   "title": "Džeza vakars Vecrīgā",
+   "short_description": "Vakars ar dzīvo mūziku un improvizāciju.",
+   "description": "Piemēra apraksts, nevis reāli verificēts pasākums. Kvartets spēlē džeza standartus un oriģinālkompozīcijas divās daļās ar starpbrīdi.",
+   "categories": [
+    "music"
+   ],
+   "subcategory": "Džezs",
+   "city": "Rīga",
+   "venue_name": "Piemēra koncertvieta",
+   "address": "Piemēra adrese 7, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e01_s1",
+     "day_offset_from_today": 0,
+     "until_day_offset": null,
+     "start_time": "20:00",
+     "end_time": null,
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "from",
+    "min_eur": 12,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e01.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 1,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_03",
+   "title": "Izrāde “Trīs māsas un jūra”",
+   "short_description": "Liepājas trupas iestudējums trīs seansos.",
+   "description": "Piemēra apraksts DEMO izrādei. Viena izrāde, trīs seansi; izvēlies sev ērtāko laiku. Teksts ir sintētisks.",
+   "categories": [
+    "theatre"
+   ],
+   "subcategory": null,
+   "city": "Liepāja",
+   "venue_name": "Piemēra teātris",
+   "address": "Piemēra iela 3, Liepāja",
+   "geo": {
+    "lat": 56.51,
+    "lon": 21.01,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e03_s1",
+     "day_offset_from_today": "nw4",
+     "until_day_offset": null,
+     "start_time": "19:00",
+     "end_time": "21:30",
+     "time_precision": "exact"
+    },
+    {
+     "session_id": "sess_e03_s2",
+     "day_offset_from_today": "nw5",
+     "until_day_offset": null,
+     "start_time": "14:00",
+     "end_time": "16:30",
+     "time_precision": "exact"
+    },
+    {
+     "session_id": "sess_e03_s3",
+     "day_offset_from_today": "nw5",
+     "until_day_offset": null,
+     "start_time": "19:00",
+     "end_time": "21:30",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "range",
+    "min_eur": 15,
+    "max_eur": 35
+   },
+   "image": {
+    "file": "assets/posters/e03.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra teātris",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 3,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_04",
+   "title": "Ziemas pārgājiens Gaujas senlejā",
+   "short_description": "12 km gida pavadībā, starts pie stacijas.",
+   "description": "Piemēra apraksts DEMO pārgājienam. Maršruts pa meža takām; līdzi ņem siltu dzērienu un ērtus apavus.",
+   "categories": [
+    "nature"
+   ],
+   "subcategory": null,
+   "city": "Sigulda",
+   "venue_name": "Starts: Siguldas stacija",
+   "address": "Piemēra adrese, Sigulda",
+   "geo": {
+    "lat": 57.15,
+    "lon": 24.85,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e04_s1",
+     "day_offset_from_today": 1,
+     "until_day_offset": null,
+     "start_time": "10:00",
+     "end_time": "15:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "free",
+    "min_eur": null,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e04.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra pārgājienu klubs",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": true,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 2,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_07",
+   "title": "Stand-up vakars “Pirmdiena galvā”",
+   "short_description": "Četri komiķi, viens mikrofons.",
+   "description": "Piemēra apraksts DEMO stand-up vakaram. Ieeja no 18 gadu vecuma.",
+   "categories": [
+    "comedy"
+   ],
+   "subcategory": null,
+   "city": "Rīga",
+   "venue_name": "Piemēra klubs",
+   "address": "Piemēra adrese 12, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e07_s1",
+     "day_offset_from_today": 0,
+     "until_day_offset": null,
+     "start_time": "19:30",
+     "end_time": null,
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "from",
+    "min_eur": 10,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e07.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": "18+",
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 1,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_06",
+   "title": "Leļļu rīts “Rūķu darbnīca”",
+   "short_description": "Izrāde un radošā darbnīca bērniem no 3 gadiem.",
+   "description": "Piemēra apraksts DEMO bērnu pasākumam. Pēc izrādes bērni kopā ar vecākiem gatavo savu lelli.",
+   "categories": [
+    "family",
+    "theatre"
+   ],
+   "subcategory": null,
+   "city": "Jelgava",
+   "venue_name": "Piemēra kultūras nams",
+   "address": "Piemēra adrese 5, Jelgava",
+   "geo": {
+    "lat": 56.65,
+    "lon": 23.72,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e06_s1",
+     "day_offset_from_today": 1,
+     "until_day_offset": null,
+     "start_time": "11:00",
+     "end_time": "12:30",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "fixed",
+    "min_eur": 5,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e06.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra kultūras nams",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": true,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 4,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_05",
+   "title": "Keramikas meistarklase iesācējiem",
+   "short_description": "Izveido savu krūzi divās stundās.",
+   "description": "Piemēra apraksts DEMO meistarklasei. Materiāli iekļauti cenā. Vietu skaits demo datos norādīts kā ierobežots.",
+   "categories": [
+    "workshop",
+    "art"
+   ],
+   "subcategory": null,
+   "city": "Cēsis",
+   "venue_name": "Piemēra darbnīca",
+   "address": "Piemēra adrese 9, Cēsis",
+   "geo": {
+    "lat": 57.31,
+    "lon": 25.27,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e05_s1",
+     "day_offset_from_today": 3,
+     "until_day_offset": null,
+     "start_time": "18:00",
+     "end_time": "20:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "fixed",
+    "min_eur": 18,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e05.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra darbnīca",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": true,
+   "last_verified_days_ago": 2,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_11",
+   "title": "Akustiskais vakars pie kamīna",
+   "short_description": "Dziesmas un stāsti nelielā zālē.",
+   "description": "Piemēra apraksts DEMO koncertam. Avots cenu nenorāda, tāpēc lietotne to neizdomā.",
+   "categories": [
+    "music"
+   ],
+   "subcategory": "Akustika",
+   "city": "Valmiera",
+   "venue_name": "Piemēra kafejnīca",
+   "address": "Piemēra adrese 2, Valmiera",
+   "geo": {
+    "lat": 57.54,
+    "lon": 25.42,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e11_s1",
+     "day_offset_from_today": 2,
+     "until_day_offset": null,
+     "start_time": "19:00",
+     "end_time": null,
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "unknown",
+    "min_eur": null,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e11.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": null,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_08",
+   "title": "Izstāde “Jūra bez krasta”",
+   "short_description": "Laikmetīgās glezniecības izstāde visu mēnesi.",
+   "description": "Piemēra apraksts DEMO izstādei. Avots norāda tikai norises periodu, bet ne darba laiku.",
+   "categories": [
+    "art"
+   ],
+   "subcategory": null,
+   "city": "Ventspils",
+   "venue_name": "Piemēra galerija",
+   "address": "Piemēra adrese 4, Ventspils",
+   "geo": {
+    "lat": 57.39,
+    "lon": 21.56,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e08_s1",
+     "day_offset_from_today": 0,
+     "until_day_offset": 30,
+     "start_time": null,
+     "end_time": null,
+     "time_precision": "date_only"
+    }
+   ],
+   "price": {
+    "type": "fixed",
+    "min_eur": 4,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e08.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra galerija",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 5,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_14",
+   "title": "Elektroniskās mūzikas nakts “Zemfrekvence”",
+   "short_description": "Trīs dīdžeji, viena deju zāle.",
+   "description": "Piemēra apraksts DEMO pasākumam ar statusu “pārcelts”. Iepriekšējais datums vairs nav spēkā.",
+   "categories": [
+    "party",
+    "music"
+   ],
+   "subcategory": "Elektroniskā mūzika",
+   "city": "Rīga",
+   "venue_name": "Piemēra klubs",
+   "address": "Piemēra adrese 20, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e14_s1",
+     "day_offset_from_today": 9,
+     "until_day_offset": null,
+     "start_time": "22:00",
+     "end_time": null,
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "from",
+    "min_eur": 15,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e14.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "postponed",
+   "previous_day_offset": 2,
+   "age_limit": "18+",
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 0,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_09",
+   "title": "Basketbola spēle: Daugavpils pret Valmieru",
+   "short_description": "Reģionālās līgas mājas spēle.",
+   "description": "Piemēra apraksts DEMO sporta notikumam. Komandu nosaukumi ir izdomāti prototipa vajadzībām.",
+   "categories": [
+    "sport"
+   ],
+   "subcategory": null,
+   "city": "Daugavpils",
+   "venue_name": "Piemēra sporta halle",
+   "address": "Piemēra adrese 15, Daugavpils",
+   "geo": {
+    "lat": 55.87,
+    "lon": 26.54,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e09_s1",
+     "day_offset_from_today": 4,
+     "until_day_offset": null,
+     "start_time": "18:30",
+     "end_time": "20:30",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "from",
+    "min_eur": 8,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e09.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra sporta klubs",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": true,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 3,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_10",
+   "title": "Jūras velšu brančs pie pludmales",
+   "short_description": "Šefpavāra piecu ēdienu brančs.",
+   "description": "Piemēra apraksts DEMO gastronomijas notikumam. Nepieciešama iepriekšēja rezervācija.",
+   "categories": [
+    "food"
+   ],
+   "subcategory": null,
+   "city": "Jūrmala",
+   "venue_name": "Piemēra restorāns",
+   "address": "Piemēra adrese 8, Jūrmala",
+   "geo": {
+    "lat": 56.97,
+    "lon": 23.77,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e10_s1",
+     "day_offset_from_today": 5,
+     "until_day_offset": null,
+     "start_time": "13:00",
+     "end_time": "16:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "range",
+    "min_eur": 25,
+    "max_eur": 40
+   },
+   "image": {
+    "file": "assets/posters/e10.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra restorāns",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 6,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_12",
+   "title": "Ziemas saulgriežu svinēšana",
+   "short_description": "Uguns rituāli, dziesmas un bluķa vilkšana.",
+   "description": "Piemēra apraksts DEMO pasākumam. Avots norāda datumu, bet sākuma laiks vēl nav paziņots, un koordinātu nav.",
+   "categories": [
+    "festival",
+    "family"
+   ],
+   "subcategory": null,
+   "city": "Kuldīga",
+   "venue_name": "Pilsētas parks",
+   "address": null,
+   "geo": {
+    "lat": null,
+    "lon": null
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e12_s1",
+     "day_offset_from_today": 6,
+     "until_day_offset": null,
+     "start_time": null,
+     "end_time": null,
+     "time_precision": "tba"
+    }
+   ],
+   "price": {
+    "type": "free",
+    "min_eur": null,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e12.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra biedrība",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": true,
+   "outdoor": true,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 1,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_15",
+   "title": "Starptautiskais laikmetīgās dejas, kustību teātra un eksperimentālās mūzikas festivāls “Ziemas gaisma 2026”",
+   "short_description": "Trīs dienas, piecas skatuves.",
+   "description": "Piemēra apraksts DEMO festivālam ar ļoti garu nosaukumu, lai pārbaudītu izkārtojumu. Programma un mākslinieki ir izdomāti.",
+   "categories": [
+    "festival",
+    "theatre",
+    "music"
+   ],
+   "subcategory": null,
+   "city": "Rīga",
+   "venue_name": "Piemēra kultūras kvartāls",
+   "address": "Piemēra adrese 30, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e15_s1",
+     "day_offset_from_today": 7,
+     "until_day_offset": 9,
+     "start_time": "12:00",
+     "end_time": "23:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "from",
+    "min_eur": 20,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e15.svg",
+    "aspect": "2:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra biedrība",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 2,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_13",
+   "title": "Kino vakars zem klajas debess",
+   "short_description": "Ziemas kino seanss pagalmā.",
+   "description": "Piemēra apraksts DEMO pasākumam ar statusu “atcelts”.",
+   "categories": [
+    "cinema"
+   ],
+   "subcategory": null,
+   "city": "Rīga",
+   "venue_name": "Piemēra pagalms",
+   "address": "Piemēra adrese 11, Rīga",
+   "geo": {
+    "lat": 56.95,
+    "lon": 24.11,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e13_s1",
+     "day_offset_from_today": 3,
+     "until_day_offset": null,
+     "start_time": "18:00",
+     "end_time": "20:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "fixed",
+    "min_eur": 6,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e13.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra organizators",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "cancelled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 0,
+   "is_demo": true
+  },
+  {
+   "id": "evt_demo_16",
+   "title": "Tīklošanās brokastis radošajiem",
+   "short_description": "Īsas prezentācijas un kafija.",
+   "description": "Piemēra apraksts DEMO tīklošanās pasākumam.",
+   "categories": [
+    "biz"
+   ],
+   "subcategory": null,
+   "city": "Liepāja",
+   "venue_name": "Piemēra kopstrādes telpa",
+   "address": "Piemēra adrese 6, Liepāja",
+   "geo": {
+    "lat": 56.51,
+    "lon": 21.01,
+    "precision": "city_centre_demo"
+   },
+   "sessions": [
+    {
+     "session_id": "sess_e16_s1",
+     "day_offset_from_today": "nw2",
+     "until_day_offset": null,
+     "start_time": "08:30",
+     "end_time": "10:00",
+     "time_precision": "exact"
+    }
+   ],
+   "price": {
+    "type": "fixed",
+    "min_eur": 7,
+    "max_eur": null
+   },
+   "image": {
+    "file": "assets/posters/e16.svg",
+    "aspect": "4:3",
+    "event_relevant": true,
+    "url_validated": false,
+    "usage_rights_verified": false,
+    "attribution": "Original illustrative DEMO visual made for this prototype"
+   },
+   "language": "lv",
+   "organizer_name": "Piemēra kopiena",
+   "official_url": "https://example.com/demo-event",
+   "ticket_url": null,
+   "status": "scheduled",
+   "previous_day_offset": null,
+   "age_limit": null,
+   "family_friendly": false,
+   "outdoor": false,
+   "limited_places_demo": false,
+   "last_verified_days_ago": 2,
+   "is_demo": true
+  }
+ ]
+}
