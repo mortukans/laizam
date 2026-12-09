@@ -120,6 +120,16 @@ struct RemotePoster: View {
                         .frame(width: g.size.width, height: g.size.height)
                         .clipped()
                         .transition(.opacity)
+                } else if let image, adaptive {
+                    // Deck card capped by screen height: show the whole poster (no crop) over a
+                    // soft blurred copy of itself instead of cutting it.
+                    Image(uiImage: image).resizable().scaledToFill()
+                        .frame(width: g.size.width, height: g.size.height)
+                        .blur(radius: 24).opacity(0.85).clipped()
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .frame(width: g.size.width, height: g.size.height)
+                        .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
+                        .transition(.opacity)
                 } else if done || event.imageURL == nil {
                     PosterIllustration(event: event, compact: min(g.size.width, g.size.height) < 160)
                 } else {
