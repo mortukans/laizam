@@ -159,7 +159,7 @@ struct EventDetailView: View {
             fact("ticket", app.priceText(event), event.limited ? app.t("limited") : nil)
             if event.sessions.count > 1 { sessionsBlock }
             whereBlock
-            aboutBlock
+            if !event.desc.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { aboutBlock }
             if event.status != .cancelled { ticketsBlock }
             block(app.t("dOrg")) { Text(event.org).font(LZFont.body(16, 600)).foregroundStyle(p.ink) }
             sourceBlock

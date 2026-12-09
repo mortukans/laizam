@@ -395,7 +395,7 @@ struct TicketCard: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PosterView(event: event)
+            PosterView(event: event, adaptive: true)
                 .overlay(alignment: .topLeading) { badges.padding(12) }
                 .overlay { sheenLayer }
                 .overlay(alignment: .topLeading) { stamp(app.t("stampI"), "heart.fill", p.brand, p.onBrand, -10).opacity(stampRight).scaleEffect(stampRight >= 1 ? 1 : 1.25).padding(.top, 56).padding(.leading, 18) }
