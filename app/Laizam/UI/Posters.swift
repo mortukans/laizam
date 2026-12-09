@@ -9,6 +9,7 @@ import UIKit
 struct PosterView: View {
     let event: Event
     var fit = true
+    var adaptive = false
 
     var body: some View {
         if event.isDemo {
@@ -24,7 +25,7 @@ struct PosterView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("DEMO: \(event.title)")
         } else {
-            RemotePoster(event: event)
+            RemotePoster(event: event, adaptive: adaptive)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(event.title)
         }
@@ -72,12 +73,44 @@ final class PosterCache {
     }
 }
 
+/// Gives its child the full proposed width and a height of `width / aspect`, never taller than
+/// offered. `aspect == nil` takes the whole proposal (fixed-frame behaviour).
+struct CappedHeight: Layout {
+    var aspect: CGFloat?
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = proposal.width ?? 320
+        let offered = proposal.height ?? w
+        guard let aspect, aspect > 0 else { return CGSize(width: w, height: offered) }
+        return CGSize(width: w, height: min(offered, w / aspect))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for s in subviews { s.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size)) }
+    }
+}
+
 struct RemotePoster: View {
     let event: Event
+    /// Deck card: the image area takes the photo's own shape (clamped 4:3 … 3:4) so photos keep
+    /// almost everything instead of being cut to a near-square. Owner's choice, 2026-12-09.
+    var adaptive = false
     @State private var image: UIImage?
     @State private var done = false
 
+    static let aspectRange: ClosedRange<CGFloat> = (3.0 / 4.0)...(4.0 / 3.0)
+
+    private var aspect: CGFloat? {
+        guard adaptive, let s = image?.size, s.width > 0, s.height > 0 else { return nil }
+        return min(max(s.width / s.height, Self.aspectRange.lowerBound), Self.aspectRange.upperBound)
+    }
+
     var body: some View {
+        CappedHeight(aspect: aspect) { content }
+            .animation(.easeOut(duration: 0.25), value: aspect)
+    }
+
+    private var content: some View {
         GeometryReader { g in
             ZStack {
                 if let image, PosterFit.fits(image: image.size, frame: g.size) {
