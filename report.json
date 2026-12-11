@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-10T18:02:34.648Z",
+  "generated_at": "2026-12-11T19:25:45.106Z",
   "sources": [
     {
       "id": "dailesteatris",
       "name": "Dailes teātris",
       "ok": true,
-      "raw": 182,
-      "kept": 182,
+      "raw": 180,
+      "kept": 180,
       "rejected": 0,
-      "ms": 1398,
+      "ms": 1417,
       "reject_samples": []
     },
     {
       "id": "jelgava",
       "name": "Jelgavas pilsēta",
       "ok": true,
-      "raw": 139,
-      "kept": 139,
+      "raw": 135,
+      "kept": 135,
       "rejected": 0,
-      "ms": 24783,
+      "ms": 20972,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 149,
-      "kept": 149,
+      "raw": 147,
+      "kept": 147,
       "rejected": 0,
-      "ms": 227031,
+      "ms": 221593,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 258,
-      "kept": 238,
+      "raw": 261,
+      "kept": 241,
       "rejected": 20,
-      "ms": 5499,
+      "ms": 5983,
       "reject_samples": [
         "past: Debesu koncertzāle | Dzintaru koncertzālē",
         "past: Satikšanās saulrietā – vieta, kur saule nesteidzas rietēt | pie Dzintaru pludmales",
@@ -54,15 +54,15 @@
       "raw": 16,
       "kept": 16,
       "rejected": 0,
-      "ms": 4890,
+      "ms": 4894,
       "reject_samples": []
     }
   ],
-  "total": 675,
+  "total": 671,
   "by_city": {
-    "jelgava": 116,
-    "riga": 289,
-    "jurmala": 237,
+    "jelgava": 112,
+    "riga": 286,
+    "jurmala": 240,
     "liepaja": 9,
     "cesis": 17,
     "valmiera": 1,
@@ -70,19 +70,19 @@
     "daugavpils": 1
   },
   "by_category": {
-    "other": 140,
-    "art": 29,
+    "other": 136,
+    "art": 31,
     "market": 1,
-    "workshop": 12,
+    "workshop": 11,
     "family": 43,
-    "theatre": 241,
-    "festival": 47,
-    "cinema": 15,
-    "music": 172,
+    "theatre": 237,
+    "festival": 46,
+    "cinema": 17,
+    "music": 174,
     "party": 25,
     "comedy": 14,
     "nature": 71,
-    "sport": 29,
+    "sport": 30,
     "food": 13
   }
 }
