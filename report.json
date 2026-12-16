@@ -1,40 +1,34 @@
 {
-  "generated_at": "2026-12-15T22:58:30.137Z",
+  "generated_at": "2026-12-16T14:16:40.132Z",
   "sources": [
     {
       "id": "dailesteatris",
       "name": "Dailes teātris",
       "ok": true,
-      "raw": 182,
-      "kept": 182,
+      "raw": 190,
+      "kept": 190,
       "rejected": 0,
-      "ms": 1401,
+      "ms": 1045,
       "reject_samples": []
     },
     {
       "id": "jelgava",
       "name": "Jelgavas pilsēta",
       "ok": true,
-      "raw": 120,
-      "kept": 115,
-      "rejected": 5,
-      "ms": 20603,
-      "reject_samples": [
-        "past: Jelgavas cietuma apskate",
-        "past: Jelgavas cietuma apskate",
-        "past: Šorttreka izmēģinājuma treniņš",
-        "past: Šorttreka izmēģinājuma treniņš",
-        "past: Ziemassvētku kahoot"
-      ]
+      "raw": 117,
+      "kept": 117,
+      "rejected": 0,
+      "ms": 17514,
+      "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 128,
-      "kept": 128,
+      "raw": 136,
+      "kept": 136,
       "rejected": 0,
-      "ms": 193740,
+      "ms": 204445,
       "reject_samples": []
     },
     {
@@ -44,7 +38,7 @@
       "raw": 243,
       "kept": 221,
       "rejected": 22,
-      "ms": 4444,
+      "ms": 5498,
       "reject_samples": [
         "past: Debesu koncertzāle | Dzintaru koncertzālē",
         "past: Satikšanās saulrietā – vieta, kur saule nesteidzas rietēt | pie Dzintaru pludmales",
@@ -57,35 +51,35 @@
       "id": "zeit",
       "name": "Zeit Cēsis",
       "ok": true,
-      "raw": 20,
-      "kept": 20,
+      "raw": 21,
+      "kept": 21,
       "rejected": 0,
-      "ms": 4793,
+      "ms": 3863,
       "reject_samples": []
     }
   ],
-  "total": 623,
+  "total": 638,
   "by_city": {
     "jelgava": 98,
-    "riga": 270,
+    "riga": 284,
     "jurmala": 220,
-    "cesis": 21,
+    "cesis": 22,
     "valmiera": 1,
     "liepaja": 7,
     "other": 5,
     "daugavpils": 1
   },
   "by_category": {
-    "other": 119,
+    "other": 121,
     "art": 36,
     "market": 1,
     "workshop": 11,
-    "family": 42,
+    "family": 47,
     "festival": 41,
     "cinema": 19,
-    "music": 146,
+    "music": 147,
     "sport": 27,
-    "theatre": 232,
+    "theatre": 244,
     "party": 24,
     "food": 13,
     "nature": 65,
