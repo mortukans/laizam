@@ -26,7 +26,7 @@ export const CITIES = {
  * diacritics are compared with them: "vīna" (wine) is not "viņa" (she).
  */
 const CATEGORY_WORDS = [
-  ['comedy', ['stand up', 'standup', 'stendap', 'komedij', 'tragikomedij', 'humor', 'comedy']],
+  ['comedy', ['stand up', 'standup', 'stendap', 'komedij', 'tragikomedij', 'humor', 'comedy', 'stavizrad']],
   ['cinema', ['kino', 'film', 'cinema', 'screening']],
   ['theatre', ['teatr', 'izrade', 'theatre', 'theater', 'opera ', 'operas ', 'balet', 'ballet', 'muzikl', 'musical ', 'drama', 'luga ', 'lugas ', 'lugu ']],
   ['music', ['koncert', 'concert', 'muzik', 'music ', 'musicevent', 'dzez', 'jazz', 'rock ', 'roks ', 'roka ', 'rokgrup', 'simfon', 'orkestr', 'dj ', 'koris ', 'kora ', 'koru ', 'gospel', 'karaoke']],
@@ -44,20 +44,36 @@ const CATEGORY_WORDS = [
 
 export const fold = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+/** "Rīgas iela 11, Jelgava" is in Jelgava: town names inside a street name do not count. */
+const STREET = /[\p{L}]+\s+(?:iel|gatv|sosej|prospekt|bulvar|laukum)\p{L}*/gu;
+
 export function cityId(...texts) {
-  const hay = fold(texts.filter(Boolean).join(' '));
+  const hay = fold(texts.filter(Boolean).join(' | ')).replace(STREET, ' ');
   for (const [id, names] of Object.entries(CITIES)) if (names.some((n) => hay.includes(fold(n)))) return id;
   return null;
 }
 
+/**
+ * What the site itself calls the event and its title decide; the description only helps when those
+ * say nothing ("Es skrienu" in the text of a concert is a song, not a sport), then the venue.
+ */
 export function categories(raw) {
-  const text = [raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' ');
+  for (const parts of [[raw.category, raw.schemaType, raw.title], [raw.description?.slice(0, 300)], [raw.venue]]) {
+    const found = categoriesIn(raw, parts.filter(Boolean).join(' '));
+    if (found.length) return found;
+  }
+  return ['other'];
+}
+
+function categoriesIn(raw, text) {
   const words = (s) => ' ' + s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
   const hay = words(fold(text)) + words(text.normalize('NFC').toLowerCase());
   const out = [];
-  for (const [id, keys] of CATEGORY_WORDS) if (keys.some((w) => hay.includes(' ' + w)) && !out.includes(id)) out.push(id);
+  // A play about a family is not for children when its own page says 14+.
+  const adult = raw.minAge >= 12;
+  for (const [id, keys] of CATEGORY_WORDS) if (!(adult && id === 'family') && keys.some((w) => hay.includes(' ' + w)) && !out.includes(id)) out.push(id);
   if (/childrens?event/i.test(raw.schemaType ?? '') && !out.includes('family')) out.push('family');
-  return out.length ? out.slice(0, 3) : ['other'];
+  return out.slice(0, 3);
 }
 
 /** "Rīga time" date parts of an ISO string; strings without a time give precision date_only. */
@@ -102,7 +118,9 @@ export function endParts(start, rawEnd) {
   if (!e || e.date < start.date) return { until: null, end: null };
   if (e.date === start.date) return { until: null, end: start.time && e.clock && e.clock > start.time ? e.clock : null };
   if (start.time && e.clock && e.date === addDays(start.date, 1) && e.clock <= '08:00' && e.clock < start.time) return { until: null, end: e.clock };
-  const last = e.clock === '00:00' && !e.naive ? addDays(e.date, -1) : e.date;
+  // A festival that closes at 02:00 ends with the evening before.
+  const night = e.clock === '00:00' ? !e.naive : start.time && e.clock && e.clock <= '08:00';
+  const last = night ? addDays(e.date, -1) : e.date;
   return { until: last > start.date ? last : null, end: null };
 }
 
@@ -172,13 +190,16 @@ export function normalize(raw, src, now = new Date(), rejects = []) {
   const venue = clean(raw.venue) || null;
   const lat = coord(raw.lat, 90), lon = coord(raw.lon, 180);
   const description = clean(raw.description);
+  const cats = categories({ ...raw, title, description, venue });
+  // "For children" is often only in the text.
+  if (!cats.includes('family') && categoriesIn(raw, description.slice(0, 300)).includes('family')) cats.push('family');
 
   return {
     id: eventKey(title, start.date, venue),
     title,
     short: description ? description.slice(0, 140) : null,
     description: description || null,
-    cats: categories({ ...raw, title, description }),
+    cats,
     city,                          // null = outside the known city list; the app shows it under "Visa Latvija"
     venue,
     address: clean(raw.address) || null,
@@ -186,7 +207,7 @@ export function normalize(raw, src, now = new Date(), rejects = []) {
     sessions: [session],
     price: price(raw),
     status: STATUS[String(raw.status ?? '').split('/').pop()] ?? 'scheduled',
-    kids: categories({ ...raw, title, description }).includes('family'),
+    kids: cats.includes('family'),
     organizer: clean(raw.organizer) || null,
     url: raw.url,
     ticketUrl: raw.ticketUrl ?? null,
