@@ -10,6 +10,8 @@ struct PosterView: View {
     let event: Event
     var fit = true
     var adaptive = false
+    /// Show the whole picture in the given frame, never cropped or replaced (detail page, full screen).
+    var whole = false
 
     var body: some View {
         if event.isDemo {
@@ -25,7 +27,7 @@ struct PosterView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("DEMO: \(event.title)")
         } else {
-            RemotePoster(event: event, adaptive: adaptive)
+            RemotePoster(event: event, adaptive: adaptive, whole: whole)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(event.title)
         }
@@ -57,13 +59,27 @@ final class PosterCache {
     func image(_ url: URL) -> UIImage? { cache.object(forKey: url as NSURL) }
     func didFail(_ url: URL) -> Bool { failed.contains(url) }
 
+    private var running: [URL: Task<UIImage?, Never>] = [:]
+
+    /// One download per poster, shared by every view that wants it. It goes on when a view
+    /// disappears: a card swiped away early used to cancel it and mark the poster as broken.
     func load(_ url: URL) async -> UIImage? {
         if let hit = image(url) { return hit }
         if failed.contains(url) { return nil }
+        if let task = running[url] { return await task.value }
+        let task = Task { await self.download(url) }
+        running[url] = task
+        let img = await task.value
+        running[url] = nil
+        return img
+    }
+
+    private func download(_ url: URL) async -> UIImage? {
         var req = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 20)
         req.setValue("image/*", forHTTPHeaderField: "Accept")
-        guard let (data, resp) = try? await URLSession.shared.data(for: req),
-              (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
+        // No answer (offline, timeout) is not the poster's fault: try again next time.
+        guard let (data, resp) = try? await URLSession.shared.data(for: req) else { return nil }
+        guard (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true,
               let img = UIImage(data: data) else {
             failed.insert(url)
             return nil
@@ -95,8 +111,19 @@ struct RemotePoster: View {
     /// Deck card: the image area takes the photo's own shape (clamped 4:3 … 3:4) so photos keep
     /// almost everything instead of being cut to a near-square. Owner's choice, 2026-12-09.
     var adaptive = false
+    var whole = false
     @State private var image: UIImage?
     @State private var done = false
+
+    init(event: Event, adaptive: Bool = false, whole: Bool = false) {
+        self.event = event
+        self.adaptive = adaptive
+        self.whole = whole
+        // Already downloaded: draw it at once (no flash, and ImageRenderer never runs `.task`).
+        let hit = event.imageURL.flatMap { PosterCache.shared.image($0) }
+        _image = State(initialValue: hit)
+        _done = State(initialValue: hit != nil || event.imageURL.map { PosterCache.shared.didFail($0) } ?? true)
+    }
 
     static let aspectRange: ClosedRange<CGFloat> = (3.0 / 4.0)...(4.0 / 3.0)
 
@@ -113,14 +140,14 @@ struct RemotePoster: View {
     private var content: some View {
         GeometryReader { g in
             ZStack {
-                if let image, PosterFit.fits(image: image.size, frame: g.size) {
+                if let image, !whole, PosterFit.fits(image: image.size, frame: g.size) {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
                         .frame(width: g.size.width, height: g.size.height)
                         .clipped()
                         .transition(.opacity)
-                } else if let image, adaptive {
+                } else if let image, adaptive || whole {
                     // Deck card capped by screen height: show the whole poster (no crop) over a
                     // soft blurred copy of itself instead of cutting it.
                     Image(uiImage: image).resizable().scaledToFill()
