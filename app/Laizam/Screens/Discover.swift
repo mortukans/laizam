@@ -172,7 +172,7 @@ struct DiscoverScreen: View {
             Button { command = SwipeCommand(right: false) } label: {
                 ViewThatFits(in: .horizontal) {
                     Label(app.t("skip"), systemImage: "xmark")
-                    Text(app.t("skip")).minimumScaleFactor(0.8)
+                    Text(app.t("skip")).minimumScaleFactor(0.5)
                 }
                 .padding(.horizontal, 12)   // drop the icon before the text crowds the capsule
                 .font(LZFont.body(16, 700)).foregroundStyle(p.ink).lineLimit(1)
@@ -185,7 +185,7 @@ struct DiscoverScreen: View {
             Button { command = SwipeCommand(right: true) } label: {
                 ViewThatFits(in: .horizontal) {
                     Label(app.t("interested"), systemImage: "heart.fill")
-                    Text(app.t("interested")).minimumScaleFactor(0.8)
+                    Text(app.t("interested")).minimumScaleFactor(0.5)
                 }
                 .padding(.horizontal, 12)
                 .font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)

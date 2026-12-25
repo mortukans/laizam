@@ -626,7 +626,8 @@ enum Directions {
         var c = URLComponents(string: "https://maps.apple.com/")
         // URLComponents leaves "+" alone and Maps reads it as a space; "&" and "#" are escaped for us.
         c?.queryItems = [URLQueryItem(name: "daddr", value: target)]
-        c?.percentEncodedQuery = c?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        let query = c?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        c?.percentEncodedQuery = query
         return c?.url
     }
 }

@@ -85,13 +85,13 @@ enum LZFont {
         make("Unbounded", size, weight, style)
     }
 
-    static func body(_ size: CGFloat = 16, _ weight: CGFloat = 400, _ style: UIFont.TextStyle = .body) -> Font {
-        make("Onest", size, weight, style)
+    static func body(_ size: CGFloat = 16, _ weight: CGFloat = 400, _ style: UIFont.TextStyle = .body, max: CGFloat = .infinity) -> Font {
+        make("Onest", size, weight, style, max)
     }
 
-    private static func make(_ family: String, _ size: CGFloat, _ weight: CGFloat, _ style: UIFont.TextStyle) -> Font {
+    private static func make(_ family: String, _ size: CGFloat, _ weight: CGFloat, _ style: UIFont.TextStyle, _ max: CGFloat = .infinity) -> Font {
         register()
-        let scaled = UIFontMetrics(forTextStyle: style).scaledValue(for: size)
+        let scaled = min(max, UIFontMetrics(forTextStyle: style).scaledValue(for: size))
         if families.contains(family) {
             let variation: [NSNumber: NSNumber] = [wghtAxis: NSNumber(value: Double(weight))]
             let attributes: [UIFontDescriptor.AttributeName: Any] = [

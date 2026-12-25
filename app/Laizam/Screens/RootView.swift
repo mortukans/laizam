@@ -115,7 +115,7 @@ struct TabBar: View {
                     .overlay(alignment: .topTrailing) {
                         if tab == .plans && count > 0 {
                             Text("\(count)")
-                                .font(LZFont.body(11, 700, .caption2))
+                                .font(LZFont.body(11, 700, .caption2, max: 15))
                                 .foregroundStyle(p.onGo)
                                 .padding(.horizontal, 5)
                                 .frame(minWidth: 18, minHeight: 18)
@@ -125,7 +125,7 @@ struct TabBar: View {
                         }
                     }
                     .reportFrame(tab == .plans ? "tab.plans" : "tab.\(tab.rawValue)")
-                Text(app.t(key)).font(LZFont.body(11, on ? 700 : 600, .caption2)).foregroundStyle(on ? p.ink : p.ink2)
+                Text(app.t(key)).font(LZFont.body(11, on ? 700 : 600, .caption2, max: 15)).foregroundStyle(on ? p.ink : p.ink2).lineLimit(1).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, minHeight: 52)
         }

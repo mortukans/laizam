@@ -450,10 +450,37 @@ final class AppState: ObservableObject {
 
     private func score(_ e: Event) -> Int { e.cats.filter { interests.contains($0) }.count }
 
-    private func byBest(_ a: Event, _ b: Event) -> Bool {
-        let sa = score(a), sb = score(b)
-        if sa != sb { return sa > sb }
-        return sooner(nextSession(a), nextSession(b))
+    /// The onboarding answers "when" and "budget" order suggestions and hide nothing (DECISION_LOG 3).
+    func preferenceScore(_ e: Event, _ s: EventSession) -> Int {
+        var n = 0
+        switch whenPref {
+        case "today": n += max(0, DateKit.diff(s.date)) == 0 ? 1 : 0
+        case "tomorrow": n += DateKit.diff(s.date) == 1 ? 1 : 0
+        case "week": n += DateKit.diff(s.date) <= 6 - DateKit.weekdayIndex(DateKit.today) ? 1 : 0
+        case "weekends": n += DateKit.weekdayIndex(s.date) >= 5 ? 1 : 0
+        case "evenings": n += DateKit.weekdayIndex(s.date) < 5 && (s.start ?? "") >= "17:00" ? 1 : 0
+        default: break
+        }
+        switch budgetPref {
+        case "free": n += e.price.type == .free ? 1 : 0
+        case let cap?: if let limit = Double(cap) { n += e.price.type == .free || (e.price.min ?? .infinity) <= limit ? 1 : 0 }
+        default: break
+        }
+        return n
+    }
+
+    /// Interests first, then the onboarding answers, then the date. Scores are worked out once per event.
+    private func best(_ list: [Event], _ f: Filters) -> [Event] {
+        list.map { e -> (Event, Int, Int, EventSession) in
+            let s = shownSession(e, f)
+            return (e, score(e), preferenceScore(e, s), s)
+        }
+        .sorted { a, b in
+            if a.1 != b.1 { return a.1 > b.1 }
+            if a.2 != b.2 { return a.2 > b.2 }
+            return sooner(a.3, b.3)
+        }
+        .map { $0.0 }
     }
 
     func soonestFirst(_ list: [Event], _ f: Filters) -> [Event] {
@@ -470,7 +497,7 @@ final class AppState: ObservableObject {
 
     /// Cards left to swipe: matching filters, not skipped, not saved, not cancelled.
     var deck: [Event] {
-        var list = filtered(filters).filter { !seen.contains($0.id) && plans[$0.id] == nil }.sorted(by: byBest)
+        var list = best(filtered(filters).filter { !seen.contains($0.id) && plans[$0.id] == nil }, filters)
         if let f = front, let i = list.firstIndex(where: { $0.id == f }), i > 0 {
             let e = list.remove(at: i)
             list.insert(e, at: 0)
@@ -487,7 +514,7 @@ final class AppState: ObservableObject {
         case "cheap":
             func cost(_ e: Event) -> Double { e.price.type == .unknown ? .infinity : (e.price.min ?? 0) }
             return list.sorted { cost($0) < cost($1) }
-        default: return list.sorted(by: byBest)
+        default: return best(list, explore)
         }
     }
 

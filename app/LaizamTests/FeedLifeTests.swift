@@ -118,6 +118,20 @@ final class FeedLifeTests: XCTestCase {
         XCTAssertEqual(app.conflictKey(app.events[0]), "overlap")
     }
 
+    func testOnboardingAnswersOrderTheDeckAndHideNothing() throws {
+        let app = emptyApp()
+        app.adopt(try feed([
+            item("aaaaaaaa01", "Dārgais", "2027-01-01"),
+            item("aaaaaaaa02", "Sestdiena", "2027-01-02", price: #"{"type":"fixed","min":8,"max":null}"#),
+            item("aaaaaaaa03", "Pirmdiena", "2027-01-04", price: #"{"type":"free","min":null,"max":null}"#),
+        ]))
+        app.front = nil
+        XCTAssertEqual(app.deck.map(\.title), ["Dārgais", "Sestdiena", "Pirmdiena"])
+        app.whenPref = "weekends"
+        app.budgetPref = "10"
+        XCTAssertEqual(app.deck.map(\.title), ["Sestdiena", "Pirmdiena", "Dārgais"])
+    }
+
     // MARK: Plans
 
     func testPlanSurvivesWhenTheEventLeavesTheFeed() throws {

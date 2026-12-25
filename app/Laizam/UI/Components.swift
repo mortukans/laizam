@@ -36,6 +36,7 @@ struct Wordmark: View {
         }
         .font(LZFont.display(size, 900, .largeTitle))
         .tracking(-size * 0.04)
+        .fixedSize()      // the logo never wraps, whatever the text size
         .foregroundStyle(color ?? p.ink)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("laižam!")
@@ -292,9 +293,9 @@ struct MetaLine: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: symbol).font(.system(size: 14, weight: .semibold)).foregroundStyle(p.ink2).frame(width: 18)
-            Text(text).lineLimit(1)
+            Text(text).lineLimit(1).minimumScaleFactor(0.7)
             if let trailing {
-                Text(trailing).italic(trailingMuted).foregroundStyle(trailingMuted ? p.ink2 : p.ink).lineLimit(1).layoutPriority(1)
+                Text(trailing).italic(trailingMuted).foregroundStyle(trailingMuted ? p.ink2 : p.ink).lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
             }
             Spacer(minLength: 0)
         }
@@ -313,7 +314,7 @@ struct TicketStub: View {
         let s = app.shownSession(event, app.filters)
         let open = app.openSessions(event).count
         VStack(alignment: .leading, spacing: 8) {
-            Text(event.title).font(LZFont.display(20, 700, .title3)).foregroundStyle(p.ink).lineLimit(2)
+            Text(event.title).font(LZFont.display(20, 700, .title3)).foregroundStyle(p.ink).lineLimit(2).minimumScaleFactor(0.7)
             MetaLine(symbol: "calendar", text: app.dateLine(s), trailing: app.timeLine(s) ?? app.t("timeUnknown"), trailingMuted: app.timeLine(s) == nil)
             MetaLine(symbol: "mappin.and.ellipse", text: app.placeLine(event))
             HStack(spacing: 8) {

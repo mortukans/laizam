@@ -78,12 +78,12 @@ struct PlansScreen: View {
                 Text(app.t("vWallet")).tag(PlansViewMode.wallet)
             }
             .pickerStyle(.segmented)
-            HStack(spacing: 8) {
+            // Scrolls sideways when large text makes the chips wider than the screen.
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Chip(label: app.t("fAll"), isOn: filter == nil) { filter = nil }
                 Chip(label: app.t("interested"), symbol: "heart", isOn: filter == .interested) { filter = .interested }
                 Chip(label: app.t("going"), symbol: "checkmark", isOn: filter == .going) { filter = .going }
-                Spacer(minLength: 0)
-            }
+            } }
         }
         .padding(.horizontal, LZ.margin)
         .padding(.bottom, 8)
