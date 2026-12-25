@@ -56,6 +56,7 @@ test('categories match whole words', () => {
   assert.ok(!categories({ title: 'Koncerts', description: 'visskatītākā grupa' }).includes('nature'));
   assert.ok(!categories({ title: 'MUZIKĀLS VAKARS', description: 'grupa spēlē dziesmas' }).includes('sport'));
   assert.deepEqual(categories({ title: 'Vīna vakars' }), ['food']);
+  assert.deepEqual(categories({ title: 'Čakste un viņa laiks' }), ['other']);
   assert.ok(categories({ title: 'Jaunā gada sagaidīšana' }).includes('party'));
   assert.ok(categories({ title: 'Kursi “Angļu sarunvaloda”' }).includes('workshop'));
 });

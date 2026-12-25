@@ -22,7 +22,8 @@ export const CITIES = {
 
 /**
  * keyword (lowercase, diacritics folded) → app category id. Keywords match at the START of a word
- * ("taka" must not hit "jautāka"); a trailing space means the whole word.
+ * ("taka" must not hit "jautāka"); a trailing space means the whole word. Words written here with
+ * diacritics are compared with them: "vīna" (wine) is not "viņa" (she).
  */
 const CATEGORY_WORDS = [
   ['comedy', ['stand up', 'standup', 'stendap', 'komedij', 'tragikomedij', 'humor', 'comedy']],
@@ -35,7 +36,7 @@ const CATEGORY_WORDS = [
   ['market', ['tirgus ', 'tirgi', 'tirdzin', 'gadatirg', 'market ', 'fair ']],
   ['sport', ['sport', 'basketbol', 'hokej', 'futbol', 'volejbol', 'badminton', 'galda tenis', 'spartakiad', 'cempionat', 'skrien', 'skrejien', 'marathon', 'maraton']],
   ['nature', ['pargajien', 'daba ', 'dabas ', 'hike', 'nature', 'ekskursij', 'taka ', 'takas ', 'takam ']],
-  ['food', ['degustac', 'vins ', 'vina ', 'vinu ', 'wine', 'food ', 'edien', 'brokast', 'vakarinas ', 'branc', 'brunch', 'gastronom']],
+  ['food', ['degustac', 'vīns ', 'vīna ', 'vīnu ', 'wine', 'food ', 'edien', 'brokast', 'vakarinas ', 'branc', 'brunch', 'gastronom']],
   ['workshop', ['meistarklas', 'darbnic', 'workshop', 'masterclass', 'lekcij', 'lecture', 'kurss ', 'kursi ', 'seminar', 'vebinar', 'nodarbib']],
   ['party', ['ballit', 'balle ', 'party', 'disko', 'disco', 'club night', 'naktsklub', 'gada sagaidisana', 'jaungada svinibas']],
   ['biz', ['konference ', 'conference', 'networking', 'tikloson', 'bizness', 'business', 'forums ', 'forum ']],
@@ -50,10 +51,11 @@ export function cityId(...texts) {
 }
 
 export function categories(raw) {
-  const hay = ' ' + fold([raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' '))
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+  const text = [raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' ');
+  const words = (s) => ' ' + s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+  const hay = words(fold(text)) + words(text.normalize('NFC').toLowerCase());
   const out = [];
-  for (const [id, words] of CATEGORY_WORDS) if (words.some((w) => hay.includes(' ' + w)) && !out.includes(id)) out.push(id);
+  for (const [id, keys] of CATEGORY_WORDS) if (keys.some((w) => hay.includes(' ' + w)) && !out.includes(id)) out.push(id);
   if (/childrens?event/i.test(raw.schemaType ?? '') && !out.includes('family')) out.push('family');
   return out.length ? out.slice(0, 3) : ['other'];
 }
