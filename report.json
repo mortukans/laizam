@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T10:14:15.064Z",
+  "generated_at": "2026-12-25T00:10:13.061Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,37 +8,37 @@
       "raw": 179,
       "kept": 179,
       "rejected": 0,
-      "ms": 1028,
+      "ms": 1315,
       "reject_samples": []
     },
     {
       "id": "jelgava",
       "name": "Jelgavas pilsēta",
       "ok": true,
-      "raw": 157,
-      "kept": 157,
+      "raw": 169,
+      "kept": 169,
       "rejected": 0,
-      "ms": 28733,
+      "ms": 26559,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 128,
-      "kept": 128,
+      "raw": 126,
+      "kept": 126,
       "rejected": 0,
-      "ms": 192196,
+      "ms": 189937,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 215,
-      "kept": 192,
+      "raw": 211,
+      "kept": 188,
       "rejected": 23,
-      "ms": 3154,
+      "ms": 4767,
       "reject_samples": [
         "past: Mākslas un animācijas filmu programma | Star Cinema Jūrmala",
         "past: Ziemassvētku koncertu cikls “Ziemassvētku festivāls”",
@@ -54,15 +54,15 @@
       "raw": 18,
       "kept": 18,
       "rejected": 0,
-      "ms": 5365,
+      "ms": 4685,
       "reject_samples": []
     }
   ],
-  "total": 633,
+  "total": 657,
   "by_city": {
-    "jelgava": 133,
-    "riga": 271,
-    "jurmala": 191,
+    "jelgava": 145,
+    "riga": 286,
+    "jurmala": 188,
     "cesis": 20,
     "liepaja": 7,
     "kuldiga": 1,
@@ -70,20 +70,20 @@
     "daugavpils": 1
   },
   "by_category": {
-    "art": 36,
+    "art": 32,
+    "food": 80,
     "market": 1,
-    "other": 143,
-    "workshop": 10,
-    "festival": 28,
-    "theatre": 238,
-    "party": 21,
-    "family": 47,
-    "sport": 39,
-    "cinema": 16,
-    "music": 119,
-    "nature": 60,
-    "food": 12,
-    "comedy": 16,
+    "other": 46,
+    "workshop": 45,
+    "festival": 26,
+    "cinema": 15,
+    "family": 58,
+    "nature": 50,
+    "music": 101,
+    "theatre": 250,
+    "comedy": 15,
+    "party": 20,
+    "sport": 34,
     "biz": 1
   }
 }
