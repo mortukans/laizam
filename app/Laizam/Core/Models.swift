@@ -91,8 +91,7 @@ struct Event: Identifiable, Hashable, Codable {
 
     var isDemo: Bool { !poster.isEmpty }
 
-    // Equality compares every field: SwiftUI skips a view whose event "did not change", so with
-    // equal ids alone an open page kept the old time after the feed moved or cancelled the event.
+    static func == (a: Event, b: Event) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 

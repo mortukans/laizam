@@ -234,7 +234,7 @@ final class FeedLifeTests: XCTestCase {
         XCTAssertTrue(app.plans.isEmpty)
     }
 
-    /// SwiftUI skips a view whose input compares equal: an open page must see every change.
+    /// Events with one id count as equal; an open page must still show the changed time.
     func testOpenPageSeesTheChangedEvent() async throws {
         let old = try feed([item("aaaaaaaa01", "ROTKHO", "2027-01-05")])[0]
         let new = try feed([item("aaaaaaaa01", "ROTKHO", "2027-01-05", "18:00")])[0]
