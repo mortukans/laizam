@@ -8,6 +8,21 @@ enum Feed {
         let version: Int
         let generated_at: String
         let events: [Item]
+
+        private enum Keys: String, CodingKey { case version, generated_at, events }
+
+        /// One damaged record costs that record, not the whole list.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: Keys.self)
+            version = try c.decode(Int.self, forKey: .version)
+            generated_at = try c.decode(String.self, forKey: .generated_at)
+            events = try c.decode([Lossy].self, forKey: .events).compactMap(\.item)
+        }
+    }
+
+    private struct Lossy: Decodable {
+        let item: Item?
+        init(from decoder: Decoder) throws { item = try? Item(from: decoder) }
     }
 
     struct Item: Decodable {

@@ -618,7 +618,8 @@ enum Directions {
             // A street number is enough for Maps; a bare street or park needs the venue's name too.
             let hasNumber = e.addr.rangeOfCharacter(from: .decimalDigits) != nil
             var parts = hasNumber || e.addr.contains(e.venue) ? [e.addr] : [e.venue, e.addr]
-            if !city.isEmpty && !parts.joined().localizedCaseInsensitiveContains(city) { parts.append(city) }
+            // An address that names the country already names its own town ("…, Līgatne, Latvija").
+            if !city.isEmpty && !parts.joined().localizedCaseInsensitiveContains(city) && !e.addr.contains("Latvija") { parts.append(city) }
             target = parts.filter { !$0.isEmpty }.joined(separator: ", ")
             guard !target.isEmpty, target != city else { return nil }
             if !target.contains("Latvija") { target += ", Latvija" }

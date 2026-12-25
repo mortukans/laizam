@@ -35,6 +35,18 @@ struct EventSession: Identifiable, Hashable, Codable {
         let to = DateKit.minutes(end)
         return to > from && moment.minutes >= to      // to <= from: ends after midnight
     }
+
+    /// When a plan leaves Mani plāni: after its last day, but a party from 22:00 to 03:00 stays
+    /// until it ends instead of vanishing at midnight.
+    func hasPassed(at moment: DateKit.Moment = DateKit.moment) -> Bool {
+        guard lastDay < moment.today else { return false }
+        let yesterday = DateKit.calendar.date(byAdding: .day, value: -1, to: moment.today)
+        guard lastDay == yesterday, until == nil, precision == .exact, let start else { return true }
+        let from = DateKit.minutes(start)
+        var to = end.map(DateKit.minutes) ?? from + 240
+        if to <= from { to += 1440 }
+        return moment.minutes + 1440 >= to
+    }
 }
 
 struct Event: Identifiable, Hashable, Codable {
@@ -79,7 +91,8 @@ struct Event: Identifiable, Hashable, Codable {
 
     var isDemo: Bool { !poster.isEmpty }
 
-    static func == (a: Event, b: Event) -> Bool { a.id == b.id }
+    // Equality compares every field: SwiftUI skips a view whose event "did not change", so with
+    // equal ids alone an open page kept the old time after the feed moved or cancelled the event.
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 

@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Laizam
 
 /// What happens to the list and to saved plans as the nightly feed changes and days pass.
@@ -183,6 +184,104 @@ final class FeedLifeTests: XCTestCase {
         XCTAssertNil(broken.event)
     }
 
+    // MARK: Second look, 2026-12-25
+
+    /// The show the user saw is over; a newly announced one is a different evening, not a moved one.
+    func testFinishedPlanDoesNotJumpToANewDate() throws {
+        let app = emptyApp()
+        app.adopt(try feed([item("aaaaaaaa01", "ROTKHO", "2027-01-05")]))
+        app.setGoing(app.events[0])
+        clock("2027-01-06T09:00")
+        app.adopt(try feed([item("aaaaaaaa09", "ROTKHO", "2027-01-20")]))
+        XCTAssertTrue(app.plans.isEmpty)
+        XCTAssertEqual(app.deck.map(\.title), ["ROTKHO"])
+    }
+
+    /// Seen in the real feed on 17 and 19 December: Ticketshop translated a title and moved a film to another hall.
+    func testCorrectedTitleOrVenueReachesThePlanWithoutADouble() throws {
+        let app = emptyApp()
+        app.adopt(try feed([item("aaaaaaaa01", "ДВА РАССКАЗА", "2027-01-05"), item("aaaaaaaa02", "KĀ AIZSTĀVĒT", "2027-01-06", venue: "Splendid Palace")]))
+        app.setGoing(app.events[0])
+        app.setInterested(app.events[1])
+        func moved(_ id: String, _ oldPage: String, _ title: String, _ day: String, _ venue: String) -> String {
+            item(id, title, day, venue: venue).replacingOccurrences(of: "https://t.lv/\(id)\"", with: "https://t.lv/\(oldPage)\"")
+        }
+        app.adopt(try feed([moved("bbbbbbbb01", "aaaaaaaa01", "DIVI STĀSTI", "2027-01-05", "Dailes teātris"),
+                            moved("bbbbbbbb02", "aaaaaaaa02", "KĀ AIZSTĀVĒT", "2027-01-06", "Zirgu pasts")]))
+        XCTAssertEqual(app.events.count, 2, "the old copy must not stay next to the new one")
+        let going = try XCTUnwrap(app.plannedEvents(.going).first)
+        XCTAssertEqual(going.title, "DIVI STĀSTI")
+        XCTAssertEqual(app.plans[going.id]?.sessionId, "bbbbbbbb01")
+        XCTAssertEqual(app.plannedEvents(.interested).map(\.venue), ["Zirgu pasts"])
+        XCTAssertTrue(app.deck.isEmpty)
+    }
+
+    func testPartyStaysInPlansUntilItEnds() throws {
+        let app = emptyApp()
+        app.adopt(try feed([item("aaaaaaaa01", "Balle", "2026-12-31", "22:00", end: "03:00"), item("aaaaaaaa02", "Koncerts", "2026-12-31", "19:00", end: "21:00"),
+                            item("aaaaaaaa03", "Bez beigām", "2026-12-31", "22:00")]))
+        app.events.forEach { app.setGoing($0) }
+        clock("2027-01-01T00:30")
+        app.checkDay()                                        // the app was open over midnight
+        XCTAssertEqual(app.dayKey, "2027-1-1")
+        XCTAssertEqual(Set(app.plannedEvents(.going).map(\.title)), ["Balle", "Bez beigām"])
+        let later = try feed([item("aaaaaaaa09", "Cits", "2027-01-15")])
+        clock("2027-01-01T02:30")
+        app.adopt(later)
+        XCTAssertEqual(app.plannedEvents(.going).map(\.title), ["Balle"])
+        clock("2027-01-01T03:00")
+        app.adopt(later)
+        XCTAssertTrue(app.plans.isEmpty)
+    }
+
+    /// SwiftUI skips a view whose input compares equal: an open page must see every change.
+    func testOpenPageSeesTheChangedEvent() async throws {
+        let old = try feed([item("aaaaaaaa01", "ROTKHO", "2027-01-05")])[0]
+        let new = try feed([item("aaaaaaaa01", "ROTKHO", "2027-01-05", "18:00")])[0]
+        XCTAssertEqual(old.id, new.id)
+        Probe.seen = []
+        let source = ProbeSource(old)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 200, height: 200))
+        window.rootViewController = UIHostingController(rootView: ProbeParent(source: source))
+        window.isHidden = false
+        try await Task.sleep(nanoseconds: 500_000_000)
+        source.event = new
+        try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(Probe.seen.last, "18:00")
+        window.isHidden = true
+    }
+
+    func testRigaTimeOnAPhoneInAnotherZone() throws {
+        let home = NSTimeZone.default
+        defer { NSTimeZone.default = home }
+        for zone in ["America/Los_Angeles", "Pacific/Auckland"] {
+            NSTimeZone.default = try XCTUnwrap(TimeZone(identifier: zone))
+            let app = emptyApp()
+            app.lang = "lv"
+            app.adopt(try feed([item("aaaaaaaa01", "Šovakar", "2026-12-31", "22:00", end: "03:00"), item("aaaaaaaa02", "Rīt", "2027-01-01", "11:00")]))
+            XCTAssertEqual(app.events.map { app.dateLine($0.sessions[0]) }, ["Šodien", "Rīt"], zone)
+            var f = Filters()
+            f.when = .today
+            XCTAssertEqual(app.filtered(f).map(\.title), ["Šovakar"], zone)
+            XCTAssertEqual(app.longDate(app.events[1].sessions[0].date), "Piektdien, 1. janvārī", zone)
+            let entry = CalendarEntry(event: app.events[0], session: app.events[0].sessions[0], place: "", unknownTime: "")
+            XCTAssertEqual(entry.start, ISO8601DateFormatter().date(from: "2026-12-31T20:00:00Z"), zone)
+            XCTAssertEqual(entry.end, ISO8601DateFormatter().date(from: "2027-01-01T01:00:00Z"), zone)
+        }
+    }
+
+    func testOneDamagedRecordDoesNotEmptyTheList() throws {
+        let events = try feed([item("aaaaaaaa01", "A", "2027-01-05"), #"{"id":"x","title":null}"#, "7", item("aaaaaaaa03", "C", "2027-01-05")])
+        XCTAssertEqual(events.map(\.title), ["A", "C"])
+        XCTAssertThrowsError(try Feed.decode(Data("<html>".utf8)))
+    }
+
+    func testAddressWithItsOwnTownIsNotSentToAnother() throws {
+        let e = try feed([item("aaaaaaaa01", "A", "2027-01-05", venue: "Zeit", address: "Gaujas iela 4, Līgatne, Latvija")])[0]
+        let url = try XCTUnwrap(Directions.url(e, city: "Cēsis"))
+        XCTAssertEqual(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first?.value, "Gaujas iela 4, Līgatne, Latvija")
+    }
+
     // MARK: Old feed
 
     func testOldFeedIsNamed() {
@@ -224,5 +323,25 @@ final class FeedLifeTests: XCTestCase {
         XCTAssertEqual(app.sessionsText(3), "3 seansi")
         XCTAssertEqual(app.sessionsText(21), "21 seanss")
         XCTAssertEqual(app.sessionsText(11), "11 seansi")
+    }
+}
+
+private final class ProbeSource: ObservableObject {
+    @Published var event: Event
+    init(_ e: Event) { event = e }
+}
+
+private struct ProbeParent: View {
+    @ObservedObject var source: ProbeSource
+    var body: some View { Probe(event: source.event) }
+}
+
+private struct Probe: View {
+    static var seen: [String] = []
+    let event: Event
+    var body: some View {
+        let start = event.sessions[0].start ?? "-"
+        Self.seen.append(start)
+        return Text(start)
     }
 }

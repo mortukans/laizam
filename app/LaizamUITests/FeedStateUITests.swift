@@ -49,6 +49,36 @@ final class FeedStateUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Pievienots kalendāram"].exists, "nothing is saved until the user saves it")
     }
 
+    func testCalendarEntryIsSaved() {
+        let app = launch(["-seed", "plans", "-open", "e01"])
+        let change = app.buttons["Mainīt"].firstMatch
+        XCTAssertTrue(change.waitForExistence(timeout: 20))
+        change.tap()
+        let add = app.buttons["Pievienot kalendāram"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 8))
+        Thread.sleep(forTimeInterval: 0.8)
+        add.tap()
+        let confirm = app.buttons["calendar.add"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        confirm.tap()
+        Thread.sleep(forTimeInterval: 4)
+        // Apple's own form: its button follows the language of the phone.
+        let save = app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Add", "Done", "Pievienot", "Gatavs"])).firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        save.tap()
+        XCTAssertTrue(app.staticTexts["Pievienots kalendāram"].waitForExistence(timeout: 10))
+        Shot.save(app, "F12c_calendar_saved")
+    }
+
+    func testRouteOpensAppleMaps() {
+        let app = launch(["-open", "e12"])
+        let route = app.buttons["detail.route"]
+        XCTAssertTrue(route.waitForExistence(timeout: 20))
+        if !route.isHittable { app.swipeUp() }
+        route.tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Maps").wait(for: .runningForeground, timeout: 30))
+    }
+
     func testNewYearPlansAndRoute() {
         var app = launch(["-seed", "plans", "-tab", "plans", "-plansMode", "calendar", "-now", "2026-12-31T21:30"])
         XCTAssertTrue(app.staticTexts["Decembris 2026"].waitForExistence(timeout: 20))

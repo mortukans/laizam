@@ -161,13 +161,17 @@ final class AppState: ObservableObject {
     /// False until the first feed is here; then the app shows a skeleton or the offline state.
     var hasFeed: Bool { feedState != .loading && feedState != .failed }
 
+    /// Moves an app that stays open over midnight on to the new day.
+    func checkDay() {
+        let key = DateKit.key(DateKit.today)
+        guard key != dayKey else { return }
+        dayKey = key
+        dropFinishedPlans()
+    }
+
     /// Back in the foreground: new day, or the feed is older than an hour, or we were offline.
     func resume() async {
-        let key = DateKit.key(DateKit.today)
-        if key != dayKey {
-            dayKey = key
-            dropFinishedPlans()
-        }
+        checkDay()
         if !offline, let last = lastFetch, DateKit.now().timeIntervalSince(last) < 3600 { return }
         await loadFeed()
     }
@@ -195,11 +199,14 @@ final class AppState: ObservableObject {
             }
             var chosen = plan.sessionId
             if plan.status == .going, !list[i].sessions.contains(where: { $0.id == chosen }) {
+                let s = old?.sessions.first { $0.id == chosen }
                 if list[i].sessions.contains(where: { $0.id == id }) {
                     chosen = id                                   // plan saved by build 2
-                } else if list[i].sessions.count == 1, (old?.sessions.count ?? 1) == 1 {
+                } else if let s, let same = list[i].sessions.first(where: { $0.date == s.date && $0.start == s.start }) {
+                    chosen = same.id                              // same performance, renamed or in another hall
+                } else if list[i].sessions.count == 1, (old?.sessions.count ?? 1) == 1, s?.hasPassed() != true {
                     chosen = list[i].sessions[0].id               // the only performance was moved
-                } else if let s = old?.sessions.first(where: { $0.id == chosen }) {
+                } else if let s {
                     list[i].sessions = (list[i].sessions + [s]).sorted { $0.date < $1.date }
                 }
             }
@@ -217,13 +224,19 @@ final class AppState: ObservableObject {
         if let i = list.firstIndex(where: { $0.id == id || $0.sessions.contains { $0.id == id } }) { return i }
         guard let ids = old.map({ Set($0.sessions.map(\.id)) }) else { return nil }
         // DEMO-style positions ("s1") say nothing about identity.
-        return list.firstIndex { $0.sessions.contains { $0.id.count > 4 && ids.contains($0.id) } }
+        if let i = list.firstIndex(where: { $0.sessions.contains { $0.id.count > 4 && ids.contains($0.id) } }) { return i }
+        // The source corrected the title or the hall, which changes every id: same page, same day.
+        // Several matches mean the page is a list of events and proves nothing.
+        guard let old, let page = old.sourceURL else { return nil }
+        let days = Set((old.sessions.first { $0.id == plan.sessionId }.map { [$0] } ?? old.sessions).map(\.date))
+        let same = list.indices.filter { list[$0].sourceURL == page && list[$0].sessions.contains { days.contains($0.date) } }
+        return same.count == 1 ? same[0] : nil
     }
 
     /// Plans of past days leave Mani plāni, as they always did when the feed dropped the event.
     private func dropFinishedPlans() {
-        let today = DateKit.today
-        let left = plans.filter { id, _ in event(id).map { planSession($0).lastDay >= today } ?? false }
+        let now = DateKit.moment
+        let left = plans.filter { id, _ in event(id).map { !planSession($0).hasPassed(at: now) } ?? false }
         if left.count != plans.count { plans = left }
     }
 
