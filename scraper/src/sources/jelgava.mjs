@@ -2,8 +2,17 @@
 import * as cheerio from 'cheerio';
 import { get } from '../lib/http.mjs';
 
-const PAGES = 5;
+const PAGES = 10;   // safety cap; the loop stops at the first page without events
 const iso = (d) => { const m = d.match(/(\d{2})\.(\d{2})\.(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+
+/** "35.00-50.00 eiro", "€35.00", "0.00 eiro" → numbers; text without a currency gives none. */
+export function jelgavaPrices(text) {
+  if (!/EUR|€|eiro/i.test(text)) return [];
+  return [...text.matchAll(/\d+(?:[.,]\d{1,2})?/g)].map((m) => m[0]);
+}
+
+/** The site shows one stock picture for events without a poster; that is "no image" for us. */
+export const realImage = (src) => (src && !/\/events_back\b/.test(src) ? src : null);
 
 export default {
   id: 'jelgava',
@@ -28,7 +37,7 @@ export default {
         const times = c.find('.events-times').text().match(/(\d{1,2}):(\d{2})(?:\s*-\s*(\d{1,2}):(\d{2}))?/);
         const startTime = times ? `T${times[1].padStart(2, '0')}:${times[2]}` : '';
         const priceText = c.find('.events-price').text().replace(/\s+/g, ' ').trim();
-        const euros = [...priceText.matchAll(/(\d+(?:[.,]\d{1,2})?)\s*(?:EUR|€|eiro)/gi)].map((m) => m[1]);
+        const euros = jelgavaPrices(priceText);
         out.push({
           title: a.text().trim(),
           start: all[0] + startTime,
@@ -39,7 +48,7 @@ export default {
           free: /bez maksas|bezmaksas/i.test(priceText),
           priceMin: euros[0], priceMax: euros[1],
           organizer: c.find('.events-organizer').text().trim() || null,
-          imageUrl: c.find('.event-image-wrap img').attr('src') ?? null,
+          imageUrl: realImage(c.find('.event-image-wrap img').attr('src')),
           url: a.attr('href'),
         });
       });

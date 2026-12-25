@@ -4,6 +4,7 @@
  * "all day", no coordinates means no guessed pin, cancelled events stay in the feed with status.
  */
 import { createHash } from 'node:crypto';
+import * as cheerio from 'cheerio';
 
 export const CITIES = {
   riga: ['rīga', 'riga', 'рига'],
@@ -19,22 +20,25 @@ export const CITIES = {
   rezekne: ['rēzekne', 'rezekne'],
 };
 
-/** keyword (lowercase, diacritics folded) → app category id; first match wins per keyword set. */
+/**
+ * keyword (lowercase, diacritics folded) → app category id. Keywords match at the START of a word
+ * ("taka" must not hit "jautāka"); a trailing space means the whole word.
+ */
 const CATEGORY_WORDS = [
-  ['comedy', ['stand-up', 'standup', 'stendaps', 'komedij', 'humor', 'comedy']],
-  ['cinema', ['kino', 'filma', 'film', 'cinema', 'screening']],
-  ['theatre', ['teatr', 'izrade', 'theatre', 'theater', 'opera', 'balet', 'ballet', 'muzikl', 'musical', 'drama', 'lugu']],
-  ['music', ['koncert', 'concert', 'muzik', 'music', 'dzez', 'jazz', 'rock', 'roks', 'simfon', 'orkestr', 'dj ', 'kor', 'festival']],
-  ['festival', ['festival', 'svetki', 'fest ']],
-  ['art', ['izstade', 'exhibition', 'maksla', 'galerij', 'gallery', 'muzej', 'museum']],
-  ['family', ['berniem', 'berni', 'gimen', 'family', 'kids', 'children', 'lellu', 'puppet']],
-  ['market', ['tirgus', 'tirdzin', 'gadatirg', 'market', 'fair']],
-  ['sport', ['sport', 'basketbol', 'hokej', 'futbol', 'skrien', 'marathon', 'maraton', 'spele', 'match']],
-  ['nature', ['pargajien', 'daba', 'hike', 'nature', 'ekskursij', 'taka']],
-  ['food', ['degustacij', 'vins', 'wine', 'food', 'edien', 'brancs', 'brunch', 'gastronom']],
-  ['workshop', ['meistarklas', 'darbnic', 'workshop', 'masterclass', 'lekcij', 'lecture', 'kurss']],
-  ['party', ['ballite', 'party', 'ballīte', 'disko', 'club night', 'nakts']],
-  ['biz', ['konference', 'conference', 'networking', 'tikloson', 'bizness', 'business', 'forum', 'forums']],
+  ['comedy', ['stand up', 'standup', 'stendap', 'komedij', 'tragikomedij', 'humor', 'comedy']],
+  ['cinema', ['kino', 'film', 'cinema', 'screening']],
+  ['theatre', ['teatr', 'izrade', 'theatre', 'theater', 'opera ', 'operas ', 'balet', 'ballet', 'muzikl', 'musical ', 'drama', 'luga ', 'lugas ', 'lugu ']],
+  ['music', ['koncert', 'concert', 'muzik', 'music ', 'musicevent', 'dzez', 'jazz', 'rock ', 'roks ', 'roka ', 'rokgrup', 'simfon', 'orkestr', 'dj ', 'koris ', 'kora ', 'koru ', 'gospel', 'karaoke']],
+  ['festival', ['festival', 'svetki ', 'fest ']],
+  ['art', ['izstade', 'personalizstade', 'exhibition', 'maksla ', 'makslas ', 'galerij', 'gallery', 'muzej', 'museum']],
+  ['family', ['berniem', 'berni ', 'bernu ', 'gimen', 'family', 'kids', 'children', 'lellu ', 'puppet', 'cirk']],
+  ['market', ['tirgus ', 'tirgi', 'tirdzin', 'gadatirg', 'market ', 'fair ']],
+  ['sport', ['sport', 'basketbol', 'hokej', 'futbol', 'volejbol', 'badminton', 'galda tenis', 'spartakiad', 'cempionat', 'skrien', 'skrejien', 'marathon', 'maraton']],
+  ['nature', ['pargajien', 'daba ', 'dabas ', 'hike', 'nature', 'ekskursij', 'taka ', 'takas ', 'takam ']],
+  ['food', ['degustac', 'vins ', 'vina ', 'vinu ', 'wine', 'food ', 'edien', 'brokast', 'vakarinas ', 'branc', 'brunch', 'gastronom']],
+  ['workshop', ['meistarklas', 'darbnic', 'workshop', 'masterclass', 'lekcij', 'lecture', 'kurss ', 'kursi ', 'seminar', 'vebinar', 'nodarbib']],
+  ['party', ['ballit', 'balle ', 'party', 'disko', 'disco', 'club night', 'naktsklub', 'gada sagaidisana', 'jaungada svinibas']],
+  ['biz', ['konference ', 'conference', 'networking', 'tikloson', 'bizness', 'business', 'forums ', 'forum ']],
 ];
 
 export const fold = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -46,9 +50,10 @@ export function cityId(...texts) {
 }
 
 export function categories(raw) {
-  const hay = ' ' + fold([raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' ')) + ' ';
+  const hay = ' ' + fold([raw.category, raw.schemaType, raw.title, raw.description?.slice(0, 300)].filter(Boolean).join(' '))
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
   const out = [];
-  for (const [id, words] of CATEGORY_WORDS) if (words.some((w) => hay.includes(w)) && !out.includes(id)) out.push(id);
+  for (const [id, words] of CATEGORY_WORDS) if (words.some((w) => hay.includes(' ' + w)) && !out.includes(id)) out.push(id);
   if (/childrens?event/i.test(raw.schemaType ?? '') && !out.includes('family')) out.push('family');
   return out.length ? out.slice(0, 3) : ['other'];
 }
@@ -56,27 +61,47 @@ export function categories(raw) {
 /** "Rīga time" date parts of an ISO string; strings without a time give precision date_only. */
 const pad2 = (n) => String(n).padStart(2, '0');
 
-export function rigaParts(iso) {
+/** Local date and clock ("00:00" kept), or null when the string is not a date. */
+function rigaClock(iso) {
   if (!iso) return null;
-  let s = String(iso).trim()
+  const s = String(iso).trim()
     .replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/, (_, y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`)
     .replace(/([+-])(\d):(\d{2})$/, '$10$2:$3');
   // No timezone at all → the site means Riga wall-clock time.
   const naive = s.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{1,2}):(\d{2})(:\d{2}(\.\d+)?)?$/);
-  if (naive) {
-    const time = `${pad2(naive[2])}:${naive[3]}`;
-    return { date: naive[1], time: time === '00:00' ? null : time };
-  }
+  if (naive) return { date: naive[1], clock: `${pad2(naive[2])}:${naive[3]}`, naive: true };
   const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s);
   const d = new Date(dateOnly ? s + 'T12:00:00Z' : s);
   if (Number.isNaN(d.getTime())) return null;
-  if (dateOnly) return { date: s, time: null };
+  if (dateOnly) return { date: s, clock: null };
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Riga', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
   }).formatToParts(d).map((p) => [p.type, p.value]));
   const hour = parts.hour === '24' ? '00' : parts.hour;
   const hasClock = /T\d{2}:\d{2}/.test(s);
-  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: hasClock ? `${hour}:${parts.minute}` : null };
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, clock: hasClock ? `${hour}:${parts.minute}` : null };
+}
+
+export function rigaParts(iso) {
+  const p = rigaClock(iso);
+  if (!p) return null;
+  // Sites without a time often write a bare midnight.
+  return { date: p.date, time: p.naive && p.clock === '00:00' ? null : p.clock };
+}
+
+const addDays = (date, n) => new Date(Date.parse(date + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+/**
+ * End of an event as { until, end }. A party from 22:00 to 03:00 is one evening, not two days, and
+ * an end at 00:00 belongs to the day before.
+ */
+export function endParts(start, rawEnd) {
+  const e = rigaClock(rawEnd);
+  if (!e || e.date < start.date) return { until: null, end: null };
+  if (e.date === start.date) return { until: null, end: start.time && e.clock && e.clock > start.time ? e.clock : null };
+  if (start.time && e.clock && e.date === addDays(start.date, 1) && e.clock <= '08:00' && e.clock < start.time) return { until: null, end: e.clock };
+  const last = e.clock === '00:00' && !e.naive ? addDays(e.date, -1) : e.date;
+  return { until: last > start.date ? last : null, end: null };
 }
 
 const num = (v) => {
@@ -95,9 +120,21 @@ export function price(raw) {
   return { type: raw.priceFrom ? 'from' : 'fixed', min, max: null };
 }
 
+/** Coordinates keep their full precision (a price-style rounding to 2 decimals moves a pin by ~1 km). */
+const coord = (v, max) => {
+  if (v == null || v === '') return null;
+  const n = Number(String(v).replace(',', '.'));
+  return Number.isFinite(n) && n !== 0 && Math.abs(n) <= max ? n : null;
+};
+
 const STATUS = { EventCancelled: 'cancelled', EventPostponed: 'postponed', EventRescheduled: 'postponed', EventMovedOnline: 'scheduled' };
 
-const clean = (s) => (s ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/** Plain text: tags become spaces, HTML entities (&quot; &#8211; …) become characters. */
+export const clean = (s) => {
+  let t = String(s ?? '').replace(/<\/?[a-z][^>]*>/gi, ' ');
+  if (/&#?\w+;/.test(t)) t = cheerio.load(t.replace(/</g, '&lt;'), null, false).text();
+  return t.replace(/\s+/g, ' ').trim();
+};
 
 /** Stable id from title + first date + venue, so the same event on two sites merges. */
 export function eventKey(title, date, venue) {
@@ -117,22 +154,21 @@ export function normalize(raw, src, now = new Date(), rejects = []) {
   const start = rigaParts(raw.start);
   if (!title) { rejects.push('no title'); return null; }
   if (!start) { rejects.push(`no start date: ${title}`); return null; }
-  const end = rigaParts(raw.end);
   const today = rigaParts(now.toISOString()).date;
-  const lastDay = end && end.date >= start.date ? end.date : start.date;
+  const { until, end } = endParts(start, raw.end);
+  const lastDay = until ?? start.date;
   if (lastDay < today) { rejects.push(`past: ${title}`); return null; }
 
   const city = cityId(raw.city, raw.address, raw.venue) ?? cityId(raw.title);
-  const multiDay = end && end.date > start.date;
   const session = {
     date: start.date,
-    until: multiDay ? end.date : null,
+    until,
     start: start.time,
-    end: !multiDay && end?.time && end.date === start.date ? end.time : null,
+    end,
     precision: start.time ? 'exact' : 'date_only',
   };
   const venue = clean(raw.venue) || null;
-  const lat = num(raw.lat), lon = num(raw.lon);
+  const lat = coord(raw.lat, 90), lon = coord(raw.lon, 180);
   const description = clean(raw.description);
 
   return {
@@ -162,16 +198,31 @@ export function normalize(raw, src, now = new Date(), rejects = []) {
   };
 }
 
-/** Same event from several sources → one record with all sessions and the best-filled fields. */
+/** Two records of one key are the same performance unless both name a different start time. */
+const samePerformance = (a, b) => {
+  const x = a.sessions[0], y = b.sessions[0];
+  return x.precision !== 'exact' || y.precision !== 'exact' || x.start === y.start;
+};
+
+/**
+ * Same event from several sources → one record with the best-filled fields. A matinée and an
+ * evening performance on one day stay two records; the later one gets its own id.
+ */
 export function merge(events) {
   const byKey = new Map();
   for (const e of events) {
-    const prev = byKey.get(e.id);
-    if (!prev) { byKey.set(e.id, { ...e, also: [] }); continue; }
+    const group = byKey.get(e.id) ?? [];
+    byKey.set(e.id, group);
+    const prev = group.find((p) => samePerformance(p, e));
+    if (!prev) {
+      const id = group.length ? createHash('sha1').update(`${e.id}|${e.sessions[0].start}`).digest('hex').slice(0, 16) : e.id;
+      group.push({ ...e, id, also: [] });
+      continue;
+    }
     for (const k of ['description', 'short', 'address', 'geo', 'image', 'ticketUrl', 'organizer', 'city', 'venue']) prev[k] ??= e[k];
     if (prev.price.type === 'unknown' && e.price.type !== 'unknown') prev.price = e.price;
     if (prev.sessions[0].precision !== 'exact' && e.sessions[0].precision === 'exact') prev.sessions = e.sessions;
-    prev.also.push({ id: e.source.id, name: e.source.name, url: e.source.url });
+    if (e.source.url !== prev.source.url && !prev.also.some((a) => a.url === e.source.url)) prev.also.push({ id: e.source.id, name: e.source.name, url: e.source.url });
   }
-  return [...byKey.values()];
+  return [...byKey.values()].flat();
 }

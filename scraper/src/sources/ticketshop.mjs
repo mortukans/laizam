@@ -14,6 +14,7 @@ export default {
     const xml = await get('https://www.ticketshop.lv/sitemap_lv.xml');
     const urls = [...new Set([...xml.matchAll(/<loc>(https:\/\/(?:www\.)?ticketshop\.lv\/lv\/events\/\d+)<\/loc>/g)].map((m) => m[1]))];
     const out = [];
+    let failed = 0;
     for (const url of urls) {
       try {
         const html = await get(url);
@@ -25,8 +26,11 @@ export default {
         }
       } catch (e) {
         if (e.name === 'Blocked') throw e;
+        failed++;
       }
     }
+    // One broken page is skipped; many mean the site has trouble → keep yesterday's events.
+    if (failed > urls.length / 4) throw new Error(`${failed} of ${urls.length} event pages failed`);
     return out;
   },
 };

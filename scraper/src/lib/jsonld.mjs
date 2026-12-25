@@ -27,11 +27,26 @@ export function jsonLdEvents(html) {
 
 const first = (v) => (Array.isArray(v) ? v[0] : v);
 
+/**
+ * Cheapest and dearest ticket over ALL offers (a site lists adult, child, family … separately).
+ * A 0 next to real prices is an offer that is not on sale yet, not a free ticket.
+ */
+export function offerPrices(offers) {
+  const nums = (vals) => vals.map((v) => (v == null || v === '' ? NaN : Number(String(v).replace(',', '.')))).filter((n) => Number.isFinite(n) && n >= 0);
+  const all = nums(offers.flatMap((o) => [o.lowPrice ?? o.price, o.highPrice]));
+  const paid = all.filter((n) => n > 0);
+  const use = paid.length ? paid : all;
+  if (!use.length) return { low: null, high: null };
+  return { low: String(Math.min(...use)), high: String(Math.max(...use)) };
+}
+
 /** schema.org Event → loose raw record understood by normalize(). */
 export function fromSchemaEvent(e, sourceUrl) {
   const loc = first(e.location) ?? {};
   const addr = typeof loc.address === 'string' ? { streetAddress: loc.address } : (loc.address ?? {});
-  const offer = first(e.offers) ?? {};
+  const offers = [].concat(e.offers ?? []).filter(Boolean);
+  const offer = offers[0] ?? {};
+  const { low, high } = offerPrices(offers);
   const img = first(e.image);
   return {
     title: e.name,
@@ -42,8 +57,8 @@ export function fromSchemaEvent(e, sourceUrl) {
     address: addr.streetAddress,
     city: addr.addressLocality,
     lat: loc.geo?.latitude, lon: loc.geo?.longitude,
-    priceMin: offer.lowPrice ?? offer.price,
-    priceMax: offer.highPrice,
+    priceMin: low,
+    priceMax: high,
     currency: offer.priceCurrency,
     free: e.isAccessibleForFree === true || e.isAccessibleForFree === 'true',
     imageUrl: typeof img === 'string' ? img : img?.url,

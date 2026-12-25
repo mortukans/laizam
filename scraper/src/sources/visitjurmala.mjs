@@ -23,6 +23,9 @@ export default {
       const field = (label) => {
         const li = $(el).find('ul.contacts > li').filter((_, x) => $(x).find('label').first().text().trim() === label).first();
         const c = li.clone(); c.find('label').remove();
+        // Several linked venues are nested <li>s: keep them apart.
+        const nested = c.find('li').toArray().map((x) => $(x).text().replace(/\s+/g, ' ').trim()).filter(Boolean);
+        if (nested.length) return nested.join(', ');
         return c.text().replace(/\s+/g, ' ').trim() || null;
       };
       const img = card.find('.event-list-image img').attr('data-src') ?? card.find('.event-list-image img').attr('src');

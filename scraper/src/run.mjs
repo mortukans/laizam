@@ -12,6 +12,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { normalize, merge, rigaParts } from './lib/normalize.mjs';
 import { Blocked } from './lib/http.mjs';
+import { silentReason } from './run-rules.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const FEED_DIR = path.resolve(process.env.FEED_DIR ?? path.join(ROOT, '..', 'feed'));
@@ -47,6 +48,9 @@ for (const src of sources) {
     fs.mkdirSync(path.dirname(statePath), { recursive: true });
     fs.writeFileSync(statePath, JSON.stringify(state));
     entry.raw = raws.length;
+    // Keep yesterday's events and say so, instead of silently emptying that city.
+    const silent = silentReason(src.id, raws, previous);
+    if (silent) throw new Error(silent);
     const evs = raws.map((r) => normalize(r, src, now, rejects)).filter(Boolean);
     entry.kept = evs.length;
     entry.ok = true;
@@ -65,6 +69,7 @@ for (const src of sources) {
   entry.reject_samples = rejects.slice(0, 5);
   entry.ms = Date.now() - started;
   report.sources.push(entry);
+  if (!entry.ok && process.env.GITHUB_ACTIONS) console.log(`::warning title=Source ${src.id}::${entry.error} (${entry.carried_over} events carried over)`);
   console.log(`${entry.ok ? 'ok ' : 'ERR'} ${src.id.padEnd(16)} raw ${String(entry.raw).padStart(4)}  kept ${String(entry.kept).padStart(4)}  ${entry.error ?? ''}`);
 }
 
