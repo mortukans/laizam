@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-25T00:10:13.061Z",
+  "generated_at": "2026-12-25T07:23:02.013Z",
   "sources": [
     {
       "id": "dailesteatris",
       "name": "Dailes teātris",
       "ok": true,
-      "raw": 179,
-      "kept": 179,
+      "raw": 141,
+      "kept": 141,
       "rejected": 0,
-      "ms": 1315,
+      "ms": 1402,
       "reject_samples": []
     },
     {
@@ -18,7 +18,7 @@
       "raw": 169,
       "kept": 169,
       "rejected": 0,
-      "ms": 26559,
+      "ms": 30270,
       "reject_samples": []
     },
     {
@@ -28,7 +28,7 @@
       "raw": 126,
       "kept": 126,
       "rejected": 0,
-      "ms": 189937,
+      "ms": 189776,
       "reject_samples": []
     },
     {
@@ -36,16 +36,10 @@
       "name": "Visit Jūrmala",
       "ok": true,
       "raw": 211,
-      "kept": 188,
-      "rejected": 23,
-      "ms": 4767,
-      "reject_samples": [
-        "past: Mākslas un animācijas filmu programma | Star Cinema Jūrmala",
-        "past: Ziemassvētku koncertu cikls “Ziemassvētku festivāls”",
-        "past: Svētku gaismiņu ceļš | Kūrortviesnīca “Baltic Beach Hotel & SPA”",
-        "past: Ziemas gaismas dārzs \"Sapņi\" | Dzintaru mežaparks",
-        "past: Ziemassvētku vecīša namiņš | Dzintaru mežaparkā"
-      ]
+      "kept": 211,
+      "rejected": 0,
+      "ms": 3750,
+      "reject_samples": []
     },
     {
       "id": "zeit",
@@ -54,36 +48,36 @@
       "raw": 18,
       "kept": 18,
       "rejected": 0,
-      "ms": 4685,
+      "ms": 4944,
       "reject_samples": []
     }
   ],
-  "total": 657,
+  "total": 642,
   "by_city": {
-    "jelgava": 145,
-    "riga": 286,
-    "jurmala": 188,
+    "jurmala": 211,
+    "jelgava": 150,
+    "riga": 242,
     "cesis": 20,
     "liepaja": 7,
     "kuldiga": 1,
-    "other": 9,
+    "other": 10,
     "daugavpils": 1
   },
   "by_category": {
-    "art": 32,
-    "food": 80,
+    "art": 48,
+    "other": 38,
+    "workshop": 46,
     "market": 1,
-    "other": 46,
-    "workshop": 45,
-    "festival": 26,
-    "cinema": 15,
-    "family": 58,
+    "festival": 28,
+    "cinema": 12,
+    "music": 103,
+    "family": 53,
     "nature": 50,
-    "music": 101,
-    "theatre": 250,
+    "food": 62,
+    "theatre": 220,
     "comedy": 15,
-    "party": 20,
-    "sport": 34,
+    "party": 18,
+    "sport": 32,
     "biz": 1
   }
 }
