@@ -65,10 +65,10 @@ struct MainTabs: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                DiscoverTab().opacity(app.tab == .discover ? 1 : 0).allowsHitTesting(app.tab == .discover)
-                ExploreTab().opacity(app.tab == .explore ? 1 : 0).allowsHitTesting(app.tab == .explore)
-                PlansTab().opacity(app.tab == .plans ? 1 : 0).allowsHitTesting(app.tab == .plans)
-                ProfileTab().opacity(app.tab == .profile ? 1 : 0).allowsHitTesting(app.tab == .profile)
+                DiscoverTab().opacity(app.tab == .discover ? 1 : 0).allowsHitTesting(app.tab == .discover).accessibilityHidden(app.tab != .discover)
+                ExploreTab().opacity(app.tab == .explore ? 1 : 0).allowsHitTesting(app.tab == .explore).accessibilityHidden(app.tab != .explore)
+                PlansTab().opacity(app.tab == .plans ? 1 : 0).allowsHitTesting(app.tab == .plans).accessibilityHidden(app.tab != .plans)
+                ProfileTab().opacity(app.tab == .profile ? 1 : 0).allowsHitTesting(app.tab == .profile).accessibilityHidden(app.tab != .profile)
             }
             .animation(.easeOut(duration: 0.18), value: app.tab)
         }
@@ -115,7 +115,7 @@ struct TabBar: View {
                     .overlay(alignment: .topTrailing) {
                         if tab == .plans && count > 0 {
                             Text("\(count)")
-                                .font(LZFont.body(11, 700, .caption2))
+                                .font(LZFont.body(11, 700, .caption2, max: 15))
                                 .foregroundStyle(p.onGo)
                                 .padding(.horizontal, 5)
                                 .frame(minWidth: 18, minHeight: 18)
@@ -125,7 +125,7 @@ struct TabBar: View {
                         }
                     }
                     .reportFrame(tab == .plans ? "tab.plans" : "tab.\(tab.rawValue)")
-                Text(app.t(key)).font(LZFont.body(11, on ? 700 : 600, .caption2)).foregroundStyle(on ? p.ink : p.ink2)
+                Text(app.t(key)).font(LZFont.body(11, on ? 700 : 600, .caption2, max: 15)).foregroundStyle(on ? p.ink : p.ink2).lineLimit(1).minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, minHeight: 52)
         }

@@ -1,7 +1,7 @@
 import SwiftUI
 import Combine
 
-/// Single source of truth for the prototype-level app. In-memory only: add persistence (SwiftData) and the API layer here.
+/// Single source of truth. The feed comes from Core/Feed, what survives a relaunch is in Core/Persistence.
 @MainActor
 final class AppState: ObservableObject {
     // MARK: Settings
@@ -26,10 +26,16 @@ final class AppState: ObservableObject {
     @Published var pathProfile: [Route] = []
 
     // MARK: Content and plans
-    /// DEMO set for tests and until the first feed arrives; replaced by the scraped feed.
-    @Published var events: [Event] = Demo.events()
-    @Published var feedState: FeedState = .demo
-    enum FeedState { case demo, cached, live, failed }
+    /// The scraped feed plus the last known copy of planned events. Tests use the DEMO set.
+    @Published var events: [Event] = []
+    @Published var feedState: FeedState = .loading
+    enum FeedState { case demo, loading, cached, live, failed }
+    /// When the scraper made the feed on screen.
+    @Published var feedDate: Date? = nil
+    private var fetching = false
+    private var lastFetch: Date? = nil
+    /// Changes at midnight, so an open app moves on to the new day.
+    @Published var dayKey = DateKit.key(DateKit.today)
     @Published var filters = Filters(cities: ["riga"])
     @Published var explore = Filters()
     @Published var seen: Set<String> = []
@@ -37,11 +43,12 @@ final class AppState: ObservableObject {
     @Published var history: [(id: String, saved: Bool)] = []
     @Published var front: String? = nil
     @Published var offline = false
-    @Published var submissions: [Submission] = [
+    /// Made-up examples of every status for tests and design shots only.
+    @Published var submissions: [Submission] = LaunchConfig.isUITest ? [
         Submission(title: "Adventes koncerts baznīcā", statusKey: "stPub"),
         Submission(title: "Ziemas tirdziņš pagalmā", statusKey: "stFix", reasonKey: "fixReason"),
         Submission(title: "Jaungada ballīte", statusKey: "stRej", reasonKey: "rejReason"),
-    ]
+    ] : []
 
     // MARK: Transient effects
     @Published var toast: ToastData? = nil
@@ -58,12 +65,17 @@ final class AppState: ObservableObject {
     private var autosave: AnyCancellable?
 
     init() {
-        // Cached feed before saved plans, so plans for feed events survive a relaunch.
-        if !LaunchConfig.isUITest && !LaunchConfig.isUnitTest, let cached = Feed.cached(), !cached.isEmpty {
-            events = cached
+        if LaunchConfig.isUITest || LaunchConfig.isUnitTest {
+            events = Demo.events()
+            feedState = .demo
+        }
+        // Saved plans first (with their own copy of each event), then the saved feed on top.
+        Persistence.load(into: self)
+        if feedState != .demo, let cached = Feed.cached(), !cached.events.isEmpty {
+            adopt(cached.events)
+            feedDate = cached.generatedAt
             feedState = .cached
         }
-        Persistence.load(into: self)
         autosave = Persistence.autosave(self)
     }
 
@@ -109,23 +121,110 @@ final class AppState: ObservableObject {
     }
 
     // MARK: Feed
-    /// Cached feed first (instant), then the network. Tests keep the DEMO set.
+    /// Downloads the feed. Tests keep the DEMO set unless they ask for `-data feed`.
     func loadFeed() async {
         guard LaunchConfig.value("data") == "feed" || (!LaunchConfig.isUITest && !LaunchConfig.isUnitTest) else { return }
-        if feedState == .demo, let cached = Feed.cached(), !cached.isEmpty {
-            events = cached
-            feedState = .cached
+        guard !fetching else {
+            if feedState == .loading { watchSlowNetwork() }        // "Mēģināt vēlreiz" while still waiting
+            return
+        }
+        fetching = true
+        defer { fetching = false }
+        if feedState == .demo || feedState == .failed { feedState = .loading }
+        if feedState == .loading {
+            if feedDate == nil { events = events.filter { plans[$0.id] != nil } }
+            watchSlowNetwork()
         }
         do {
             let fresh = try await Feed.fetch()
-            guard !fresh.isEmpty else { return }
-            events = fresh
+            adopt(fresh.events)
+            feedDate = fresh.generatedAt
             feedState = .live
+            lastFetch = DateKit.now()
             offline = false
-            plans = plans.filter { id, _ in fresh.contains { $0.id == id } || events.contains { $0.id == id } }
         } catch {
-            if feedState == .demo { feedState = .failed; offline = true }
+            if feedState == .loading { feedState = .failed }
+            offline = true
         }
+    }
+
+    /// Slow network: 8 s of skeleton, then the offline state (STATE_MATRIX). A late answer still wins.
+    private func watchSlowNetwork() {
+        offline = false
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 8_000_000_000)
+            guard let self, self.feedState == .loading else { return }
+            self.offline = true
+        }
+    }
+
+    /// False until the first feed is here; then the app shows a skeleton or the offline state.
+    var hasFeed: Bool { feedState != .loading && feedState != .failed }
+
+    /// Back in the foreground: new day, or the feed is older than an hour, or we were offline.
+    func resume() async {
+        let key = DateKit.key(DateKit.today)
+        if key != dayKey {
+            dayKey = key
+            dropFinishedPlans()
+        }
+        if !offline, let last = lastFetch, DateKit.now().timeIntervalSince(last) < 3600 { return }
+        await loadFeed()
+    }
+
+    /// The nightly scrape missed at least two nights: say how old the list is.
+    var staleFeedDate: Date? {
+        guard let d = feedDate, DateKit.diff(d) <= -3 else { return nil }
+        return d
+    }
+
+    /// Replaces the event list without losing plans: a planned event that left the feed keeps its
+    /// last known copy, and plans follow events whose id changed (build 2 saved one id per performance).
+    func adopt(_ fresh: [Event]) {
+        let top = front ?? deck.first?.id
+        var list = fresh
+        var kept: [String: Plan] = [:]
+        for (id, plan) in plans {
+            let old = events.first { $0.id == id }
+            guard let i = Self.find(id, plan, old, in: list) else {
+                if let old {
+                    list.append(old)
+                    kept[id] = plan
+                }
+                continue
+            }
+            var chosen = plan.sessionId
+            if plan.status == .going, !list[i].sessions.contains(where: { $0.id == chosen }) {
+                if list[i].sessions.contains(where: { $0.id == id }) {
+                    chosen = id                                   // plan saved by build 2
+                } else if list[i].sessions.count == 1, (old?.sessions.count ?? 1) == 1 {
+                    chosen = list[i].sessions[0].id               // the only performance was moved
+                } else if let s = old?.sessions.first(where: { $0.id == chosen }) {
+                    list[i].sessions = (list[i].sessions + [s]).sorted { $0.date < $1.date }
+                }
+            }
+            let next = Plan(status: plan.status, sessionId: chosen)
+            if kept[list[i].id]?.status != .going { kept[list[i].id] = next }
+        }
+        events = list
+        if plans != kept { plans = kept }
+        dropFinishedPlans()
+        if let top, event(top) != nil { front = top }             // the card in the user's hand stays
+    }
+
+    private static func find(_ id: String, _ plan: Plan, _ old: Event?, in list: [Event]) -> Int? {
+        if plan.status == .going, let s = plan.sessionId, let i = list.firstIndex(where: { $0.sessions.contains { $0.id == s } }) { return i }
+        if let i = list.firstIndex(where: { $0.id == id || $0.sessions.contains { $0.id == id } }) { return i }
+        guard let ids = old.map({ Set($0.sessions.map(\.id)) }) else { return nil }
+        // DEMO-style positions ("s1") say nothing about identity.
+        return list.firstIndex { $0.sessions.contains { $0.id.count > 4 && ids.contains($0.id) } }
+    }
+
+    /// Plans of past days leave Mani plāni, as they always did when the feed dropped the event.
+    private func dropFinishedPlans() {
+        let today = DateKit.today
+        let left = plans.filter { id, _ in event(id).map { planSession($0).lastDay >= today } ?? false }
+        if left.count != plans.count { plans = left }
     }
 
     func event(_ id: String) -> Event? { events.first { $0.id == id } }
@@ -146,7 +245,7 @@ final class AppState: ObservableObject {
     // MARK: Dates
     private static let lvWeekdays = ["Svētdien", "Pirmdien", "Otrdien", "Trešdien", "Ceturtdien", "Piektdien", "Sestdien"]
     private static let lvMonthsLoc = ["janvārī", "februārī", "martā", "aprīlī", "maijā", "jūnijā", "jūlijā", "augustā", "septembrī", "oktobrī", "novembrī", "decembrī"]
-    private static let lvMonthsShort = ["janv.", "febr.", "mar.", "apr.", "mai.", "jūn.", "jūl.", "aug.", "sept.", "okt.", "nov.", "dec."]
+    private static let lvMonthsShort = ["janv.", "febr.", "marts", "apr.", "maijs", "jūn.", "jūl.", "aug.", "sept.", "okt.", "nov.", "dec."]
     private static let lvMonths = ["Janvāris", "Februāris", "Marts", "Aprīlis", "Maijs", "Jūnijs", "Jūlijs", "Augusts", "Septembris", "Oktobris", "Novembris", "Decembris"]
 
     var weekdayHeaders: [String] {
@@ -167,16 +266,22 @@ final class AppState: ObservableObject {
         return s.prefix(1).uppercased() + s.dropFirst()
     }
 
+    /// Dates almost a year away need the year: "3. jūnijā" would read as the coming June.
+    private func needsYear(_ date: Date) -> Bool { abs(DateKit.diff(date)) > 300 }
+
     func longDate(_ date: Date) -> String {
-        guard lang == "lv" else { return formatted(date, lang == "ru" ? "EEEEdMMMM" : "EEEEMMMd") }
-        let c = DateKit.calendar.dateComponents([.weekday, .day, .month], from: date)
+        let far = needsYear(date)
+        guard lang == "lv" else { return formatted(date, (lang == "ru" ? "EEEEdMMMM" : "EEEEMMMd") + (far ? "yyyy" : "")) }
+        let c = DateKit.calendar.dateComponents([.weekday, .day, .month, .year], from: date)
+        if far { return "\(Self.lvWeekdays[(c.weekday ?? 1) - 1]), \(c.year ?? 0). gada \(c.day ?? 1). \(Self.lvMonthsLoc[(c.month ?? 1) - 1])" }
         return "\(Self.lvWeekdays[(c.weekday ?? 1) - 1]), \(c.day ?? 1). \(Self.lvMonthsLoc[(c.month ?? 1) - 1])"
     }
 
     func shortDate(_ date: Date) -> String {
-        guard lang == "lv" else { return formatted(date, "dMMM") }
-        let c = DateKit.calendar.dateComponents([.day, .month], from: date)
-        return "\(c.day ?? 1). \(Self.lvMonthsShort[(c.month ?? 1) - 1])"
+        let far = needsYear(date)
+        guard lang == "lv" else { return formatted(date, far ? "dMMMyyyy" : "dMMM") }
+        let c = DateKit.calendar.dateComponents([.day, .month, .year], from: date)
+        return "\(c.day ?? 1). \(Self.lvMonthsShort[(c.month ?? 1) - 1])\(far ? " \(c.year ?? 0)" : "")"
     }
 
     func monthTitle(_ date: Date) -> String {
@@ -195,8 +300,37 @@ final class AppState: ObservableObject {
 
     // MARK: Event presentation
     func nextSession(_ e: Event) -> EventSession {
-        e.sessions.first { $0.lastDay >= DateKit.today } ?? e.sessions[0]
+        let now = DateKit.moment
+        return e.sessions.first { !$0.isOver(at: now) } ?? e.sessions[e.sessions.count - 1]
     }
+
+    /// Sessions that can still be chosen, plus the one already chosen.
+    func openSessions(_ e: Event) -> [EventSession] {
+        let now = DateKit.moment
+        let chosen = plans[e.id]?.sessionId
+        let open = e.sessions.filter { !$0.isOver(at: now) || $0.id == chosen }
+        return open.isEmpty ? [nextSession(e)] : open
+    }
+
+    /// The session a card or row shows: the planned one, otherwise the first that fits the filters,
+    /// so a "weekend" list never shows Tuesday's performance.
+    func shownSession(_ e: Event, _ f: Filters) -> EventSession {
+        if plans[e.id] != nil { return planSession(e) }
+        if let r = range(f) {
+            let now = DateKit.moment
+            if let s = e.sessions.first(where: { !$0.isOver(at: now) && $0.date <= r.1 && $0.lastDay >= r.0 }) { return s }
+        }
+        return nextSession(e)
+    }
+
+    /// "{n} seansi", with the Latvian singular for 21, 31, …
+    func sessionsText(_ n: Int) -> String {
+        if lang == "lv" && n % 10 == 1 && n % 100 != 11 { return "\(n) seanss" }
+        return t("sessions", ["n": "\(n)"])
+    }
+
+    /// "Data checked" day of the source.
+    func verifiedDay(_ e: Event) -> Date? { e.verifiedAt ?? e.verifiedDaysAgo.map { DateKit.day(-$0) } }
 
     /// The session that represents the event in plans: the chosen one, otherwise the next upcoming.
     func planSession(_ e: Event) -> EventSession {
@@ -274,6 +408,16 @@ final class AppState: ObservableObject {
     }
 
     func matches(_ e: Event, _ f: Filters, includeCancelled: Bool = false) -> Bool {
+        matches(e, f, includeCancelled: includeCancelled, range: range(f), now: DateKit.moment)
+    }
+
+    /// The same rule for a whole list; "today" and the date range are worked out once.
+    func filtered(_ f: Filters) -> [Event] {
+        let r = range(f), now = DateKit.moment
+        return events.filter { matches($0, f, includeCancelled: false, range: r, now: now) }
+    }
+
+    private func matches(_ e: Event, _ f: Filters, includeCancelled: Bool, range: (Date, Date)?, now: DateKit.Moment) -> Bool {
         if e.status == .cancelled && !includeCancelled { return false }
         if !f.cities.isEmpty && !f.cities.contains(e.city) { return false }
         if !f.cats.isEmpty && f.cats.isDisjoint(with: e.cats) { return false }
@@ -290,10 +434,10 @@ final class AppState: ObservableObject {
         }
         if f.kids && !e.kids { return false }
         if f.outdoor && !e.outdoor { return false }
-        if let r = range(f) {
-            let hit = e.sessions.contains { $0.date <= r.1 && $0.lastDay >= r.0 }
-            if !hit { return false }
-        }
+        // Finished performances never match, whatever the dates (a saved feed can be days old).
+        guard e.sessions.contains(where: { s in
+            !s.isOver(at: now) && (range.map { s.date <= $0.1 && s.lastDay >= $0.0 } ?? true)
+        }) else { return false }
         let q = f.query.trimmingCharacters(in: .whitespaces)
         if !q.isEmpty {
             var parts: [String] = [e.title, cityName(e.city), e.venue, e.sub ?? ""]
@@ -306,15 +450,54 @@ final class AppState: ObservableObject {
 
     private func score(_ e: Event) -> Int { e.cats.filter { interests.contains($0) }.count }
 
-    private func byBest(_ a: Event, _ b: Event) -> Bool {
-        let sa = score(a), sb = score(b)
-        if sa != sb { return sa > sb }
-        return nextSession(a).date < nextSession(b).date
+    /// The onboarding answers "when" and "budget" order suggestions and hide nothing (DECISION_LOG 3).
+    func preferenceScore(_ e: Event, _ s: EventSession) -> Int {
+        var n = 0
+        switch whenPref {
+        case "today": n += max(0, DateKit.diff(s.date)) == 0 ? 1 : 0
+        case "tomorrow": n += DateKit.diff(s.date) == 1 ? 1 : 0
+        case "week": n += DateKit.diff(s.date) <= 6 - DateKit.weekdayIndex(DateKit.today) ? 1 : 0
+        case "weekends": n += DateKit.weekdayIndex(s.date) >= 5 ? 1 : 0
+        case "evenings": n += DateKit.weekdayIndex(s.date) < 5 && (s.start ?? "") >= "17:00" ? 1 : 0
+        default: break
+        }
+        switch budgetPref {
+        case "free": n += e.price.type == .free ? 1 : 0
+        case let cap?: if let limit = Double(cap) { n += e.price.type == .free || (e.price.min ?? .infinity) <= limit ? 1 : 0 }
+        default: break
+        }
+        return n
+    }
+
+    /// Interests first, then the onboarding answers, then the date. Scores are worked out once per event.
+    private func best(_ list: [Event], _ f: Filters) -> [Event] {
+        list.map { e -> (Event, Int, Int, EventSession) in
+            let s = shownSession(e, f)
+            return (e, score(e), preferenceScore(e, s), s)
+        }
+        .sorted { a, b in
+            if a.1 != b.1 { return a.1 > b.1 }
+            if a.2 != b.2 { return a.2 > b.2 }
+            return sooner(a.3, b.3)
+        }
+        .map { $0.0 }
+    }
+
+    func soonestFirst(_ list: [Event], _ f: Filters) -> [Event] {
+        list.sorted { sooner(shownSession($0, f), shownSession($1, f)) }
+    }
+
+    /// By day, then by start time; a run that began earlier counts from today.
+    private func sooner(_ a: EventSession, _ b: EventSession) -> Bool {
+        let today = DateKit.today
+        let da = max(a.date, today), db = max(b.date, today)
+        if da != db { return da < db }
+        return (a.start ?? "99") < (b.start ?? "99")
     }
 
     /// Cards left to swipe: matching filters, not skipped, not saved, not cancelled.
     var deck: [Event] {
-        var list = events.filter { matches($0, filters) && !seen.contains($0.id) && plans[$0.id] == nil }.sorted(by: byBest)
+        var list = best(filtered(filters).filter { !seen.contains($0.id) && plans[$0.id] == nil }, filters)
         if let f = front, let i = list.firstIndex(where: { $0.id == f }), i > 0 {
             let e = list.remove(at: i)
             list.insert(e, at: 0)
@@ -322,16 +505,16 @@ final class AppState: ObservableObject {
         return list
     }
 
-    func count(_ f: Filters) -> Int { events.filter { matches($0, f) }.count }
+    func count(_ f: Filters) -> Int { filtered(f).count }
 
     func exploreResults(sort: String) -> [Event] {
-        let list = events.filter { matches($0, explore) }
+        let list = filtered(explore)
         switch sort {
-        case "soon": return list.sorted { nextSession($0).date < nextSession($1).date }
+        case "soon": return list.sorted { sooner(shownSession($0, explore), shownSession($1, explore)) }
         case "cheap":
             func cost(_ e: Event) -> Double { e.price.type == .unknown ? .infinity : (e.price.min ?? 0) }
             return list.sorted { cost($0) < cost($1) }
-        default: return list.sorted(by: byBest)
+        default: return best(list, explore)
         }
     }
 
@@ -352,7 +535,11 @@ final class AppState: ObservableObject {
             let b = planSession(other)
             guard b.precision == .exact, let bStart = b.start, DateKit.key(a.date) == DateKit.key(b.date) else { continue }
             if let aEnd = a.end, let bEnd = b.end {
-                if DateKit.minutes(aStart) < DateKit.minutes(bEnd) && DateKit.minutes(bStart) < DateKit.minutes(aEnd) { result = "overlap" }
+                // An end before the start is after midnight (22:00–03:00).
+                let (a0, b0) = (DateKit.minutes(aStart), DateKit.minutes(bStart))
+                let a1 = DateKit.minutes(aEnd) + (DateKit.minutes(aEnd) <= a0 ? 1440 : 0)
+                let b1 = DateKit.minutes(bEnd) + (DateKit.minutes(bEnd) <= b0 ? 1440 : 0)
+                if a0 < b1 && b0 < a1 { result = "overlap" }
             } else if abs(DateKit.minutes(aStart) - DateKit.minutes(bStart)) < 180 && result == nil {
                 result = "maybeOverlap"
             }
@@ -426,8 +613,9 @@ final class AppState: ObservableObject {
     /// Requires a session for multi-session events; the caller shows the picker when this returns false.
     @discardableResult
     func setGoing(_ e: Event, session: String? = nil) -> Bool {
-        if e.sessions.count > 1 && session == nil { return false }
-        plans[e.id] = Plan(status: .going, sessionId: session ?? e.sessions[0].id)
+        let open = openSessions(e)
+        if open.count > 1 && session == nil { return false }
+        plans[e.id] = Plan(status: .going, sessionId: session ?? open[0].id)
         Haptics.pattern("going_double")
         slamCount += 1
         showToast(t("toastGoing"))
@@ -465,7 +653,16 @@ final class AppState: ObservableObject {
         history = []
         stickers = []
         interests = []
+        cities = []
+        whenPref = nil
+        budgetPref = nil
+        notifications = notifications.mapValues { _ in false }
+        notificationsAllowed = false
+        duskMode = "auto"
+        front = nil
         filters = Filters()
+        explore = Filters()
+        submissions = []
     }
 
     // MARK: Stickers — collectible, no streaks, nothing can be lost

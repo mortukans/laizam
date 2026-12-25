@@ -60,11 +60,17 @@ final class LiveFeedUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 6)
         for i in 0..<8 {
             Shot.save(app, "L0\(i)_feed_card")
+            // The text of the real cards goes to the log; no invented DEMO event may appear.
+            let texts = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS ' · '")).allElementsBoundByIndex.map(\.label)
+            print("LIVE card \(i): \(texts.prefix(4))")
+            XCTAssertFalse(texts.contains { $0.contains("DEMO") || $0.contains("Piemēra") })
             skip.tap()
             Thread.sleep(forTimeInterval: 2.5)
         }
         app.buttons["deck.details"].tap()
         Thread.sleep(forTimeInterval: 3)
+        XCTAssertTrue(app.buttons["detail.route"].waitForExistence(timeout: 5))
+        print("LIVE detail: \(app.staticTexts.allElementsBoundByIndex.map(\.label))")
         Shot.save(app, "L10_feed_detail_top")
         app.swipeUp(); app.swipeUp()
         Thread.sleep(forTimeInterval: 1)
@@ -76,6 +82,7 @@ final class LiveFeedUITests: XCTestCase {
         ex.launch()
         Thread.sleep(forTimeInterval: 8)
         Shot.save(ex, "L20_feed_izpetit")
+        print("LIVE explore: \(ex.staticTexts.allElementsBoundByIndex.map(\.label).prefix(40))")
         ex.swipeUp()
         Thread.sleep(forTimeInterval: 2)
         Shot.save(ex, "L21_feed_izpetit_shelves")

@@ -53,10 +53,12 @@ struct DiscoverScreen: View {
         let deck = app.deck
         VStack(spacing: 0) {
             header
-            if app.offline { BannerView(kind: .warn, symbol: "wifi.slash", text: app.t("offBar")).padding(.horizontal, 16).padding(.bottom, 8) }
+            FeedBanner()
             quickFilters
-            if app.offline {
+            if app.offline && !app.hasFeed {
                 offlineState
+            } else if !app.hasFeed {
+                TicketSkeleton()
             } else if let top = deck.first {
                 deckView(top, deck.count > 1 ? deck[1] : nil)
                 actions(top)
@@ -170,7 +172,7 @@ struct DiscoverScreen: View {
             Button { command = SwipeCommand(right: false) } label: {
                 ViewThatFits(in: .horizontal) {
                     Label(app.t("skip"), systemImage: "xmark")
-                    Text(app.t("skip")).minimumScaleFactor(0.8)
+                    Text(app.t("skip")).minimumScaleFactor(0.5)
                 }
                 .padding(.horizontal, 12)   // drop the icon before the text crowds the capsule
                 .font(LZFont.body(16, 700)).foregroundStyle(p.ink).lineLimit(1)
@@ -183,7 +185,7 @@ struct DiscoverScreen: View {
             Button { command = SwipeCommand(right: true) } label: {
                 ViewThatFits(in: .horizontal) {
                     Label(app.t("interested"), systemImage: "heart.fill")
-                    Text(app.t("interested")).minimumScaleFactor(0.8)
+                    Text(app.t("interested")).minimumScaleFactor(0.5)
                 }
                 .padding(.horizontal, 12)
                 .font(LZFont.body(16, 700)).foregroundStyle(p.onBrand).lineLimit(1)
@@ -212,7 +214,7 @@ struct DiscoverScreen: View {
         EmptyStateView(title: app.t("offH"), text: app.t("offP")) {
             LottieBox(name: "offline", loop: true, width: 200, height: 167)
         } actions: {
-            Button(app.t("retry")) { app.offline = false }.buttonStyle(LZButtonStyle())
+            Button(app.t("retry")) { Task { await app.loadFeed() } }.buttonStyle(LZButtonStyle())
             Button(app.t("viewPlans")) { app.tab = .plans }.buttonStyle(LZButtonStyle(kind: .secondary))
         }
     }
@@ -248,6 +250,59 @@ struct DiscoverScreen: View {
             Button(app.t("viewAll")) { app.filters.cities = [] }.buttonStyle(LZButtonStyle(kind: .secondary))
             Button(app.t("reset")) { app.filters = Filters() }.buttonStyle(LZButtonStyle(kind: .text))
         }
+    }
+}
+
+/// "Offline, showing saved data" (tap = try again) or "Data checked 21 Dec" when the nightly feed is old.
+struct FeedBanner: View {
+    @EnvironmentObject private var app: AppState
+
+    var body: some View {
+        Group {
+            if app.offline {
+                Button { Task { await app.loadFeed() } } label: {
+                    BannerView(kind: .warn, symbol: "wifi.slash", text: app.t("offBar"))
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(app.t("retry"))
+                .accessibilityIdentifier("feed.offline")
+            } else if let d = app.staleFeedDate {
+                BannerView(kind: .warn, symbol: "clock", text: app.t("verified", ["d": app.shortDate(d)]))
+                    .accessibilityIdentifier("feed.stale")
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, app.offline || app.staleFeedDate != nil ? 8 : 0)
+    }
+}
+
+/// First load: a ticket of the final size with the loader (STATE_MATRIX "First load").
+struct TicketSkeleton: View {
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        VStack(spacing: 0) {
+            p.tint.overlay { LottieBox(name: "loader_tick", loop: true, width: 160, height: 80) }
+            Perforation()
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach([0.8, 0.55, 0.65], id: \.self) { share in
+                    GeometryReader { g in
+                        Capsule().fill(p.line).frame(width: g.size.width * share)
+                    }
+                    .frame(height: 16)
+                }
+            }
+            .padding(20)
+        }
+        .background(p.card)
+        .clipShape(RoundedRectangle(cornerRadius: LZ.rTicket, style: .continuous))
+        .padding(.horizontal, LZ.deckMargin)
+        .padding(.bottom, 16)
+        .frame(maxHeight: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(app.t("loading"))
+        .accessibilityIdentifier("deck.loading")
     }
 }
 
@@ -292,6 +347,10 @@ struct SwipeCard: View {
                 command = nil
             }
             .onAppear { if !reduceMotion { tilt.start() } }
+            // The deck stays alive behind the other tabs: no motion sensor for a card nobody sees.
+            .onChange(of: app.tab) { _, tab in
+                if tab == .discover && !reduceMotion { tilt.start() } else { tilt.stop() }
+            }
             .onDisappear { tilt.stop() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active && !reduceMotion { tilt.start() } else { tilt.stop() }

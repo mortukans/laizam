@@ -1,17 +1,17 @@
 import Foundation
 
-enum TimePrecision { case exact, dateOnly, allDay, tba }
-enum PriceType { case free, fixed, from, range, unknown }
-enum EventStatus { case scheduled, postponed, cancelled }
+enum TimePrecision: String, Codable { case exact, dateOnly, allDay, tba }
+enum PriceType: String, Codable { case free, fixed, from, range, unknown }
+enum EventStatus: String, Codable { case scheduled, postponed, cancelled }
 enum PlanStatus { case interested, going }
 
-struct Price: Hashable {
+struct Price: Hashable, Codable {
     let type: PriceType
     let min: Double?
     let max: Double?
 }
 
-struct EventSession: Identifiable, Hashable {
+struct EventSession: Identifiable, Hashable, Codable {
     let id: String
     let date: Date
     /// Last day of a multi-day run (exhibition, festival); nil for a single day.
@@ -19,12 +19,25 @@ struct EventSession: Identifiable, Hashable {
     let start: String?
     let end: String?
     let precision: TimePrecision
+    /// Ticket page of this very performance; theatres sell every date separately.
+    var ticketURL: URL? = nil
 
     var lastDay: Date { until ?? date }
     var hasClockTime: Bool { precision == .exact && start != nil }
+
+    /// Finished events never enter the deck (HANDOFF §3). Without an end time an event counts as
+    /// over 4 h after its start; a run of several days is over when its last day is.
+    func isOver(at moment: DateKit.Moment = DateKit.moment) -> Bool {
+        if lastDay != moment.today { return lastDay < moment.today }
+        guard until == nil, precision == .exact, let start else { return false }
+        let from = DateKit.minutes(start)
+        guard let end else { return moment.minutes >= from + 240 }
+        let to = DateKit.minutes(end)
+        return to > from && moment.minutes >= to      // to <= from: ends after midnight
+    }
 }
 
-struct Event: Identifiable, Hashable {
+struct Event: Identifiable, Hashable, Codable {
     let id: String
     let title: String
     let short: String
@@ -35,7 +48,7 @@ struct Event: Identifiable, Hashable {
     let venue: String
     let addr: String
     let hasGeo: Bool
-    let sessions: [EventSession]
+    var sessions: [EventSession]
     let price: Price
     let status: EventStatus
     let wasDate: Date?
@@ -61,6 +74,8 @@ struct Event: Identifiable, Hashable {
     var lon: Double? = nil
     /// Where the information was taken from, e.g. "Ticketshop".
     var sourceName: String? = nil
+    /// When the scraper last saw the event; `verifiedDaysAgo` alone goes stale in a saved copy.
+    var verifiedAt: Date? = nil
 
     var isDemo: Bool { !poster.isEmpty }
 
@@ -171,7 +186,19 @@ enum DateKit {
         return c
     }()
 
-    static var today: Date { calendar.startOfDay(for: Date()) }
+    /// "Now" for the whole app; tests replace it (New Year's Eve, late evening).
+    static var now: () -> Date = { LaunchConfig.clock ?? Date() }
+
+    static var today: Date { calendar.startOfDay(for: now()) }
+
+    /// Today and the minutes since midnight, taken once per list so long lists stay cheap.
+    struct Moment { let today: Date; let minutes: Int }
+
+    static var moment: Moment {
+        let date = now()
+        let c = calendar.dateComponents([.hour, .minute], from: date)
+        return Moment(today: calendar.startOfDay(for: date), minutes: (c.hour ?? 0) * 60 + (c.minute ?? 0))
+    }
 
     static func day(_ offset: Int) -> Date {
         calendar.date(byAdding: .day, value: offset, to: today) ?? today
@@ -202,5 +229,5 @@ enum DateKit {
         return h * 60 + m
     }
 
-    static var hourNow: Int { calendar.component(.hour, from: Date()) }
+    static var hourNow: Int { calendar.component(.hour, from: now()) }
 }

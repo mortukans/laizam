@@ -61,7 +61,12 @@ struct PlansScreen: View {
             if let e = menuEvent { menu(e) }
         }
         .sheet(item: $sessionEvent) { e in
-            SessionSheet(event: e).environmentObject(app).environment(\.palette, p).presentationDetents([.medium])
+            SessionSheet(event: e).environmentObject(app).environment(\.palette, p).presentationDetents([.medium, .large])
+        }
+        // The app was open over midnight: the calendar moves on to the new day.
+        .onChange(of: app.dayKey) { _, _ in
+            selected = DateKit.today
+            monthOffset = 0
         }
     }
 
@@ -73,12 +78,12 @@ struct PlansScreen: View {
                 Text(app.t("vWallet")).tag(PlansViewMode.wallet)
             }
             .pickerStyle(.segmented)
-            HStack(spacing: 8) {
+            // Scrolls sideways when large text makes the chips wider than the screen.
+            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) {
                 Chip(label: app.t("fAll"), isOn: filter == nil) { filter = nil }
                 Chip(label: app.t("interested"), symbol: "heart", isOn: filter == .interested) { filter = .interested }
                 Chip(label: app.t("going"), symbol: "checkmark", isOn: filter == .going) { filter = .going }
-                Spacer(minLength: 0)
-            }
+            } }
         }
         .padding(.horizontal, LZ.margin)
         .padding(.bottom, 8)
@@ -97,7 +102,7 @@ struct PlansScreen: View {
         if plan?.status == .interested && e.status != .cancelled {
             Button(app.t("going")) { if !app.setGoing(e) { sessionEvent = e } }
         }
-        if plan?.status == .going && e.sessions.count > 1 {
+        if plan?.status == .going && app.openSessions(e).count > 1 {
             Button(app.t("changeSession")) { sessionEvent = e }
         }
         if plan?.status == .going {

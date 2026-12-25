@@ -51,6 +51,9 @@ enum Demo {
 
     static let subcategories: [String: [String]] = ["music": ["Džezs", "Roks", "Klasiskā mūzika", "Elektroniskā mūzika", "Akustika"]]
 
+    /// For decoration (welcome collage, V1.1 widget preview) when the app shows the real feed.
+    static let samples = events()
+
     /// Dates are offsets from today so the demo always has content.
     static func events() -> [Event] {
         let d = DateKit.day

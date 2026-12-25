@@ -102,7 +102,7 @@ struct OnboardingView: View {
             Text(app.t("obH1")).font(LZFont.display(34, 900, .largeTitle)).foregroundStyle(p.ink)
             Text(app.t("obP")).font(LZFont.body(16)).foregroundStyle(p.ink)
             Label(app.t("obTrust"), systemImage: "lock").font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
-            Text(app.t("demoNote")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
+            if app.feedState == .demo { Text(app.t("demoNote")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2) }
         }
     }
 
@@ -182,7 +182,6 @@ struct OnboardingView: View {
 }
 
 struct PosterCollage: View {
-    @EnvironmentObject private var app: AppState
     @Environment(\.lzReduceMotion) private var reduceMotion
     @State private var float = false
 
@@ -193,7 +192,7 @@ struct PosterCollage: View {
         let angles: [Double] = [-9, 3, 10]
         ZStack {
             ForEach(0..<3, id: \.self) { i in
-                if let e = app.event(ids[i]) {
+                if let e = Demo.samples.first(where: { $0.id == ids[i] }) {
                     PosterView(event: e, fit: false)
                         .frame(width: 138, height: 207)
                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -312,7 +311,9 @@ struct CityPicker: View {
 struct InterestGrid: View {
     @EnvironmentObject private var app: AppState
     @Environment(\.palette) private var p
-    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Three columns, two from text size XL up (HANDOFF §7).
+    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 10), count: typeSize >= .xLarge ? 2 : 3) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

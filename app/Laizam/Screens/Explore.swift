@@ -34,6 +34,7 @@ struct ExploreScreen: View {
             Text(app.t("exH")).font(LZFont.display(26, 700, .title1)).foregroundStyle(p.ink)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).frame(minHeight: 56)
             searchField
+            FeedBanner()
             ScrollView {
                 if active {
                     results
@@ -96,7 +97,7 @@ struct ExploreScreen: View {
     }
 
     private var home: some View {
-        let live = app.events.filter { $0.status != .cancelled }
+        let live = app.filtered(Filters())      // not cancelled, not over
         return VStack(alignment: .leading, spacing: 24) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -106,10 +107,10 @@ struct ExploreScreen: View {
                 }
                 .padding(.horizontal, 16)
             }
-            shelf(app.t("tonight"), live.filter { DateKit.diff(app.nextSession($0).date) == 0 }) { preset { $0.when = .today } }
-            shelf(app.t("free"), live.filter { $0.price.type == .free }) { preset { $0.price = .free } }
-            shelf(app.t("kidsOk"), live.filter { $0.kids }) { preset { $0.kids = true } }
-            shelf(app.t("shelfWeekend"), live.filter { app.matches($0, Filters(when: .weekend)) }) { preset { $0.when = .weekend } }
+            shelf(app.t("tonight"), live.filter { app.isTonight($0) }, Filters(when: .today))
+            shelf(app.t("free"), live.filter { $0.price.type == .free }, Filters(price: .free))
+            shelf(app.t("kidsOk"), live.filter { $0.kids }, Filters(kids: true))
+            shelf(app.t("shelfWeekend"), app.filtered(Filters(when: .weekend)), Filters(when: .weekend))
             Button { app.open(.submit) } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "plus").font(.system(size: 18, weight: .bold)).foregroundStyle(p.canvas).frame(width: 44, height: 44).background(p.ink, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -128,13 +129,15 @@ struct ExploreScreen: View {
     }
 
     @ViewBuilder
-    private func shelf(_ title: String, _ list: [Event], seeAll: @escaping () -> Void) -> some View {
+    private func shelf(_ title: String, _ all: [Event], _ filters: Filters) -> some View {
+        // A shelf is a taste, "Skatīt visus" has the rest: every card loads its poster at once.
+        let list = app.soonestFirst(all, filters).prefix(12)
         if !list.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text(title).font(LZFont.display(15, 600, .headline)).foregroundStyle(p.ink)
                     Spacer()
-                    Button(app.t("seeAll"), action: seeAll).buttonStyle(LZButtonStyle(kind: .text, fullWidth: false))
+                    Button(app.t("seeAll")) { preset { $0 = filters } }.buttonStyle(LZButtonStyle(kind: .text, fullWidth: false))
                 }
                 .padding(.horizontal, LZ.margin)
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -146,7 +149,7 @@ struct ExploreScreen: View {
                                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                                         .zoomSource(e.id, ns)
                                     Text(e.title).font(LZFont.display(15, 600, .headline)).foregroundStyle(p.ink).lineLimit(2).multilineTextAlignment(.leading)
-                                    Text("\(app.dateLine(app.nextSession(e))) · \(app.cityName(e.city))").font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2).lineLimit(1)
+                                    Text([app.dateLine(app.shownSession(e, filters)), app.cityName(e.city)].filter { !$0.isEmpty }.joined(separator: " · ")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2).lineLimit(1)
                                     HStack(spacing: 4) {
                                         PricePill(event: e)
                                         StatusPills(event: e)
@@ -196,7 +199,8 @@ struct ExploreScreen: View {
     private var results: some View {
         let list = app.exploreResults(sort: sort)
         let sortKey = ["best": "sortBest", "soon": "sortSoon", "cheap": "sortCheap"][sort] ?? "sortBest"
-        return VStack(alignment: .leading, spacing: 10) {
+        // Lazy: a search can list hundreds of rows, each with a poster to download.
+        return LazyVStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Chip(label: app.t("filters"), symbol: "slider.horizontal.3", isOn: app.explore.extraCount > 0 || !app.explore.cities.isEmpty || app.explore.when != .any) { showFilters = true }
                 if Features.mapView {
@@ -231,7 +235,7 @@ struct ExploreScreen: View {
                 ResultsMap(events: list, ns: ns)
             } else {
                 Text("\(app.t("results", ["n": "\(list.count)"])) · \(app.t(sortKey))").font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
-                ForEach(list) { e in EventRow(event: e, ns: ns) }
+                ForEach(list) { e in EventRow(event: e, ns: ns, filters: app.explore) }
                 if sort == "cheap" && list.contains(where: { $0.price.type == .unknown }) {
                     Text(app.t("unknownLast")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
                 }
@@ -295,9 +299,9 @@ struct CategoryView: View {
     var ns: Namespace.ID
 
     var body: some View {
-        let list = app.events.filter { $0.cats.contains(catId) && $0.status != .cancelled }
+        let list = app.soonestFirst(app.filtered(Filters(cats: [catId])), Filters())
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            LazyVStack(alignment: .leading, spacing: 16) {
                 Text(app.t("catPg")).font(LZFont.body(16)).foregroundStyle(p.ink2)
                 if let subs = Demo.subcategories[catId] {
                     ScrollView(.horizontal, showsIndicators: false) {
