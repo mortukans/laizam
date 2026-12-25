@@ -39,30 +39,97 @@ enum Feed {
 
     // MARK: Cache
 
+    /// Kept in Application Support: iOS empties Caches when space is low, and without the saved
+    /// feed the app would start blank when offline.
     private static var cacheURL: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("laizam-feed.json")
+    }
+    /// Where builds up to 2 kept it.
+    private static var oldCacheURL: URL {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("laizam-feed.json")
     }
 
-    static func cached() -> [Event]? {
-        guard let data = try? Data(contentsOf: cacheURL) else { return nil }
-        return try? decode(data)
+    struct Loaded { let events: [Event]; let generatedAt: Date? }
+
+    static func cached() -> Loaded? {
+        guard let data = (try? Data(contentsOf: cacheURL)) ?? (try? Data(contentsOf: oldCacheURL)) else { return nil }
+        return try? load(data)
     }
 
     /// Downloads the feed; on success it replaces the cache. Throws when offline or the file is bad.
-    static func fetch() async throws -> [Event] {
+    static func fetch() async throws -> Loaded {
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        let events = try decode(data)
+        let loaded = try load(data)
+        guard !loaded.events.isEmpty else { throw URLError(.zeroByteResource) }   // never replace a good feed with nothing
         try? FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: cacheURL, options: .atomic)
-        return events
+        // The feed can be downloaded again: keep it out of the user's iCloud backup.
+        var saved = cacheURL
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? saved.setResourceValues(values)
+        try? FileManager.default.removeItem(at: oldCacheURL)
+        return loaded
     }
 
-    static func decode(_ data: Data) throws -> [Event] {
+    static func decode(_ data: Data) throws -> [Event] { try load(data).events }
+
+    static func load(_ data: Data) throws -> Loaded {
         let file = try JSONDecoder().decode(File.self, from: data)
-        return file.events.compactMap(event)
+        return Loaded(events: grouped(file.events.compactMap(event)), generatedAt: parseDate(file.generated_at))
+    }
+
+    // MARK: Performances
+
+    /// The feed lists every performance as its own record. The app shows one ticket per show with
+    /// several sessions (HANDOFF §3), otherwise one play fills the deck 26 times. Only scheduled
+    /// records are joined; a cancelled or moved performance stays visible on its own.
+    static func grouped(_ items: [Event]) -> [Event] {
+        var order: [String] = []
+        var groups: [String: [Event]] = [:]
+        for e in items {
+            let key = e.status == .scheduled && !e.venue.isEmpty ? groupId(e) : e.id
+            if groups[key] == nil { order.append(key) }
+            groups[key, default: []].append(e)
+        }
+        return order.compactMap { key in groups[key].map { join($0, id: key) } }
+    }
+
+    private static func groupId(_ e: Event) -> String {
+        [e.title, e.venue, e.city].map {
+            $0.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+                .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }.joined(separator: " ")
+        }.joined(separator: "|")
+    }
+
+    private static func join(_ list: [Event], id: String) -> Event {
+        let first = list[0]
+        let sessions = list.flatMap(\.sessions).sorted { ($0.date, $0.start ?? "") < ($1.date, $1.start ?? "") }
+        func pick(_ get: (Event) -> String) -> String { list.first { !get($0).isEmpty }.map(get) ?? "" }
+        return Event(
+            id: id, title: first.title, short: pick(\.short), desc: pick(\.desc), cats: first.cats, sub: first.sub,
+            city: first.city, venue: first.venue, addr: pick(\.addr), hasGeo: list.contains(where: \.hasGeo), sessions: sessions,
+            price: joinPrices(list.map(\.price)), status: first.status, wasDate: first.wasDate, age: first.age,
+            kids: list.contains(where: \.kids), outdoor: first.outdoor, limited: first.limited, org: pick(\.org),
+            verifiedDaysAgo: first.verifiedDaysAgo, poster: first.poster, portrait: first.portrait,
+            bg: first.bg, fg: first.fg, accent: first.accent,
+            ticketURL: list.lazy.compactMap(\.ticketURL).first, sourceURL: list.lazy.compactMap(\.sourceURL).first,
+            imageURL: list.lazy.compactMap(\.imageURL).first,
+            lat: list.first(where: \.hasGeo)?.lat, lon: list.first(where: \.hasGeo)?.lon,
+            sourceName: first.sourceName, verifiedAt: first.verifiedAt)
+    }
+
+    private static func joinPrices(_ prices: [Price]) -> Price {
+        guard let first = prices.first else { return Price(type: .unknown, min: nil, max: nil) }
+        if prices.allSatisfy({ $0 == first }) { return first }
+        let paid = prices.filter { $0.min != nil }
+        guard let low = paid.compactMap(\.min).min(), let high = paid.compactMap({ $0.max ?? $0.min }).max() else {
+            return prices.first { $0.type != .unknown } ?? first
+        }
+        return high > low ? Price(type: .range, min: low, max: high) : Price(type: .fixed, min: low, max: nil)
     }
 
     // MARK: Mapping
@@ -77,6 +144,8 @@ enum Feed {
     }()
 
     private static let iso = ISO8601DateFormatter()
+
+    private static func parseDate(_ s: String) -> Date? { iso.date(from: s) ?? ISO8601DateFormatter.withFraction.date(from: s) }
 
     /// Poster-free events get a colour from their main category (used by the illustration,
     /// the card fill, the wallet ticket and the share image).
@@ -95,14 +164,16 @@ enum Feed {
         let sessions: [EventSession] = i.sessions.enumerated().compactMap { n, s in
             guard let date = day.date(from: s.date) else { return nil }
             let precision: TimePrecision = s.precision == "exact" && s.start != nil ? .exact : .dateOnly
-            return EventSession(id: "s\(n + 1)", date: date, until: s.until.flatMap { day.date(from: $0) },
-                                start: s.start, end: s.end, precision: precision)
+            // The record's own id survives the nightly renewal; a position ("s1") does not.
+            return EventSession(id: n == 0 ? i.id : "\(i.id)-\(n + 1)", date: date, until: s.until.flatMap { day.date(from: $0) },
+                                start: s.start, end: s.end, precision: precision,
+                                ticketURL: (i.ticketUrl ?? i.url).flatMap(URL.init(string:)))
         }
         guard !sessions.isEmpty else { return nil }
         let priceType: PriceType = ["free": .free, "fixed": .fixed, "from": .from, "range": .range][i.price.type] ?? .unknown
         let status: EventStatus = ["cancelled": .cancelled, "postponed": .postponed][i.status] ?? .scheduled
         let colors = categoryColors[i.cats.first ?? "other"] ?? categoryColors["other"]!
-        let verified = i.source.verified_at.flatMap { iso.date(from: $0) ?? ISO8601DateFormatter.withFraction.date(from: $0) }
+        let verified = i.source.verified_at.flatMap(parseDate)
         let desc = i.description ?? ""
         return Event(
             id: i.id, title: i.title,
@@ -120,7 +191,7 @@ enum Feed {
             sourceURL: (i.source.url ?? i.url).flatMap(URL.init(string:)),
             imageURL: i.image.flatMap { URL(string: $0.url) },
             lat: i.geo?.lat, lon: i.geo?.lon,
-            sourceName: i.source.name)
+            sourceName: i.source.name, verifiedAt: verified)
     }
 }
 

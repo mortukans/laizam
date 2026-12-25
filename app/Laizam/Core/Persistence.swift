@@ -7,6 +7,22 @@ struct SavedState: Codable {
     struct SavedPlan: Codable {
         var going: Bool
         var sessionId: String?
+        /// Last known copy of the event, so a plan outlives the event's stay in the feed.
+        var event: Event?
+
+        init(going: Bool, sessionId: String?, event: Event?) {
+            self.going = going
+            self.sessionId = sessionId
+            self.event = event
+        }
+
+        /// An event copy written by another version must never cost the user the plan itself.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            going = try c.decode(Bool.self, forKey: .going)
+            sessionId = try c.decodeIfPresent(String.self, forKey: .sessionId)
+            event = try? c.decodeIfPresent(Event.self, forKey: .event)
+        }
     }
 
     var lang: String
@@ -47,9 +63,10 @@ enum Persistence {
         app.budgetPref = s.budgetPref
         app.filters.cities = Set(s.filterCities)
         app.plans = s.plans.reduce(into: [:]) { out, kv in
-            guard app.event(kv.key) != nil else { return }       // event gone from the feed
             out[kv.key] = Plan(status: kv.value.going ? .going : .interested, sessionId: kv.value.sessionId)
         }
+        // The feed is laid over these copies in AppState.adopt.
+        app.events = s.plans.values.compactMap(\.event)
         app.stickers = Set(s.stickers)
     }
 
@@ -59,7 +76,9 @@ enum Persistence {
             lang: app.lang, onboarded: app.onboarded, duskMode: app.duskMode, soundsOn: app.soundsOn,
             notifications: app.notifications, cities: Array(app.cities).sorted(), interests: Array(app.interests).sorted(),
             whenPref: app.whenPref, budgetPref: app.budgetPref, filterCities: Array(app.filters.cities).sorted(),
-            plans: app.plans.mapValues { SavedState.SavedPlan(going: $0.status == .going, sessionId: $0.sessionId) },
+            plans: app.plans.reduce(into: [:]) { out, kv in
+                out[kv.key] = SavedState.SavedPlan(going: kv.value.status == .going, sessionId: kv.value.sessionId, event: app.event(kv.key))
+            },
             stickers: Array(app.stickers).sorted())
         do {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

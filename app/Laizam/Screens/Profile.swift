@@ -154,6 +154,8 @@ struct SettingsView: View {
                     InterestGrid()
                 case .cities:
                     CityPicker(selection: $app.cities)
+                        // "Manas vietas" is what the deck shows; before, changing it here did nothing.
+                        .onChange(of: app.cities) { _, cities in app.filters.cities = cities }
                 case .language:
                     LanguagePicker()
                     if app.lang == "ru" {
@@ -213,11 +215,12 @@ struct SettingsView: View {
     private var accessibility: some View {
         VStack(alignment: .leading, spacing: 12) {
             card {
-                Toggle(app.t("a11ySound"), isOn: $app.soundsOn).font(LZFont.body(16, 600)).foregroundStyle(p.ink)
+                if Features.sounds { Toggle(app.t("a11ySound"), isOn: $app.soundsOn).font(LZFont.body(16, 600)).foregroundStyle(p.ink) }
+                Text(app.t("tonight")).font(LZFont.body(16, 600)).foregroundStyle(p.ink)
                 Picker(app.t("tonight"), selection: $app.duskMode) {
-                    Text("Auto 17–04").tag("auto")
-                    Text("On").tag("on")
-                    Text("Off").tag("off")
+                    Text(app.t("optAuto")).tag("auto")
+                    Text(app.t("optOn")).tag("on")
+                    Text(app.t("optOff")).tag("off")
                 }
                 .pickerStyle(.segmented)
             }
@@ -328,7 +331,7 @@ struct SurfacesView: View {
 
     var body: some View {
         ScrollView {
-            if let e = app.event("e01") {
+            if let e = Demo.samples.first(where: { $0.id == "e01" }) {
                 let s = app.nextSession(e)
                 VStack(alignment: .leading, spacing: 12) {
                     SectionLabel(text: app.t("laLabel"))

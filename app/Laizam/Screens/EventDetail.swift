@@ -1,6 +1,7 @@
 import SwiftUI
 import SafariServices
 import MapKit
+import EventKitUI
 
 struct RouteView: View {
     @EnvironmentObject private var app: AppState
@@ -12,6 +13,8 @@ struct RouteView: View {
         case .event(let id):
             if let e = app.event(id) {
                 EventDetailView(event: e).zoomDestination(id, ns)
+            } else {
+                EventGoneView()
             }
         case .category(let id): CategoryView(catId: id, ns: ns)
         case .settings(let page): SettingsView(page: page)
@@ -19,6 +22,27 @@ struct RouteView: View {
         case .submissions: SubmissionsView()
         case .surfaces: SurfacesView()
         }
+    }
+}
+
+/// The event left the feed while its page was open (STATE_MATRIX "Deleted event").
+struct EventGoneView: View {
+    @EnvironmentObject private var app: AppState
+    @Environment(\.palette) private var p
+
+    var body: some View {
+        EmptyStateView(title: app.t("goneH"), text: app.t("goneP")) {
+            Image(systemName: "ticket").font(.system(size: 30, weight: .bold)).foregroundStyle(p.ink)
+        } actions: {
+            Button(app.t("readyCta")) {
+                app.pathDiscover = []
+                app.pathExplore = []
+                app.pathPlans = []
+                app.tab = .discover
+            }
+            .buttonStyle(LZButtonStyle())
+        }
+        .background(p.canvas)
     }
 }
 
@@ -48,7 +72,7 @@ struct EventDetailView: View {
         ScrollView {
             VStack(spacing: 0) {
                 Button { showPoster = true } label: {
-                    PosterView(event: event).frame(height: 300).frame(maxWidth: .infinity)
+                    PosterView(event: event, whole: true).frame(height: 300).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(app.t("posterView"))
@@ -108,7 +132,7 @@ struct EventDetailView: View {
         .fullScreenCover(isPresented: $showPoster) {
             ZStack(alignment: .topTrailing) {
                 Color(hex: "#0B0816").ignoresSafeArea()
-                PosterView(event: event).ignoresSafeArea()
+                PosterView(event: event, whole: true).ignoresSafeArea()
                 IconButton(symbol: "xmark", label: app.t("close")) { showPoster = false }.padding(16)
             }
             .environment(\.palette, p)
@@ -157,7 +181,7 @@ struct EventDetailView: View {
             fact("calendar", app.dateLine(s), app.timeLine(s) ?? app.t("timeUnknown"), muted: app.timeLine(s) == nil)
             fact("mappin.and.ellipse", app.placeLine(event), event.addr.isEmpty ? nil : event.addr)
             fact("ticket", app.priceText(event), event.limited ? app.t("limited") : nil)
-            if event.sessions.count > 1 { sessionsBlock }
+            if app.openSessions(event).count > 1 { sessionsBlock }
             whereBlock
             if !event.desc.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { aboutBlock }
             if event.status != .cancelled { ticketsBlock }
@@ -197,7 +221,7 @@ struct EventDetailView: View {
     private var sessionsBlock: some View {
         block(app.t("dWhen")) {
             VStack(spacing: 0) {
-                ForEach(event.sessions) { x in
+                ForEach(app.openSessions(event)) { x in
                     Button {
                         if event.status != .cancelled { app.setGoing(event, session: x.id) }
                     } label: {
@@ -230,13 +254,14 @@ struct EventDetailView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .allowsHitTesting(false)
                 .accessibilityLabel("\(app.t("mapV")): \(app.placeLine(event))")
-                Button {
-                    // Directions open Apple Maps for the venue; closing Maps returns to this screen.
-                    let q = "\(event.venue), \(event.addr), \(app.cityName(event.city))".addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-                    if let url = URL(string: "http://maps.apple.com/?daddr=\(q)") { openURL(url) }
-                } label: { Label(app.t("route"), systemImage: "location.north.fill") }.buttonStyle(LZButtonStyle(kind: .secondary))
-            } else {
-                BannerView(kind: .info, symbol: "info.circle", text: app.t("noGeo", ["n": "1"]))
+            }
+            // Without coordinates there is no pin, but Apple Maps can still look up the address.
+            if let url = Directions.url(event, city: app.cityName(event.city)) {
+                Button { openURL(url) } label: { Label(app.t("route"), systemImage: "location.north.fill") }
+                    .buttonStyle(LZButtonStyle(kind: .secondary))
+                    .accessibilityIdentifier("detail.route")
+            } else if venueCoordinate == nil {
+                Text(app.placeLine(event)).font(LZFont.body(16, 600)).foregroundStyle(p.ink)
             }
         }
     }
@@ -245,8 +270,8 @@ struct EventDetailView: View {
         block(app.t("dAbout")) {
             if app.lang != "lv" { Pill(text: "\(app.t("origLang")) · LV", kind: .line) }
             Text(event.desc).font(LZFont.body(16)).foregroundStyle(p.ink).lineLimit(expanded ? nil : 3)
-            Button(app.t(expanded ? "readLess" : "readMore")) { withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() } }
-                .buttonStyle(LZButtonStyle(kind: .link, fullWidth: false))
+            if event.desc.count > 120 { Button(app.t(expanded ? "readLess" : "readMore")) { withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() } }
+                .buttonStyle(LZButtonStyle(kind: .link, fullWidth: false)) }
         }
     }
 
@@ -259,7 +284,7 @@ struct EventDetailView: View {
                     Image(systemName: "ticket").foregroundStyle(p.ink)
                 }
                 Text(app.t("ticketNote")).font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
-                Button { openExternal(event.ticketURL) } label: {
+                Button { openExternal(app.planSession(event).ticketURL ?? event.ticketURL) } label: {
                     Label(app.t(event.price.type == .free ? "official" : "checkTickets"), systemImage: "arrow.up.right.square")
                 }
                 .buttonStyle(LZButtonStyle(kind: .secondary))
@@ -276,7 +301,7 @@ struct EventDetailView: View {
                     Image(systemName: "globe").foregroundStyle(p.ink)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(sourceLine).font(LZFont.body(16, 700)).foregroundStyle(p.ink)
-                        Text(event.verifiedDaysAgo.map { app.t("verified", ["d": app.shortDate(DateKit.day(-$0))]) } ?? app.t("notVerified"))
+                        Text(app.verifiedDay(event).map { app.t("verified", ["d": app.shortDate($0)]) } ?? app.t("notVerified"))
                             .font(LZFont.body(14, 400, .footnote)).foregroundStyle(p.ink2)
                     }
                     Spacer(minLength: 0)
@@ -334,7 +359,7 @@ struct EventDetailView: View {
         if plan?.status == .interested && event.status != .cancelled {
             Button(app.t("going")) { goTapped() }
         }
-        if plan?.status == .going && event.sessions.count > 1 {
+        if plan?.status == .going && app.openSessions(event).count > 1 {
             Button(app.t("changeSession")) { sheet = .sessions }
         }
         if plan?.status == .going {
@@ -348,10 +373,10 @@ struct EventDetailView: View {
 
     @ViewBuilder private func sheetView(_ which: DetailSheet) -> some View {
         switch which {
-        case .sessions: SessionSheet(event: event).presentationDetents([.medium])
+        case .sessions: SessionSheet(event: event).presentationDetents([.medium, .large])
         case .report: ReportSheet().presentationDetents([.medium, .large])
         case .share: ShareTicketSheet(event: event).presentationDetents([.large])
-        case .calendar: CalendarExportSheet(event: event).presentationDetents([.medium])
+        case .calendar: CalendarExportSheet(event: event).presentationDetents([.medium, .large])
         case .external: ExternalLinkSheet().presentationDetents([.medium])
         }
     }
@@ -368,8 +393,12 @@ struct SheetScaffold<Content: View, Footer: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(title).font(LZFont.display(20, 700, .title3)).foregroundStyle(p.ink)
-            content()
-            Spacer(minLength: 0)
+            // Long session lists and large text scroll; the buttons below stay in reach.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) { content() }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: 8) { footer() }
         }
         .padding(LZ.margin)
@@ -390,7 +419,7 @@ struct SessionSheet: View {
         SheetScaffold(title: app.t("pickSession")) {
             Text(app.t("pickSessionP")).font(LZFont.body(16)).foregroundStyle(p.ink2)
             VStack(spacing: 0) {
-                ForEach(event.sessions) { x in
+                ForEach(app.openSessions(event)) { x in
                     Button {
                         dismiss()
                         app.setGoing(event, session: x.id)
@@ -474,11 +503,11 @@ struct CalendarExportSheet: View {
     @Environment(\.palette) private var p
     @Environment(\.dismiss) private var dismiss
     let event: Event
+    @State private var editing = false
 
     var body: some View {
         let s = app.planSession(event)
         let known = app.timeLine(s) != nil
-        // Production: EventKit. An unknown start time must never be exported as an all-day event.
         SheetScaffold(title: app.t("calPrevH")) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(event.title).font(LZFont.display(15, 600, .headline)).foregroundStyle(p.ink)
@@ -491,12 +520,114 @@ struct CalendarExportSheet: View {
             if !known { BannerView(kind: .warn, symbol: "exclamationmark.triangle", text: app.t("calNoTime")) }
         } footer: {
             Button(app.t(known ? "addCal" : "calAsReminder")) {
-                dismiss()
-                app.showToast(app.t("calAdded"), symbol: "calendar")
+                editing = true
             }
             .buttonStyle(LZButtonStyle())
+            .accessibilityIdentifier("calendar.add")
+            // The system's own editor: the user checks the entry and saves it, no calendar access needed.
+            .sheet(isPresented: $editing) {
+                CalendarEditor(entry: CalendarEntry(event: event, session: s, place: app.placeLine(event), unknownTime: app.t("timeUnknown"))) { saved in
+                    editing = false
+                    guard saved else { return }
+                    dismiss()
+                    app.showToast(app.t("calAdded"), symbol: "calendar")
+                }
+                .ignoresSafeArea()
+            }
             if !known { Button(app.t("calWait")) { dismiss() }.buttonStyle(LZButtonStyle(kind: .secondary)) }
         }
+    }
+}
+
+/// What goes into the calendar. An unknown start time never becomes an all-day event: it is a
+/// 15-minute reminder at 09:00 that says so in its title.
+struct CalendarEntry {
+    let title: String
+    let start: Date
+    let end: Date
+    let location: String
+    let url: URL?
+
+    init(event: Event, session s: EventSession, place: String, unknownTime: String) {
+        let day = max(s.date, s.until == nil ? s.date : DateKit.today)
+        func at(_ clock: String, _ day: Date) -> Date {
+            let m = DateKit.minutes(clock)
+            return DateKit.calendar.date(bySettingHour: m / 60, minute: m % 60, second: 0, of: day) ?? day
+        }
+        if s.precision == .exact, let from = s.start {
+            title = event.title
+            start = at(from, day)
+            if let to = s.end {
+                var finish = at(to, day)
+                if finish <= start { finish = DateKit.calendar.date(byAdding: .day, value: 1, to: finish) ?? finish }
+                end = finish
+            } else {
+                end = start.addingTimeInterval(2 * 3600)
+            }
+        } else {
+            title = "\(event.title) (\(unknownTime.lowercased()))"
+            start = at("09:00", day)
+            end = start.addingTimeInterval(15 * 60)
+        }
+        location = event.addr.isEmpty ? place : (event.addr.contains(event.venue) ? event.addr : "\(event.venue), \(event.addr)")
+        url = event.sourceURL ?? event.ticketURL
+    }
+}
+
+struct CalendarEditor: UIViewControllerRepresentable {
+    let entry: CalendarEntry
+    let onEnd: (Bool) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onEnd) }
+
+    func makeUIViewController(context: Context) -> EKEventEditViewController {
+        let store = EKEventStore()
+        let e = EKEvent(eventStore: store)
+        e.title = entry.title
+        e.startDate = entry.start
+        e.endDate = entry.end
+        e.timeZone = DateKit.calendar.timeZone
+        e.isAllDay = false
+        e.location = entry.location
+        e.url = entry.url
+        let vc = EKEventEditViewController()
+        vc.eventStore = store
+        vc.event = e
+        vc.editViewDelegate = context.coordinator
+        return vc
+    }
+
+    func updateUIViewController(_ vc: EKEventEditViewController, context: Context) {}
+
+    final class Coordinator: NSObject, EKEventEditViewDelegate {
+        let onEnd: (Bool) -> Void
+        init(_ onEnd: @escaping (Bool) -> Void) { self.onEnd = onEnd }
+        func eventEditViewController(_ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction) {
+            onEnd(action == .saved)
+        }
+    }
+}
+
+/// Apple Maps directions: the exact coordinates when the source has them, otherwise its address.
+enum Directions {
+    static func url(_ e: Event, city: String) -> URL? {
+        var target: String
+        if let lat = e.lat, let lon = e.lon {
+            target = "\(lat),\(lon)"
+        } else {
+            // A street number is enough for Maps; a bare street or park needs the venue's name too.
+            let hasNumber = e.addr.rangeOfCharacter(from: .decimalDigits) != nil
+            var parts = hasNumber || e.addr.contains(e.venue) ? [e.addr] : [e.venue, e.addr]
+            if !city.isEmpty && !parts.joined().localizedCaseInsensitiveContains(city) { parts.append(city) }
+            target = parts.filter { !$0.isEmpty }.joined(separator: ", ")
+            guard !target.isEmpty, target != city else { return nil }
+            if !target.contains("Latvija") { target += ", Latvija" }
+        }
+        var c = URLComponents(string: "https://maps.apple.com/")
+        // URLComponents leaves "+" alone and Maps reads it as a space; "&" and "#" are escaped for us.
+        c?.queryItems = [URLQueryItem(name: "daddr", value: target)]
+        c?.percentEncodedQuery = c?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        return c?.url
     }
 }
 
@@ -569,12 +700,15 @@ struct ShareTicketSheet: View {
                 .buttonStyle(LZButtonStyle())
             }
             Button(app.t("copyLink")) {
-                UIPasteboard.general.string = "https://laizam.example/e/\(event.id)"
+                // There is no LAIŽAM! web page yet: share the event's own page.
+                UIPasteboard.general.string = (event.sourceURL ?? event.ticketURL)?.absoluteString ?? "https://laizam.example/e/\(event.id)"
                 app.showToast(app.t("linkCopied"))
             }
             .buttonStyle(LZButtonStyle(kind: .secondary))
         }
-        .onAppear {
+        .task {
+            // The renderer draws once and does not wait for downloads: have the poster in memory first.
+            if let url = event.imageURL { _ = await PosterCache.shared.load(url) }
             // 360×640 pt at 3× = 1080×1920 px.
             let renderer = ImageRenderer(content: ticket.frame(width: 360, height: 640))
             renderer.scale = 3

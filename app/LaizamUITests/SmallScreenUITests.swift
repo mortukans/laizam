@@ -22,4 +22,18 @@ final class SmallScreenUITests: XCTestCase {
         if open.waitForExistence(timeout: 6) { open.tap(); Thread.sleep(forTimeInterval: 1.5) }
         Shot.save(w, "J01b_375_wallet_fanned")
     }
+
+    func testSmall_EmptyAndOnboarding() {
+        for (name, args) in [("J01c_375_offline", ["-net", "off"]), ("J01d_375_onboarding", ["-onboarded", "NO"]),
+                             ("J01e_375_detail", ["-open", "e15"]), ("J01f_375_explore", ["-tab", "explore"]),
+                             ("J01g_375_offline_AX3", ["-net", "off", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uitest", "-lang", "lv", "-scheme", "light"] + args
+            app.launch()
+            Thread.sleep(forTimeInterval: 3)
+            Shot.save(app, name)
+            if name == "J01c_375_offline" { XCTAssertTrue(app.buttons["Skatīt Mani plāni"].isHittable) }
+            app.terminate()
+        }
+    }
 }

@@ -310,7 +310,8 @@ struct TicketStub: View {
     let event: Event
 
     var body: some View {
-        let s = app.planSession(event)
+        let s = app.shownSession(event, app.filters)
+        let open = app.openSessions(event).count
         VStack(alignment: .leading, spacing: 8) {
             Text(event.title).font(LZFont.display(20, 700, .title3)).foregroundStyle(p.ink).lineLimit(2)
             MetaLine(symbol: "calendar", text: app.dateLine(s), trailing: app.timeLine(s) ?? app.t("timeUnknown"), trailingMuted: app.timeLine(s) == nil)
@@ -318,7 +319,7 @@ struct TicketStub: View {
             HStack(spacing: 8) {
                 PricePill(event: event)
                 if let c = event.cats.first { Pill(text: app.cat(c), kind: .line) }
-                if event.sessions.count > 1 { Pill(text: app.t("sessions", ["n": "\(event.sessions.count)"]), kind: .line) }
+                if open > 1 { Pill(text: app.sessionsText(open), kind: .line) }
             }
         }
         .padding(.horizontal, 20)
@@ -460,10 +461,12 @@ struct EventRow: View {
     let event: Event
     var ns: Namespace.ID
     var planMode = false
+    /// The filters of the list this row is in: decides which performance's date it shows.
+    var filters = Filters()
     var onMenu: (() -> Void)? = nil
 
     var body: some View {
-        let s = app.planSession(event)
+        let s = app.shownSession(event, filters)
         HStack(spacing: 12) {
             Button {
                 app.open(.event(event.id))
@@ -515,6 +518,15 @@ struct EmptyStateView<Art: View, Actions: View>: View {
     @ViewBuilder var actions: () -> Actions
 
     var body: some View {
+        // Small phones and large text: scroll instead of cutting the buttons off.
+        ViewThatFits(in: .vertical) {
+            column
+            ScrollView { column }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var column: some View {
         VStack(spacing: 16) {
             Spacer(minLength: 12)
             art()
@@ -524,7 +536,7 @@ struct EmptyStateView<Art: View, Actions: View>: View {
             Spacer(minLength: 12)
         }
         .padding(.horizontal, LZ.margin)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
     }
 }
 

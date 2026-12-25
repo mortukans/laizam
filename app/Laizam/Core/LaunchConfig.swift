@@ -15,6 +15,8 @@ import SwiftUI
 ///     -reduceMotion YES       behave as if Reduce Motion is on
 ///     -front e01              put that event on top of the deck
 ///     -data feed              use the live scraped feed instead of the DEMO set
+///     -now 2026-12-31T21:30   the app's clock (Riga time)
+///     -net off|stale|loading  no feed and no network | saved feed without network | first load
 ///     -route submit           open Pievienot pasākumu; -submitStep N starts it at step N
 enum LaunchConfig {
     static let args = ProcessInfo.processInfo.arguments
@@ -27,6 +29,14 @@ enum LaunchConfig {
     static func value(_ key: String) -> String? {
         guard isUITest, let i = args.firstIndex(of: "-" + key), i + 1 < args.count else { return nil }
         return args[i + 1]
+    }
+
+    static let clock: Date? = value("now").flatMap { s in
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "Europe/Riga")
+        f.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return f.date(from: s)
     }
 
     static var reduceMotion: Bool { value("reduceMotion") == "YES" }
@@ -64,6 +74,12 @@ enum LaunchConfig {
         if value("quick") == "today" { app.filters.when = .today }
         if let f = value("front"), app.event(f) != nil { app.front = f }
         if let id = value("open"), app.event(id) != nil { app.open(.event(id)) }
+        switch value("net") {
+        case "off": app.events = []; app.feedState = .failed; app.offline = true
+        case "stale": app.offline = true
+        case "loading": app.events = []; app.feedState = .loading
+        default: break
+        }
         if value("route") == "submit" { app.open(.submit) }
     }
 }

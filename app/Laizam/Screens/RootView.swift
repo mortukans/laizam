@@ -65,10 +65,10 @@ struct MainTabs: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                DiscoverTab().opacity(app.tab == .discover ? 1 : 0).allowsHitTesting(app.tab == .discover)
-                ExploreTab().opacity(app.tab == .explore ? 1 : 0).allowsHitTesting(app.tab == .explore)
-                PlansTab().opacity(app.tab == .plans ? 1 : 0).allowsHitTesting(app.tab == .plans)
-                ProfileTab().opacity(app.tab == .profile ? 1 : 0).allowsHitTesting(app.tab == .profile)
+                DiscoverTab().opacity(app.tab == .discover ? 1 : 0).allowsHitTesting(app.tab == .discover).accessibilityHidden(app.tab != .discover)
+                ExploreTab().opacity(app.tab == .explore ? 1 : 0).allowsHitTesting(app.tab == .explore).accessibilityHidden(app.tab != .explore)
+                PlansTab().opacity(app.tab == .plans ? 1 : 0).allowsHitTesting(app.tab == .plans).accessibilityHidden(app.tab != .plans)
+                ProfileTab().opacity(app.tab == .profile ? 1 : 0).allowsHitTesting(app.tab == .profile).accessibilityHidden(app.tab != .profile)
             }
             .animation(.easeOut(duration: 0.18), value: app.tab)
         }
