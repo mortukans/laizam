@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T07:27:26.376Z",
+  "generated_at": "2026-12-25T10:23:27.624Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,7 +8,7 @@
       "raw": 141,
       "kept": 141,
       "rejected": 0,
-      "ms": 1117,
+      "ms": 1277,
       "reject_samples": []
     },
     {
@@ -18,7 +18,7 @@
       "raw": 169,
       "kept": 169,
       "rejected": 0,
-      "ms": 22833,
+      "ms": 34669,
       "reject_samples": []
     },
     {
@@ -28,17 +28,17 @@
       "raw": 126,
       "kept": 126,
       "rejected": 0,
-      "ms": 189421,
+      "ms": 190592,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 209,
-      "kept": 209,
+      "raw": 212,
+      "kept": 212,
       "rejected": 0,
-      "ms": 3513,
+      "ms": 4681,
       "reject_samples": []
     },
     {
@@ -48,13 +48,13 @@
       "raw": 18,
       "kept": 18,
       "rejected": 0,
-      "ms": 4032,
+      "ms": 4738,
       "reject_samples": []
     }
   ],
-  "total": 640,
+  "total": 643,
   "by_city": {
-    "jurmala": 209,
+    "jurmala": 212,
     "jelgava": 150,
     "riga": 242,
     "cesis": 20,
@@ -69,7 +69,7 @@
     "workshop": 46,
     "market": 1,
     "festival": 27,
-    "music": 103,
+    "music": 106,
     "cinema": 11,
     "family": 53,
     "nature": 50,
