@@ -29,6 +29,14 @@ export function cardDates(text, first, today) {
   return { start: `${first}T${a}`, end: b ? `${b > a ? first : nextDay(first)}T${b}` : null };
 }
 
+/** A festival listed as "28 Nov – 10 Jan" and again day by day with times: the days say more. */
+export function withoutUmbrella(items) {
+  const key = (e) => `${e.title}|${e.venue}`;
+  const isRange = (e) => !!e.end && e.end.slice(0, 10) > e.start.slice(0, 10) && !/T0\d:/.test(e.end);
+  const daily = new Set(items.filter((e) => !isRange(e)).map(key));
+  return items.filter((e) => !isRange(e) || !daily.has(key(e)));
+}
+
 export default {
   id: 'visitjurmala',
   name: 'Visit Jūrmala',
@@ -69,6 +77,6 @@ export default {
         url: href === url ? `${url}#${a.attr('id')}` : href,
       });
     });
-    return out;
+    return withoutUmbrella(out);
   },
 };

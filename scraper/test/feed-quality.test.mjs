@@ -7,7 +7,7 @@ import { jelgavaPrices, realImage } from '../src/sources/jelgava.mjs';
 import { localClock } from '../src/sources/zeit.mjs';
 import { rowPlace } from '../src/sources/dailesteatris.mjs';
 import { pageFacts } from '../src/sources/ticketshop.mjs';
-import { cardDates } from '../src/sources/visitjurmala.mjs';
+import { cardDates, withoutUmbrella } from '../src/sources/visitjurmala.mjs';
 
 const SRC = { id: 'test', name: 'Test' };
 const NOW = new Date('2026-12-25T10:00:00Z');
@@ -115,4 +115,12 @@ test('the title and the site decide the category, not a word in the description'
   assert.equal(adult.kids, false);
   assert.deepEqual(adult.cats, ['theatre']);
   assert.equal(make({ title: 'Cirka izrāde visai ģimenei', start: '2027-01-24T19:00' }).kids, true);
+});
+
+test('Visit Jūrmala: a festival listed as a range and day by day keeps the days', () => {
+  const day = { title: 'Gaismas festivāls', venue: 'Jūrmala', start: '2026-12-26T15:00', end: '2026-12-26T21:00' };
+  const range = { title: 'Gaismas festivāls', venue: 'Jūrmala', start: '2026-11-28', end: '2027-01-10' };
+  const party = { title: 'Balle', venue: 'Jūrmala', start: '2026-12-31T22:00', end: '2027-01-01T03:00' };
+  const show = { title: 'Izstāde', venue: 'Muzejs', start: '2026-11-06', end: '2027-01-18' };
+  assert.deepEqual(withoutUmbrella([range, day, party, show]), [day, party, show]);
 });
