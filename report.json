@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T10:23:27.624Z",
+  "generated_at": "2026-12-26T09:50:20.435Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,7 +8,7 @@
       "raw": 141,
       "kept": 141,
       "rejected": 0,
-      "ms": 1277,
+      "ms": 1169,
       "reject_samples": []
     },
     {
@@ -18,27 +18,27 @@
       "raw": 169,
       "kept": 169,
       "rejected": 0,
-      "ms": 34669,
+      "ms": 27907,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 126,
-      "kept": 126,
+      "raw": 125,
+      "kept": 125,
       "rejected": 0,
-      "ms": 190592,
+      "ms": 187449,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 212,
-      "kept": 212,
+      "raw": 203,
+      "kept": 203,
       "rejected": 0,
-      "ms": 4681,
+      "ms": 3152,
       "reject_samples": []
     },
     {
@@ -48,15 +48,15 @@
       "raw": 18,
       "kept": 18,
       "rejected": 0,
-      "ms": 4738,
+      "ms": 4847,
       "reject_samples": []
     }
   ],
-  "total": 643,
+  "total": 633,
   "by_city": {
-    "jurmala": 212,
+    "jurmala": 203,
     "jelgava": 150,
-    "riga": 242,
+    "riga": 241,
     "cesis": 20,
     "liepaja": 7,
     "kuldiga": 1,
@@ -64,17 +64,17 @@
     "daugavpils": 1
   },
   "by_category": {
-    "art": 47,
-    "other": 38,
+    "art": 46,
+    "other": 37,
     "workshop": 46,
     "market": 1,
-    "festival": 27,
-    "music": 106,
-    "cinema": 11,
-    "family": 53,
-    "nature": 50,
-    "food": 62,
-    "theatre": 220,
+    "festival": 26,
+    "music": 102,
+    "nature": 49,
+    "food": 60,
+    "cinema": 10,
+    "theatre": 219,
+    "family": 52,
     "comedy": 15,
     "party": 18,
     "sport": 32,
