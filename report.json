@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:50:20.435Z",
+  "generated_at": "2026-12-27T10:10:25.889Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,7 +8,7 @@
       "raw": 141,
       "kept": 141,
       "rejected": 0,
-      "ms": 1169,
+      "ms": 1592,
       "reject_samples": []
     },
     {
@@ -18,66 +18,66 @@
       "raw": 169,
       "kept": 169,
       "rejected": 0,
-      "ms": 27907,
+      "ms": 28128,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 125,
-      "kept": 125,
+      "raw": 123,
+      "kept": 123,
       "rejected": 0,
-      "ms": 187449,
+      "ms": 186075,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 203,
-      "kept": 203,
+      "raw": 190,
+      "kept": 190,
       "rejected": 0,
-      "ms": 3152,
+      "ms": 3738,
       "reject_samples": []
     },
     {
       "id": "zeit",
       "name": "Zeit Cēsis",
       "ok": true,
-      "raw": 18,
-      "kept": 18,
+      "raw": 16,
+      "kept": 16,
       "rejected": 0,
-      "ms": 4847,
+      "ms": 4854,
       "reject_samples": []
     }
   ],
-  "total": 633,
+  "total": 616,
   "by_city": {
-    "jurmala": 203,
+    "jurmala": 190,
     "jelgava": 150,
-    "riga": 241,
-    "cesis": 20,
+    "riga": 239,
+    "cesis": 18,
     "liepaja": 7,
     "kuldiga": 1,
     "other": 10,
     "daugavpils": 1
   },
   "by_category": {
-    "art": 46,
-    "other": 37,
-    "workshop": 46,
+    "art": 45,
+    "other": 36,
+    "workshop": 45,
     "market": 1,
-    "festival": 26,
-    "music": 102,
-    "nature": 49,
-    "food": 60,
-    "cinema": 10,
-    "theatre": 219,
-    "family": 52,
-    "comedy": 15,
-    "party": 18,
+    "festival": 25,
+    "music": 96,
+    "theatre": 217,
+    "family": 51,
+    "nature": 46,
+    "food": 58,
+    "comedy": 14,
+    "cinema": 9,
     "sport": 32,
+    "party": 17,
     "biz": 1
   }
 }
