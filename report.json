@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:18:17.490Z",
+  "generated_at": "2026-12-29T10:51:36.385Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,37 +8,37 @@
       "raw": 139,
       "kept": 139,
       "rejected": 0,
-      "ms": 1505,
+      "ms": 1389,
       "reject_samples": []
     },
     {
       "id": "jelgava",
       "name": "Jelgavas pilsēta",
       "ok": true,
-      "raw": 164,
-      "kept": 164,
+      "raw": 159,
+      "kept": 159,
       "rejected": 0,
-      "ms": 36454,
+      "ms": 27934,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 118,
-      "kept": 118,
+      "raw": 116,
+      "kept": 116,
       "rejected": 0,
-      "ms": 178105,
+      "ms": 175417,
       "reject_samples": []
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
       "ok": true,
-      "raw": 186,
-      "kept": 186,
+      "raw": 183,
+      "kept": 183,
       "rejected": 0,
-      "ms": 4281,
+      "ms": 3282,
       "reject_samples": []
     },
     {
@@ -48,15 +48,15 @@
       "raw": 15,
       "kept": 15,
       "rejected": 0,
-      "ms": 4555,
+      "ms": 4279,
       "reject_samples": []
     }
   ],
-  "total": 599,
+  "total": 590,
   "by_city": {
-    "jurmala": 186,
-    "jelgava": 145,
-    "riga": 232,
+    "jurmala": 183,
+    "jelgava": 141,
+    "riga": 230,
     "cesis": 17,
     "liepaja": 7,
     "kuldiga": 1,
@@ -65,17 +65,17 @@
   },
   "by_category": {
     "art": 45,
-    "other": 34,
-    "workshop": 45,
+    "other": 32,
+    "workshop": 43,
     "market": 1,
-    "festival": 23,
-    "music": 89,
-    "family": 48,
-    "nature": 44,
+    "festival": 21,
+    "music": 86,
     "theatre": 211,
+    "family": 47,
     "cinema": 9,
+    "nature": 42,
     "sport": 32,
-    "party": 17,
+    "party": 18,
     "food": 57,
     "comedy": 13,
     "biz": 1
