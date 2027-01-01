@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-12-31T10:44:45.698Z",
- "count": 586,
+ "generated_at": "2027-01-01T10:57:29.396Z",
+ "count": 565,
  "events": [
   {
    "id": "58852d9ce197af3f",
@@ -223,7 +223,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/krajuma-izstade-viesus-gaidot/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -538,7 +538,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/tekstilmakslinieces-marites-leimanes-darbu-izstade-par-to-kas-reiz-bija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -632,7 +632,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108468",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -677,7 +677,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/laimas-eglites-izstade-laika-metamorfozes/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -722,7 +722,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/maijas-muiznieces-personalizstade-desmit-tukstosi-soli/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -818,51 +818,6 @@
    "also": []
   },
   {
-   "id": "63f9f2673cfde061",
-   "title": "Ziemassvētku noskaņu maršruts “Lampiņu dancis Jelgavā”",
-   "short": null,
-   "description": null,
-   "cats": [
-    "other"
-   ],
-   "city": "jelgava",
-   "venue": "Jelgava",
-   "address": "Jelgava",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-11-29",
-     "until": "2026-12-31",
-     "start": null,
-     "end": null,
-     "precision": "date_only"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": "Jelgavas reģionālais tūrisma centrs",
-   "url": "https://www.jelgava.lv/pasakumi/ziemassvetku-noskanu-marsruts-lampinu-dancis-jelgava/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.jelgava.lv/wp-content/uploads/2025/10/Lampinu-dancis-492x327.jpg",
-    "credit": "Jelgavas pilsēta",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "jelgava",
-    "name": "Jelgavas pilsēta",
-    "url": "https://www.jelgava.lv/pasakumi/ziemassvetku-noskanu-marsruts-lampinu-dancis-jelgava/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
    "id": "5f1144a0167ed18a",
    "title": "Fotostudijas “Rīga” lielformāta foto izstāde “Rīgas elpa”",
    "short": null,
@@ -898,7 +853,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fotostudijas-riga-lielformata-foto-izstade-rigas-elpa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -989,7 +944,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/izstade-kad-svetki-rotajas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -1034,7 +989,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/egila-rozenberga-personalizstade-laika-zimes/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -1130,52 +1085,6 @@
    "also": []
   },
   {
-   "id": "f893200fb2b6abaa",
-   "title": "Ziemassvētku koncertu cikls “Ziemassvētku festivāls”",
-   "short": null,
-   "description": null,
-   "cats": [
-    "music",
-    "festival"
-   ],
-   "city": "jurmala",
-   "venue": "Dzintaru koncertzāle",
-   "address": "Turaidas iera 1",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-19",
-     "until": "2026-12-31",
-     "start": null,
-     "end": null,
-     "precision": "date_only"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-koncertu-cikls-ziemassvetku-festivals/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/eac4e85b98c4c862538b5da1f1b04615/000/000/097/s3_9752.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-koncertu-cikls-ziemassvetku-festivals/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
    "id": "c1c3e2d642e530fb",
    "title": "Svētku gaismiņu ceļš | Kūrortviesnīca “Baltic Beach Hotel & SPA”",
    "short": null,
@@ -1256,7 +1165,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/senradio-izstade/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -1301,875 +1210,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ziemassvetku-pastaiga-ruku-ciema/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "059250446b151456",
-   "title": "Jaunā gada sagaidīšana",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jelgava",
-   "venue": "Hercoga Jēkaba laukums",
-   "address": "Hercoga Jēkaba laukums, Jelgava",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": null,
-     "end": null,
-     "precision": "date_only"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": "Kultūra",
-   "url": "https://www.jelgava.lv/pasakumi/jauna-gada-sagaidisana-2/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.jelgava.lv/wp-content/uploads/2023/04/ugunosana_0.jpg",
-    "credit": "Jelgavas pilsēta",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "jelgava",
-    "name": "Jelgavas pilsēta",
-    "url": "https://www.jelgava.lv/pasakumi/jauna-gada-sagaidisana-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "76378ed11090428e",
-   "title": "Mākslas un animācijas filmu programma | Star Cinema Jūrmala",
-   "short": null,
-   "description": null,
-   "cats": [
-    "cinema",
-    "art"
-   ],
-   "city": "jurmala",
-   "venue": "Kinoteātris \"Star Cinema Jūrmala\"",
-   "address": "Jomas iela 37",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "11:50",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/makslas-un-animacijas-filmu-programma-star-cinema-jurmala-10765/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/7533795c100cb288c9d3a33af9b5a8f2/000/000/107/s3_10765.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/makslas-un-animacijas-filmu-programma-star-cinema-jurmala-10765/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "082c32bd0cf0f5d3",
-   "title": "Ziemassvētku festivāls. Mocarts un tango Vecgada vakarā | Dzintaru koncertzāle",
-   "short": null,
-   "description": null,
-   "cats": [
-    "music",
-    "festival"
-   ],
-   "city": "jurmala",
-   "venue": "Dzintaru koncertzāle",
-   "address": "Turaidas iela 1",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "14:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-festivals-mocarts-un-tango-vecgada-vakara-dzintaru-koncertzale/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/eac4e85b98c4c862538b5da1f1b04615/000/000/105/s3_10552.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-festivals-mocarts-un-tango-vecgada-vakara-dzintaru-koncertzale/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "067c626c78144e0c",
-   "title": "Jūrmalas Gaismas festivāls",
-   "short": null,
-   "description": null,
-   "cats": [
-    "festival"
-   ],
-   "city": "jurmala",
-   "venue": "Jūrmala",
-   "address": "Jūrmala",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "14:00",
-     "end": "01:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jurmalas-gaismas-festivals-10674/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/f90887a7f8ef51c2ae9294eb0486270b/000/000/106/s3_10674.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jurmalas-gaismas-festivals-10674/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "f77364d51be86c9a",
-   "title": "Bezmaksas ekskursija pa Jūrmalas centru",
-   "short": null,
-   "description": null,
-   "cats": [
-    "nature"
-   ],
-   "city": "jurmala",
-   "venue": "Jūrmalas Tūrisma informācijas centrs",
-   "address": "Lienes iela 5",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "15:00",
-     "end": "16:30",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "free",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/#show-event-2026-12-31-10634",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/84fdf34a8201f0fe8ba741970cd17dfa/000/000/106/s3_10634.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/#show-event-2026-12-31-10634",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "daf922720a0283cb",
-   "title": "Jaungada svinības \"One More New Year Party\" | Baltic Beach Hotel & SPA",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Baltic Beach Hotel & SPA",
-   "address": "Jūras iela 23/25",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "17:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-one-more-new-year-party-baltic-beach-hotel-spa/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/8305d9e023affdfca2d9f2cd5d251a7a/000/000/106/s3_10612.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-one-more-new-year-party-baltic-beach-hotel-spa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "c85d4c7cc76c8d99",
-   "title": "Ziemassvētku festivāls. Mocarts un tango Vecgada vakarā | Dzintaru koncertzāle",
-   "short": null,
-   "description": null,
-   "cats": [
-    "music",
-    "festival"
-   ],
-   "city": "jurmala",
-   "venue": "Dzintaru koncertzāle",
-   "address": "Turaidas iela 1",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "18:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-festivals-mocarts-un-tango-vecgada-vakara-dzintaru-koncertzale-10553/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/1ca745119af04a7220e64d79e3d83b84/000/000/105/s3_10553.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/ziemassvetku-festivals-mocarts-un-tango-vecgada-vakara-dzintaru-koncertzale-10553/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "7208d2d64d07f9b9",
-   "title": "Svinam Jauno 2027. gadu kopā | Jūrmala SPA Hotel",
-   "short": null,
-   "description": null,
-   "cats": [
-    "other"
-   ],
-   "city": "jurmala",
-   "venue": "Jūrmala SPA Hotel",
-   "address": "Jomas iela 47/49",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "19:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/svinam-jauno-2027-gadu-kopa-jurmala-spa-hotel/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/c9f3e38803ce8a5a441521e775bd6559/000/000/106/s3_10605.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/svinam-jauno-2027-gadu-kopa-jurmala-spa-hotel/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "ddc2551c58c9553b",
-   "title": "Jaungada svinības \"ONE NIGHT AROUND THE WORLD\" | Baltic Beach Hotel & SPA",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Baltic Beach Hotel & SPA",
-   "address": "Jūras iela 23/25",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "19:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-one-night-around-the-world-baltic-beach-hotel-spa/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/661eeedc7eb946eab4869da28f1afa85/000/000/106/s3_10682.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-one-night-around-the-world-baltic-beach-hotel-spa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "853f55352ac2d7ea",
-   "title": "Jaunā 2027. gada sagaidīšanas pasākums “White disco 2027” | Kūrortviesnīca “Lielupe By Semarah Hotels”",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Lielupe by Semarah Hotels",
-   "address": "Bulduru prospekts 64/68",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "20:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-2027-gada-sagaidisanas-pasakums-white-disco-2027-kurortviesnica-lielupe-by-semarah-hotels/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/328c71340b911f8b7f13772c163c9978/000/000/105/s3_10527.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-2027-gada-sagaidisanas-pasakums-white-disco-2027-kurortviesnica-lielupe-by-semarah-hotels/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "b6d7761787cc00d9",
-   "title": "Jaungada svinības \"Disco Glamour\" | Baltic Beach Hotel & SPA",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Baltic Beach Hotel & SPA",
-   "address": "Jūras iela 23/25",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "20:00",
-     "end": "04:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-disco-glamour-baltic-beach-hotel-spa/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/f9313327165cf66d7365b869d499d268/000/000/106/s3_10609.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-disco-glamour-baltic-beach-hotel-spa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "99818b53a1621fd8",
-   "title": "Jaungada svinības \"CIAO, 2027!\" | Baltic Beach Hotel & SPA",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Baltic Beach Hotel & SPA",
-   "address": "Jūras iela 23/25",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "20:00",
-     "end": "01:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-ciao-2027-baltic-beach-hotel-spa/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/39f78c733d839f466c099f8062c02817/000/000/106/s3_10610.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-svinibas-ciao-2027-baltic-beach-hotel-spa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "b43fc0f202ccfdf7",
-   "title": "Jaungada ballīte | Kafejnīca \"Alba\"",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Kafejnīca \"Alba\"",
-   "address": "Dārzu iela 9",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "20:00",
-     "end": "03:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-ballite-kafejnica-alba/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/8c403f6102480a722bc8edc7f0d15aeb/000/000/106/s3_10635.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jaungada-ballite-kafejnica-alba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "bbffd21652eec27c",
-   "title": "Jaunā gada sagaidīšana restorānā “Zelta Teļš”",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Zelta teļš",
-   "address": "Jomas iela 55",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "20:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-gada-sagaidisana-restorana-zelta-tels-10744/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/eda14052fc0cbb910b83211e6edf7924/000/000/107/s3_10744.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-gada-sagaidisana-restorana-zelta-tels-10744/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "dce748fd18e57e3d",
-   "title": "VERNITE MOI NOVIY GOD",
-   "short": "“VERNITE MOI NOVIY GOD” labāko 2000.–2027. gada hitu ritmos!Projekts “Atdodiet manu…” aicina sagaidīt 2027. gadu Rīgas vērienīgākajā ballītē",
-   "description": "“VERNITE MOI NOVIY GOD” labāko 2000.–2027. gada hitu ritmos!Projekts “Atdodiet manu…” aicina sagaidīt 2027. gadu Rīgas vērienīgākajā ballītē – 31. decembrī koncertzālē Ready Concert Hall (bijušajās naktskluba La Rocca telpās).Pēdējo 26 gadu labākā mūzika, krievu un starptautiskie hiti, DJ Rodion Gordin un ballīte līdz pat rītam.Pasākuma sākums plkst. 22.00.Rodions Gordins – vārds, ko zina ikviens, kurš kaut reizi Latvijā ieslēdzis radio. Viens no populārākajiem radio dīdžejiem valstī, kura balss...",
-   "cats": [
-    "music",
-    "party"
-   ],
-   "city": "riga",
-   "venue": "READY koncertzāle",
-   "address": "Brīvības iela 96A, Rīga",
-   "geo": {
-    "lat": 56.96036081188421,
-    "lon": 24.13240605170018
-   },
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "22:00",
-     "end": "06:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "range",
-    "min": 25,
-    "max": 400
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": "READY EVENTS, SIA",
-   "url": "https://ticketshop.lv/lv/events/108466",
-   "ticketUrl": "https://ticketshop.lv/lv/events/108466/tickets?type=standticket",
-   "image": {
-    "url": "https://cdn.ticketshop.lv/event/108466/1ec2881daeac4a892d3830bd1bb46b9b/403x570.webp",
-    "credit": "Ticketshop",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "ticketshop",
-    "name": "Ticketshop",
-    "url": "https://ticketshop.lv/lv/events/108466",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "f6ec72659c618276",
-   "title": "Jaungada Balle",
-   "short": "31. decembrī - Jaungada balle mafijas stilā Fontaine Palace!Sagaidīšanas dzēriens - no mums!...",
-   "description": "31. decembrī - Jaungada balle mafijas stilā Fontaine Palace!Sagaidīšanas dzēriens - no mums!...",
-   "cats": [
-    "party"
-   ],
-   "city": "liepaja",
-   "venue": "Fontaine Palace",
-   "address": "Dzirnavu iela 4, Liepāja",
-   "geo": {
-    "lat": 56.5125439,
-    "lon": 21.010254300000042
-   },
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "22:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "fixed",
-    "min": 5,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": "Fontaine Entertainment SL",
-   "url": "https://ticketshop.lv/lv/events/108480",
-   "ticketUrl": "https://ticketshop.lv/lv/events/108480/tickets?type=standticket",
-   "image": {
-    "url": "https://cdn.ticketshop.lv/event/108480/b64img_6aff7e31bdae5/403x570.webp",
-    "credit": "Ticketshop",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "ticketshop",
-    "name": "Ticketshop",
-    "url": "https://ticketshop.lv/lv/events/108480",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "de7e6ca6a025178c",
-   "title": "Fame after dark - Jaungada sagaidīšanas ballīte naktsklubā Cukurfabrik`",
-   "short": "Šajā Vecgada vakarā Cukurfabrik` pārtaps par vietu, kur satiekas glamūrs, spožums un svētku atmosfēra.DJ Aspirins parūpēsies par labāko muzi",
-   "description": "Šajā Vecgada vakarā Cukurfabrik` pārtaps par vietu, kur satiekas glamūrs, spožums un svētku atmosfēra.DJ Aspirins parūpēsies par labāko muzikālo noskaņu, lai 2027. gadu vari iesākt ar dejām līdz pat rītam.Sagatavo savu iespaidīgāko tērpu, jo šī būs nakts, kurā mirdzēt un būt uzmanības centrā.Pasākums tiks filmēts un fotografēts. Foto un video materiāli var tikt izmantoti pasākuma publicitātei.Ieeja no 18 gadu vecuma....",
-   "cats": [
-    "party"
-   ],
-   "city": "liepaja",
-   "venue": "Cukurfabrik' club",
-   "address": "Stendera iela 18/20, Liepāja, Latvia",
-   "geo": {
-    "lat": 56.50703430000001,
-    "lon": 21.0122699
-   },
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "22:00",
-     "end": null,
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "range",
-    "min": 5,
-    "max": 50
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": "SIA TIAMO GRUPA",
-   "url": "https://ticketshop.lv/lv/events/108544",
-   "ticketUrl": "https://ticketshop.lv/lv/events/108544/tickets?type=standticket",
-   "image": {
-    "url": "https://cdn.ticketshop.lv/event/108544/4a09fdbf2ccfb1eb441480f5e7486494/403x570.webp",
-    "credit": "Ticketshop",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "ticketshop",
-    "name": "Ticketshop",
-    "url": "https://ticketshop.lv/lv/events/108544",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "74a7d0877b1779b2",
-   "title": "Jaunā gada sagaidīšana Majoros",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Majoru stāvlaukums, Lienes iela 5, Majori",
-   "address": "Majoru stāvlaukums",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "22:00",
-     "end": "02:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-gada-sagaidisana-majoros/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/b8ea422af70f5add42023957c585cecd/000/000/107/s3_10777.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/jauna-gada-sagaidisana-majoros/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
-   },
-   "lang": "lv",
-   "also": []
-  },
-  {
-   "id": "86eabef6dce9ebc7",
-   "title": "Jaunā gada sagaidīšanas pasākums Kauguros",
-   "short": null,
-   "description": null,
-   "cats": [
-    "party"
-   ],
-   "city": "jurmala",
-   "venue": "Kauguru kultūras nams",
-   "address": "Raiņa iela 110",
-   "geo": null,
-   "sessions": [
-    {
-     "date": "2026-12-31",
-     "until": null,
-     "start": "23:00",
-     "end": "01:00",
-     "precision": "exact"
-    }
-   ],
-   "price": {
-    "type": "unknown",
-    "min": null,
-    "max": null
-   },
-   "status": "scheduled",
-   "kids": false,
-   "organizer": null,
-   "url": "https://www.visitjurmala.lv/lv/pasakumi/-jauna-gada-sagaidisanas-pasakums-kauguros/",
-   "ticketUrl": null,
-   "image": {
-    "url": "https://www.visitjurmala.lv//images/events/1ca745119af04a7220e64d79e3d83b84/000/000/097/s3_9753.jpg",
-    "credit": "Visit Jūrmala",
-    "usage_rights_verified": false
-   },
-   "source": {
-    "id": "visitjurmala",
-    "name": "Visit Jūrmala",
-    "url": "https://www.visitjurmala.lv/lv/pasakumi/-jauna-gada-sagaidisanas-pasakums-kauguros/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -2486,7 +1527,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/galda-tenisa-turnirs-berniem-un-jauniesiem-4-posms-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -2669,7 +1710,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108369",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -2850,7 +1891,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/ziemassvetku-koncerts-peksni-gaisma",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -2943,7 +1984,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108487",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3078,7 +2119,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-atklata-cempionata-telpu-futbola-ziema-2026-4-karta/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3262,7 +2303,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108297",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3353,7 +2394,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/ziemassvetku-koncerts-peksni-gaisma",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3492,7 +2533,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108304",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3533,7 +2574,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/edgara-bumeistera-gleznu-izstade-dzivigums-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3575,7 +2616,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/novadpetniecibas-izstade-novadnieki-dzejnieki-makslinieki-aktieri-rezisori-muziki-1-pasaules-kara-ena-ziemassvetku-kauju-110-gadadiena/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3661,7 +2702,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jolanta-briede-ziedesanas-filozofija-gleznu-kolekcija-par-dzives-ziedesanu/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3702,7 +2743,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ebru-makslas-izstade-ziemas-miers/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3743,7 +2784,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/senioru-klubina-raditprieks-tiksanas-21/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3784,7 +2825,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/krasu-stafete/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3829,7 +2870,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bernu-un-jauniesu-vingrosana-27/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3870,7 +2911,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/sarunu-vakars/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -3960,7 +3001,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-vesela-mugura-29/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4005,7 +3046,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4050,7 +3091,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mirdzosa-pilseta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4091,7 +3132,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/filmu-vakars-10/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4181,7 +3222,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4267,7 +3308,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/spelu-vakars-hitster/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4308,7 +3349,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/stastnieku-kopas-tiksanas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4349,7 +3390,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/vingrosana-ar-jaunieti-noru/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4439,7 +3480,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-kardio-speks-30/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4484,7 +3525,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4525,7 +3566,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/tamboresana-ar-rutu/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4616,7 +3657,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/ziemassvetku-koncerts-peksni-gaisma",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4661,7 +3702,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/a-alunana-jelgavas-teatra-izrade-f-nots-telefona-zvans-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4709,7 +3750,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108375",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -4803,7 +3844,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108521",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5074,7 +4115,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/a-alunana-jelgavas-teatra-izrade-sirds-nepacietiba-izpardots/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5255,7 +4296,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/ziemassvetku-koncerts-peksni-gaisma",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5348,7 +4389,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108377",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5483,7 +4524,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-atklata-cempionata-telpu-futbola-ziema-2026-5-karta/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5663,7 +4704,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/adolfa-alunana-jelgavas-teatra-izrade-caukstenes/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5712,7 +4753,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108378",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5933,7 +4974,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ziemas-viktorina/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -5978,7 +5019,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/a-alunana-jelgavas-teatra-izrade-sirds-nepacietiba-izpardots-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6071,7 +5112,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108432",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6112,7 +5153,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/metinasanas-praktisko-iemanu-pilnveide-hobija-limeni-mag-vai-mma-metode/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6153,7 +5194,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/anglu-valodas-praktiska-nodarbiba-celosana-cilveki-un-kultura-a2-b2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6194,7 +5235,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-darbnica-radi-savu-produktu-ar-3d-printeri/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6235,7 +5276,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-senioriem-ar-priekszinasanam-runa-angliski-ar-prieku/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6276,7 +5317,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-nodarbiba-pedagogiem-canva-afisas-iesacejiem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6317,7 +5358,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/prasmju-sprints-praktiska-nodarbiba-maksligais-intelekts-tekstveide-ka-pielagot-saturu-profesionalai-lietosanai/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6358,7 +5399,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/veselibas-pratibas-nodarbibu-cikla-iedzivotajiem-digitala-noguruma-mazinasanas-laboratorija-1-nodarbiba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6406,7 +5447,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108380",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6447,7 +5488,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-cnc-metala-virposana-fanuc-vai-mazak-vadibas-sistema/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6489,7 +5530,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/mara-branca-jubilejas-izstade-mana-kolekcija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6534,7 +5575,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-56-skolenu-spartakiade-volejbola-2011-un-2012-gada-dzimusajam-meitenem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6575,7 +5616,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/gatavojam-mini-picas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6620,7 +5661,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bernu-un-jauniesu-vingrosana-29/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6661,7 +5702,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/nodarbibu-cikls-izglitibas-iestazu-vadibas-komandam-anglu-valoda-starptautiskai-sazinai-a1-a2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6702,7 +5743,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/laika-kapsulas-veidosana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6747,7 +5788,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-vesela-mugura-30/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6788,7 +5829,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-ievads-datu-modelesana-ar-power-bi/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6833,7 +5874,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/izrade-kas-saiet-sviesta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6878,7 +5919,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/latvijas-sieviesu-basketbola-ligas-2-divizijas-spele-bk-jelgava-bjss-cesu-pss-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6919,7 +5960,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-anglu-sarunvaloda-a1-a2-elementary/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -6960,7 +6001,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/susanas-darbnica-1/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7006,7 +6047,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/raimonda-paula-koncerts-dailes-pieskarieni",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7054,7 +6095,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108490",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7102,7 +6143,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108571",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7143,7 +6184,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-paskontrole-un-haccp-mazajiem-un-videjiem-partikas-aprites-uznemumiem-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7184,7 +6225,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/g-putika-gramatas-janis-kristaps-cakste-un-vina-laiks-atklasana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7225,7 +6266,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/foto-orientesanas-pakapiena/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7266,7 +6307,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/foto-orientesanas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7307,7 +6348,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/lasitaju-klubina-tiksanas-29/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7348,7 +6389,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-francu-valoda-ikdienas-sazinai-a1-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7389,7 +6430,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-anglu-valoda-pamata-limenis-beginner-a1/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7434,7 +6475,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/runcis-zabakos-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7479,7 +6520,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-kardio-speks-31/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7524,7 +6565,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/izrade-meistars-un-margarita-krievu-val/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7572,7 +6613,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108454",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7617,7 +6658,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ramirent-nacionalas-basketbola-ligas-spele-bk-jelgava-spars-ventspils-augstskola-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7658,7 +6699,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/spelu-vakars-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7703,7 +6744,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mazliet-par-skalu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7748,7 +6789,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7796,7 +6837,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108381",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7846,7 +6887,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108488",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7936,7 +6977,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/zemgales-jaunatnes-telpu-futbols-u-8-grupas-speles/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -7977,7 +7018,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/sestdienas-lasamrits-ziemas-stasti-un-pasakas-gimenem-ar-berniem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8018,7 +7059,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/darza-draugu-tiksanas-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8153,7 +7194,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jaunrades-nama-junda-tautas-deju-kolektivu-deju-uzvedums-evas-ziemas-pasacina/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8288,7 +7329,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jaunrades-nama-junda-tautas-deju-kolektivu-deju-uzvedums-evas-ziemas-pasacina-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8333,7 +7374,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/adolfa-alunana-jelgavas-teatra-dzejas-izrade-si-briza-dziedosaja-gaisma-guntas-micanes-dzeja-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8378,7 +7419,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hc-hockey-punks-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8427,7 +7468,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108306",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8472,7 +7513,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8520,7 +7561,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108596",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8568,7 +7609,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108382",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8609,7 +7650,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kustibu-izrade-slieksnis/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -8744,7 +7785,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-atklata-cempionata-telpu-futbola-ziema-2026-6-karta/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9017,7 +8058,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108391",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9065,7 +8106,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108599",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9155,7 +8196,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/p-caikovska-balets-riekstkodis/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9200,7 +8241,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/vel-pa-vienam",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9248,7 +8289,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108598",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9293,7 +8334,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/isti-rietumi",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9341,7 +8382,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108433",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9382,7 +8423,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-darbnica-radi-savu-produktu-darbs-ar-lielformata-printeri/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9423,7 +8464,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/pankuku-pecpusdiena/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9464,7 +8505,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-nodarbiba-pedagogiem-padlet-ideju-apmainai-un-organizesanai/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9505,7 +8546,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-rasejumi-un-tehniska-dokumentacija-metinasana-4/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9546,7 +8587,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/filmu-vakars-9/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9587,7 +8628,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/konsultacija-pedagogiem-izplatitakas-pareizrakstibas-kludas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9628,7 +8669,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/veselibas-pratibas-nodarbibu-cikla-iedzivotajiem-digitala-noguruma-mazinasanas-laboratorija-2-nodarbiba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9669,7 +8710,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktisks-seminars-markdown-md-dokumentu-izmantosana-mi-riku-darbibas-optimizesana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9710,7 +8751,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-anglu-valoda-videjais-limenis-intermediate-b1-1-modulis/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9751,7 +8792,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/senioru-klubina-raditprieks-tiksanas-22/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9796,7 +8837,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-56-skolenu-spartakiade-volejbola-2011-un-2012-gada-dzimusajiem-zeniem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9841,7 +8882,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bernu-un-jauniesu-vingrosana-30/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9882,7 +8923,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/nozieguma-laboratorija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9927,7 +8968,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-vesela-mugura-31/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -9968,7 +9009,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-mi-riki-attelu-teksta-un-vizuala-satura-veidosanai/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10013,7 +9054,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10058,7 +9099,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2019-2020/monstrs",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10099,7 +9140,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/parbaudi-savu-speku/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10140,7 +9181,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/prasmju-sprints-praktiska-nodarbiba-markdown-md-dokumentu-izmantosana-mi-riku-darbibas-optimizesana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10181,7 +9222,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/mafija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10222,7 +9263,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-anglu-valoda-pamata-limenis-elementary-a1-a2-2-modulis/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10267,7 +9308,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2022-2023/pusnakts-sovs-ar-judu-iskariotu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10312,7 +9353,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/latvijas-sieviesu-basketbola-ligas-2-divizijas-spele-bk-jelgava-bjss-jurmala/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10353,7 +9394,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/datorologa-individualas-konsultacijas-datora-un-viedtalruna-lietotajiem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10394,7 +9435,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/vebinars-darba-likuma-piemerosana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10435,7 +9476,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/latvijas-okupacijas-muzeja-izdotas-gramatas-e-evarts-holokausts-latvija-notikumi-un-konteksts-atklasana/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10476,7 +9517,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/susanas-darbnica-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10517,7 +9558,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/novadpetniecibas-ceturtdiena-tas-noticis-jelgava-temats-prese-jelgava-latviesu-avizem-205/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10558,7 +9599,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-toposo-vecaku-skola-7/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10603,7 +9644,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-kardio-speks-32/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10648,7 +9689,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/meza-gulbji-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10693,7 +9734,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mirdzosa-pilseta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10741,7 +9782,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108455",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10782,7 +9823,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kino-detektivi/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10823,7 +9864,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/keksini-un-calas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10868,7 +9909,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2020-2021/arsts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10916,7 +9957,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108383",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -10964,7 +10005,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108595",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11057,7 +10098,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108548",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11102,7 +10143,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bernu-pasaku-rits-par-riekstkodi/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11233,7 +10274,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jvpi-kultura-bjdk-ievina-viens-koncerts-bezgaligas-dalas-radits-darits/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11364,7 +10405,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jvpi-kultura-bjdk-ievina-viens-koncerts-bezgaligas-dalas-radits-darits-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11409,7 +10450,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11457,7 +10498,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108384",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11505,7 +10546,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108528",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11553,7 +10594,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108562",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11692,7 +10733,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108351",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -11875,7 +10916,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108572",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12010,7 +11051,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kino-piedzivojumu-filma-misija-atrast-vecakus-latvija-horvatija-slovakija-slovenija-serbija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12059,7 +11100,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108385",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12104,7 +11145,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12153,7 +11194,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108590",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12199,7 +11240,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kino-attiecibu-komedija-aicinajums-latvija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12248,7 +11289,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108443",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12296,7 +11337,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108386",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12337,7 +11378,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-darbnica-radi-savu-produktu-darbs-ar-lazergravesanas-un-lazergriesanas-iekartu/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12382,7 +11423,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-56-skolenu-spartakiade-volejbola-2007-2010-gada-dzimusajam-meitenem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12423,7 +11464,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/praktiska-pecpusdiena-tehnologiju-virpulis-iepazisti-resursu-centra-iekartas-darbiba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12464,7 +11505,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/veselibas-pratibas-nodarbibu-cikla-iedzivotajiem-digitala-noguruma-mazinasanas-laboratorija-3-nodarbiba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12505,7 +11546,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/vebinars-viedtalruni-un-berniba-vecakiem-un-pedagogiem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12553,7 +11594,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108585",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12594,7 +11635,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-anglu-valoda-profesionalajai-izaugsmei-a2-b1-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12635,7 +11676,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/gatavojam-biezpiena-majinas/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12676,7 +11717,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/pilsetas-vadibas-tiksanas-par-sadarbibu-vasaras-darba-organizesana-jauniesiem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12721,7 +11762,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bernu-un-jauniesu-vingrosana-31/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12762,7 +11803,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/pankuku-pecpusdiena-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12803,7 +11844,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/susanas-darbnica-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12848,7 +11889,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-vesela-mugura-32/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12890,7 +11931,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-auklitem-bernu-aprupes-pamati-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12935,7 +11976,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-56-skolenu-spartakiade-volejbola-2007-2010-gada-dzimusajiem-zeniem/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -12976,7 +12017,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/sanaksme-it-mentoriem-par-konferences-digidiena-2027-norisi/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13025,7 +12066,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108591",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13066,7 +12107,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/kursi-nodoklu-aktualitates-2027-gada/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13107,7 +12148,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/bibliotekas-domubiedru-tiksanas-13/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13148,7 +12189,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/sportiska-jenga/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13193,7 +12234,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/fizisko-aktivitasu-nodarbiba-kardio-speks-33/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13239,7 +12280,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/a-alunana-jelgavas-teatra-biedejosi-patiesa-tragikomedija-t-letss-osedzas-zeme/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13287,7 +12328,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108456",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13336,7 +12377,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108536",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13377,7 +12418,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/digitalie-klusie-telefoni/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13418,7 +12459,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/muzikalais-bingo-16/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13466,7 +12507,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108588",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13511,7 +12552,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13559,7 +12600,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/107522",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13607,7 +12648,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108387",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13745,7 +12786,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108543",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -13793,7 +12834,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108583",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14018,7 +13059,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hc-energija/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14063,7 +13104,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-atklata-cempionata-telpu-futbola-ziema-2026-7-karta-nosledzosa/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14112,7 +13153,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108307",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14157,7 +13198,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14205,7 +13246,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108589",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14295,7 +13336,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14343,7 +13384,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108388",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14478,7 +13519,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-sporta-servisa-centra-izaicinajuma-kauss-basketbola/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14661,7 +13702,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108389",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14796,7 +13837,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14841,7 +13882,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14889,7 +13930,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108390",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14934,7 +13975,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-laipotaji",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -14979,7 +14020,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-laipotaji",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15024,7 +14065,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-laipotaji",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15069,7 +14110,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/valmieras-dramas-teatra-izrade-spriditis",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15114,7 +14155,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/valmieras-dramas-teatra-izrade-spriditis",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15159,7 +14200,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-zila",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15204,7 +14245,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-mazais-cilveks",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15249,7 +14290,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-zila",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15298,7 +14339,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108457",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15343,7 +14384,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ramirent-nacionalas-basketbola-ligas-spele-bk-jelgava-bk-liepaja-lsss-4/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15388,7 +14429,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-mazais-cilveks",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15433,7 +14474,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-mazais-cilveks",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15478,7 +14519,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-cercils",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15526,7 +14567,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108394",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15575,7 +14616,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108537",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15623,7 +14664,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108546",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15713,7 +14754,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/zemgales-jaunatnes-telpu-futbols-u-6-un-u-7-grupas-speles/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15893,7 +14934,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-cercils",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -15983,7 +15024,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hk-mogo-rsu-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16028,7 +15069,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/meza-gulbji-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16073,7 +15114,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/valmieras-dramas-teatra-izrade-cercils",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16121,7 +15162,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108395",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16170,7 +15211,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108538",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16215,7 +15256,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/zemgales-jaunatnes-telpu-futbols-u-12-grupas-speles/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16260,7 +15301,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-sporta-servisa-centra-izaicinajuma-kauss-basketbola-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16309,7 +15350,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108567",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16493,7 +15534,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108396",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16628,7 +15669,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/vel-pa-vienam",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16676,7 +15717,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108397",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16721,7 +15762,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mirdzosa-pilseta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16769,7 +15810,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108249",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16814,7 +15855,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2019-2020/monstrs",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16859,7 +15900,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16904,7 +15945,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/milzis",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -16952,7 +15993,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108458",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17001,7 +16042,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108574",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17042,7 +16083,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/gleznotajas-lindas-freibergas-personalizstade/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17087,7 +16128,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17132,7 +16173,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17180,7 +16221,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108398",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17229,7 +16270,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108575",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17277,7 +16318,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108430",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17322,7 +16363,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/zemgales-jaunatnes-telpu-futbols-u-13-grupas-speles/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17371,7 +16412,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108580",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17596,7 +16637,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17641,7 +16682,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/zigfrids-muktupavels-jauns-solo/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17686,7 +16727,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17735,7 +16776,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108568",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17784,7 +16825,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108579",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17832,7 +16873,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108399",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17877,7 +16918,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/zemgales-jaunatnes-telpu-futbols-u-9-grupas-speles/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -17926,7 +16967,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108577",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18110,7 +17151,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108465",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18245,7 +17286,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/runcis-zabakos-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18290,7 +17331,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/janis-stibelis-un-eriks-upenieks/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18384,7 +17425,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108522",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18433,7 +17474,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108554",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18481,7 +17522,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108400",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18529,7 +17570,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/107568",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18574,7 +17615,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mazliet-par-skalu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18623,7 +17664,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108576",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18668,7 +17709,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18713,7 +17754,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/latvijas-sieviesu-basketbola-ligas-2-divizijas-spele-bk-jelgava-bjss-ventspils-spars/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18758,7 +17799,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hk-prizma-rtu/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18807,7 +17848,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108581",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18855,7 +17896,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108493",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18900,7 +17941,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18948,7 +17989,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108459",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -18997,7 +18038,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108582",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19042,7 +18083,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/ramirent-nacionalas-basketbola-ligas-spele-bk-jelgava-bk-kandava-anzage-turiba/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19090,7 +18131,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108401",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19185,7 +18226,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108584",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19323,7 +18364,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108610",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19413,7 +18454,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hk-prizma-rtu-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19462,7 +18503,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108569",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19510,7 +18551,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108402",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19558,7 +18599,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108448",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19603,7 +18644,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/jelgavas-sporta-servisa-centra-izaicinajuma-kauss-basketbola-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19832,7 +18873,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108403",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19880,7 +18921,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108611",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19925,7 +18966,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/meitenu-futbols-atgriezas-skolas-sacensibas-zales-futbola/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -19973,7 +19014,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108612",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20066,7 +19107,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108613",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20111,7 +19152,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hc-energija-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20159,7 +19200,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108614",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20204,7 +19245,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/priekspilsetas-engeli",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20249,7 +19290,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20294,7 +19335,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/priekspilsetas-engeli",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20342,7 +19383,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108404",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20432,7 +19473,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/francijas-muzika-un-garsa-duets-mediante-un-janis-rolmanis-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20477,7 +19518,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/galda-tenisa-turnirs-pieaugusajiem-4-posms-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20657,7 +19698,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/optibet-hokeja-ligas-spele-hk-zemgale-lbtu-hc-kyiv-capitals-3/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20706,7 +19747,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108570",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20751,7 +19792,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20841,7 +19882,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/priekspilsetas-engeli",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -20889,7 +19930,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108405",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21027,7 +20068,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108406",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21207,7 +20248,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21255,7 +20296,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108407",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21303,7 +20344,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/107074",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21348,7 +20389,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21393,7 +20434,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21438,7 +20479,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/meza-gulbji-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21483,7 +20524,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/runcis-zabakos-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21573,7 +20614,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/varna",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21618,7 +20659,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21663,7 +20704,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/varna",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21798,7 +20839,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21843,7 +20884,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/aperacetamols-xl",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21888,7 +20929,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21933,7 +20974,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/liepajas-teatra-izrade-neglitenis",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -21978,7 +21019,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22023,7 +21064,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mirdzosa-pilseta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22071,7 +21112,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/107189",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22116,7 +21157,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22161,7 +21202,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/efekts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22206,7 +21247,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/dzen-savu-arklu-par-miruso-kauliem",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22296,7 +21337,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/aperacetamols-xl",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22341,7 +21382,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22386,7 +21427,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/aperacetamols-xl",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22521,7 +21562,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22566,7 +21607,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22611,7 +21652,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2020-2021/arsts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22656,7 +21697,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/vel-pa-vienam",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22701,7 +21742,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/isti-rietumi",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22746,7 +21787,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2022-2023/pusnakts-sovs-ar-judu-iskariotu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22791,7 +21832,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/dairis-bertans-un-karlis-kazaks/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22881,7 +21922,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/milzis",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22926,7 +21967,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/izrade-kas-saiet-sviesta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -22974,7 +22015,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108436",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23154,7 +22195,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mazliet-par-skalu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23199,7 +22240,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2022-2023/kur-pazuda-valsts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23244,7 +22285,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23289,7 +22330,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2019-2020/monstrs",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23334,7 +22375,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23379,7 +22420,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23424,7 +22465,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23469,7 +22510,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/italijas-muzika-un-garsa-duets-mediante-un-janis-rolmanis-lidz-priekam-%e2%89%88-2000-kilometru/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23649,7 +22690,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23694,7 +22735,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23739,7 +22780,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23784,7 +22825,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23829,7 +22870,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23874,7 +22915,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mirdzosa-pilseta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23919,7 +22960,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2024-2025/meza-gulbji-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -23964,7 +23005,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/izrade-kas-saiet-sviesta",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24009,7 +23050,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24054,7 +23095,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24099,7 +23140,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/paradize",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24144,7 +23185,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24189,7 +23230,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/paradize",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24234,7 +23275,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24279,7 +23320,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24324,7 +23365,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24369,7 +23410,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24414,7 +23455,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24459,7 +23500,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24504,7 +23545,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24549,7 +23590,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2022-2023/pusnakts-sovs-ar-judu-iskariotu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24579,9 +23620,9 @@
     }
    ],
    "price": {
-    "type": "range",
-    "min": 55,
-    "max": 60
+    "type": "fixed",
+    "min": 60,
+    "max": null
    },
    "status": "scheduled",
    "kids": false,
@@ -24597,7 +23638,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/107405",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24642,7 +23683,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/baiba-sipeniece-gavare-vienreiz-jau-var/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24687,7 +23728,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/kandids",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24732,7 +23773,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2020-2021/arsts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24777,7 +23818,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/mazliet-par-skalu",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24822,7 +23863,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/melanholija",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24867,7 +23908,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24912,7 +23953,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/rotkho",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -24957,7 +23998,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/rotkho",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25002,7 +24043,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/labs-sekss",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25047,7 +24088,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2021-2022/rotkho",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25092,7 +24133,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/pirmavots",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25137,7 +24178,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/agnese-eglina-un-daniils-bulajevs/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25182,7 +24223,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/isti-rietumi",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25227,7 +24268,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/stereophonic",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25272,7 +24313,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/paradize",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25317,7 +24358,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25362,7 +24403,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2019-2020/monstrs",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25407,7 +24448,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/rikojums-nr-2",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25452,7 +24493,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2026-2027/tikai-nevienam-nestasti",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25497,7 +24538,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/runcis-zabakos-1",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25542,7 +24583,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2025-2026/vel-pa-vienam",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25587,7 +24628,7 @@
     "id": "dailesteatris",
     "name": "Dailes teātris",
     "url": "https://dailesteatris.lv/lv/izrades/2022-2023/kur-pazuda-valsts",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25632,7 +24673,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/gruzijas-muzika-un-garsa-rusudana-un-manu/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25680,7 +24721,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108464",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25728,7 +24769,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108529",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25776,7 +24817,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108515",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25825,7 +24866,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108223",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25871,7 +24912,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/bermudu-divsturis-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25919,7 +24960,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108532",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -25964,7 +25005,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/astronout/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26009,7 +25050,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/straume27/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26057,7 +25098,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108498",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26105,7 +25146,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108000",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26150,7 +25191,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/aija-andrejeva/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26195,7 +25236,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/lauris-reiniks/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26240,7 +25281,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/musiqq/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26285,7 +25326,7 @@
     "id": "zeit",
     "name": "Zeit Cēsis",
     "url": "https://zeit.lv/blog/events/skyforger-2/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26333,7 +25374,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108559",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26374,7 +25415,7 @@
     "id": "jelgava",
     "name": "Jelgavas pilsēta",
     "url": "https://www.jelgava.lv/pasakumi/aditaju-entuziastu-tiksanas-meistarklase-ar-baibu-pilani/",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []
@@ -26422,7 +25463,7 @@
     "id": "ticketshop",
     "name": "Ticketshop",
     "url": "https://ticketshop.lv/lv/events/108592",
-    "verified_at": "2026-12-31T10:44:45.698Z"
+    "verified_at": "2027-01-01T10:57:29.396Z"
    },
    "lang": "lv",
    "also": []

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:44:45.698Z",
+  "generated_at": "2027-01-01T10:57:29.396Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,37 +8,41 @@
       "raw": 137,
       "kept": 137,
       "rejected": 0,
-      "ms": 1301,
+      "ms": 1700,
       "reject_samples": []
     },
     {
       "id": "jelgava",
       "name": "Jelgavas pilsēta",
       "ok": true,
-      "raw": 172,
-      "kept": 172,
+      "raw": 170,
+      "kept": 170,
       "rejected": 0,
-      "ms": 27945,
+      "ms": 84467,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 112,
-      "kept": 112,
-      "rejected": 0,
-      "ms": 168215,
-      "reject_samples": []
+      "raw": 110,
+      "kept": 109,
+      "rejected": 1,
+      "ms": 165998,
+      "reject_samples": [
+        "past: VERNITE MOI NOVIY GOD"
+      ]
     },
     {
       "id": "visitjurmala",
       "name": "Visit Jūrmala",
-      "ok": true,
-      "raw": 171,
-      "kept": 171,
+      "ok": false,
+      "raw": 0,
+      "kept": 0,
       "rejected": 0,
-      "ms": 2281,
+      "ms": 13219,
+      "error": "fetch failed",
+      "carried_over": 155,
       "reject_samples": []
     },
     {
@@ -48,16 +52,16 @@
       "raw": 15,
       "kept": 15,
       "rejected": 0,
-      "ms": 7439,
+      "ms": 4985,
       "reject_samples": []
     }
   ],
-  "total": 586,
+  "total": 565,
   "by_city": {
-    "jurmala": 171,
-    "jelgava": 155,
-    "riga": 225,
-    "liepaja": 7,
+    "jurmala": 155,
+    "jelgava": 153,
+    "riga": 224,
+    "liepaja": 5,
     "cesis": 16,
     "kuldiga": 1,
     "other": 10,
@@ -65,14 +69,14 @@
   },
   "by_category": {
     "workshop": 43,
-    "art": 39,
+    "art": 38,
     "market": 1,
-    "other": 46,
-    "festival": 19,
-    "music": 81,
-    "party": 17,
-    "cinema": 10,
-    "nature": 40,
+    "other": 44,
+    "festival": 15,
+    "party": 4,
+    "nature": 39,
+    "cinema": 9,
+    "music": 77,
     "family": 40,
     "sport": 33,
     "food": 57,
