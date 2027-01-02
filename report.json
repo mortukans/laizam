@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:57:29.396Z",
+  "generated_at": "2027-01-02T10:15:06.120Z",
   "sources": [
     {
       "id": "dailesteatris",
@@ -8,7 +8,7 @@
       "raw": 137,
       "kept": 137,
       "rejected": 0,
-      "ms": 1700,
+      "ms": 1611,
       "reject_samples": []
     },
     {
@@ -18,20 +18,18 @@
       "raw": 170,
       "kept": 170,
       "rejected": 0,
-      "ms": 84467,
+      "ms": 25929,
       "reject_samples": []
     },
     {
       "id": "ticketshop",
       "name": "Ticketshop",
       "ok": true,
-      "raw": 110,
+      "raw": 109,
       "kept": 109,
-      "rejected": 1,
-      "ms": 165998,
-      "reject_samples": [
-        "past: VERNITE MOI NOVIY GOD"
-      ]
+      "rejected": 0,
+      "ms": 164072,
+      "reject_samples": []
     },
     {
       "id": "visitjurmala",
@@ -40,9 +38,9 @@
       "raw": 0,
       "kept": 0,
       "rejected": 0,
-      "ms": 13219,
+      "ms": 12858,
       "error": "fetch failed",
-      "carried_over": 155,
+      "carried_over": 149,
       "reject_samples": []
     },
     {
@@ -52,13 +50,13 @@
       "raw": 15,
       "kept": 15,
       "rejected": 0,
-      "ms": 4985,
+      "ms": 7188,
       "reject_samples": []
     }
   ],
-  "total": 565,
+  "total": 559,
   "by_city": {
-    "jurmala": 155,
+    "jurmala": 149,
     "jelgava": 153,
     "riga": 224,
     "liepaja": 5,
@@ -69,18 +67,18 @@
   },
   "by_category": {
     "workshop": 43,
-    "art": 38,
+    "art": 37,
     "market": 1,
-    "other": 44,
-    "festival": 15,
-    "party": 4,
-    "nature": 39,
-    "cinema": 9,
-    "music": 77,
+    "other": 43,
+    "festival": 14,
     "family": 40,
     "sport": 33,
+    "nature": 38,
     "food": 57,
     "theatre": 204,
+    "music": 76,
+    "cinema": 8,
+    "party": 3,
     "comedy": 13,
     "biz": 1
   }
